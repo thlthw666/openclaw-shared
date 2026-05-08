@@ -1,0 +1,49 @@
+{
+  "skill_name": "multi-agent-memory-guard-deployment-with-circuit-breaker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的 general-agent 和 writer 代理最近老是卡住，执行命令后就没反应了，有时候等半天才超时。我看日志里有很多 'assistant turn failed' 的错误，是不是记忆系统出问题了？能帮我排查一下吗",
+      "expectations": [
+        "诊断问题根源，检查是否存在表层问题（命令超时）、中层问题（assistant turn 失败）和深层问题（防护规则未生效）",
+        "创建 startup_memory_guard.sh 和 safe_memory_search.sh 两个防护脚本",
+        "更新 general-agent 和 writer 的 AGENTS.md，在 Every Session 部分添加强制启动检查",
+        "重启 OpenClaw Gateway 使配置生效"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "我有6个代理在跑（trend、stock-analyst、writer、cognitive、tech-explorer、general-agent），但是上下文经常爆满，memos插件还在疯狂注入记忆，导致整个系统都变慢了。有没有办法给所有代理统一加个保护机制？最好能自动熔断那种",
+      "expectations": [
+        "识别这是多代理统一防护需求，需要部署熔断器和上下文监控",
+        "创建防护脚本并推广到所有6个代理（trend、stock-analyst、writer、cognitive、tech-explorer、general-agent）",
+        "创建 six-agents-memory-guard-protocol.md 共享协议文档，定义统一的阈值配置（上下文70%警戒、85%红线、连续3次失败熔断10分钟）",
+        "为每个代理更新 AGENTS.md 配置，确保启动时强制执行防护检查"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "我在 agent-runtime-rules.md 里写了防护规则，但好像没生效？代理还是会在上下文快满的时候继续调用 memory_search。我检查了下 AGENTS.md 里有 bash 代码块，但日志里没看到执行记录",
+      "expectations": [
+        "解释 AGENTS.md 中的 bash 代码块只是文档示例，OpenClaw 不会自动执行",
+        "指出根本原因：Agent 启动时没有主动运行防护检查，记忆插件也没有内置熔断逻辑",
+        "创建 startup_memory_guard.sh 脚本，在 Every Session 部分添加强制执行指令",
+        "创建 safe_memory_search.sh 运行时包装器，提供双重保护"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "能不能帮我搞个自动降级的东西？就是当记忆系统连续失败几次后，自动关掉它，等恢复了再自动打开。我不想每次都手动去禁用 memos-local-openclaw-plugin",
+      "expectations": [
+        "识别这是熔断器需求，即使用户没有明确提到'熔断器'或'circuit breaker'",
+        "创建包含熔断逻辑的 startup_memory_guard.sh 脚本，检查熔断器状态",
+        "说明熔断机制：连续3次失败 → 熔断10分钟 → 探测恢复",
+        "在 AGENTS.md 的 Every Session 部分添加启动检查，实现自动禁用和恢复"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

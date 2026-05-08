@@ -1,0 +1,7 @@
+id: research_delivery
+triggers: [研究, 调研, 分析, GitHub, 源码, 报告, 飞书文档]
+variables: [depth, evidence_need, delivery_required, risk_level]
+candidate_skills: [web_search, web_fetch, read, feishu_create_doc, feishu_update_doc]
+success_criteria: [有来源, 有判断, 有交付]
+failure_conditions: [只有摘要, 无来源, 未交付]
+fallbacks: [降级为简版回答, 请求确认交付范围]

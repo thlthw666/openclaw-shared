@@ -1,0 +1,7 @@
+id: ops_change
+triggers: [删除, 覆盖, 修改配置, 改模型, 改绑定, 部署, 重启]
+variables: [blast_radius, reversibility, audit_required, target_scope]
+candidate_skills: [openclaw-admin, exec]
+success_criteria: [审计通过, 修改生效, 可回退]
+failure_conditions: [未审计, 无验证, 不可回退]
+fallbacks: [切换为人工确认, 先做只读检查]

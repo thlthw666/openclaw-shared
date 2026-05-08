@@ -1,0 +1,139 @@
+[
+  {
+    "id": "660f62d2",
+    "error_type": "delivery_failed",
+    "priority": "P0",
+    "occurrence": 193,
+    "cross_agent": true,
+    "agents_affected": [
+      "tech-explorer-agent",
+      "writer-agent",
+      "trend-agent",
+      "stock-analyst-agent",
+      "cognitive-agent",
+      "general-agent"
+    ],
+    "fix_target": "shared-rules",
+    "latest_description": "自动扫描发现: message\",\"arguments\":{\"action\":\"send\",\"accountId\":\"trend-agent\",\"channel\":\"feishu\",\"content\":\"{\\\"text\\\": \\\"🔥 2026-05-04 08:00 全量巡检已完成\\\\n\\\\n📊 Top3 热点（今日判断）：\\\\n1. 🔴 美中贸易战×北京峰会预期 — 5月中旬峰会关注窗口\\\\n2. 🔴 中东伊朗战争(Day 64) — 油价$92/黄金$3500\\\\n3. 🟠 AI竞争 DeepSeek新版本 — CFIUS阻截Meta-Manus\\\\n\\\\n🌐 全球风险温度：🔴 偏高（地缘+贸易战双线）\\\\n📋 报告链接：https://www.feishu.cn/docx/UkXMdeIP6om6s7xLg62cmCAvnze\\\"}\",\"msg_type\":\"text\",\"target\":\"ou_246749a8a8a07f567a0548598f8f24b1\"}}],\"api\":\"openai-completions\",\"provider\":\"minimax\",\"model\":\"MiniMax-M2.7-highspeed\",\"usage\":{\"input\":6190,\"output\":566,\"cacheRead\":48379,\"cacheWrite\":0,\"totalTokens\":55135,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0}},\"stopReason\":\"toolUse\",\"timestamp\":1777899626810,\"responseId\":\"0647cb6b89862d3d4d492bcbf92b4f7c\"},{\"role\":\"toolResult\",\"toolCallId\":\"call_function_cz27st6d9qgu_1\",\"toolName\":\"write\",\"content\":[{\"type\":\"text\",\"text\":\"Successfully wrote 545 bytes to /root/.openclaw/workspace-trend-agent/state/heartbeat-state.json\"}],\"isError\":false,\"timestamp\":1777899637896},{\"role\":\"toolResult\",\"toolCallId\":\"call_function_cz27st6d9qgu_2\",\"toolName\":\"message\",\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"status\\\": \\\"error\\\",\\n  \\\"tool\\\": \\\"message\\\",\\n  \\\"error\\\": \\\"Cross-context messaging denied: action=send target provider \\\\\\\"feishu\\\\\\\" while bound to \\\\\\\"webchat\\\\\\\".\\\"\\n}\"}],\"details\":{\"status\":\"error\",\"tool\":\"message\",\"error\":\"Cross-context messaging denied: action=send target provider \\\"feishu\\\" while bound to \\\"webchat\\\".\"},\"isError\":false,\"timestamp\":1777899637896},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"The heartbeat state was updated successfully. The DM failed because of the channel constraint. Let me try using the feishu_im_user_message tool instead.\",\"thinkingSignature\":\"reasoning_content\"},{\"type\":\"text\",\"text\":\"Heartbeat state updated. Let me use the correct Feishu DM tool:\\n\"},{\"type\":\"toolCall\",\"id\":\"call_function_s7boju7nzitp_1\",\"name\":\"feishu_im_user_message\",\"arguments\":{\"action\":\"send\",\"content\":\"{\\\"text\\\": \\\"🔥 2026-05-04 08:00 全量巡检已完成\\\\n\\\\n📊 Top3 热点（今日判断）：\\\\n1. 🔴 美中贸易战×北京峰会预期 — 5月中旬峰会关注窗口\\\\n2. 🔴 中东伊朗战争(Day 64) — 油价$92/黄金$3500\\\\n3. 🟠 AI竞争 DeepSeek新版本 — CFIUS阻截Meta-Manus\\\\n\\\\n🌐 全球风险温度：🔴 偏高（地缘+贸易战双线）\\\\n📋 报告链接：https://www.feishu.cn/docx/UkXMdeIP6om6s7xLg62cmCAvnze\\\"}\",\"msg_type\":\"text\",\"receive_id\":\"ou_246749a8a8a07f567a0548598f8f24b1\",\"receive_id_type\":\"open_id\"}}],\"api\":\"openai-completions\",\"provider\":\"minimax\",\"model\":\"MiniMax-M2.7-highspeed\",\"usage\":{\"input\":118,\"output\":298,\"cacheRead\":55099,\"cacheWrite\":0,\"totalTokens\":55515,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0}},\"stopReason\":\"toolUse\",\"timestamp\":1777899637898,\"responseId\":\"0647cb76e47bcff72af55aebabfe8172\"},{\"role\":\"toolResult\",\"toolCallId\":\"call_function_s7boju7nzitp_1\",\"toolName\":\"feishu_im_user_message\",\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"error\\\": \\\"need_user_authorization\\\"\\n}\"}],\"details\":{\"error\":\"need_user_authorization\"},\"isError\":false,\"timestamp\":1777899644058},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"The Feishu DM requires user authorization. Let me note this as a constraint for the main agent to handle. The report and Bitable sync were successful.\\n\\nLet me summarize what was accomplished:\\n1. ✅ Report written to `/root/.openclaw/workspace-trend-agent/reports/2026-05-04-0800-heartbeat.md`\\n2. ✅ Feishu doc created: `https://www.feishu.cn/docx/UkXMdeIP6om6s7xLg62cmCAvnze`\\n3. ✅ 10 records synced to Bitable (app_token=AdKKbRHTCa1g2fsQQEjcLO3Nnah, table_id=tblS6WFSmGNKuiX9)\\n\\n\\n4. ✅ Heartbeat state updated\\n5. ⚠️ Feishu DM failed (needs user authorization)\\n\\nI'll report this partial success back to the main agent.\",\"thinkingSignature\":\"reasoning_content\"},{\"type\":\"text\",\"text\":\"## Task Complete — Summary\\n\\n**✅ Delivered:**\\n\\n| Step | Status | Notes |\\n|------|--------|-------|\\n| Deep research + crawler | ✅ | 10 global topics identified, 5 China-relevant ranked |\\n| Report written | ✅ | `/root/.openclaw/workspace-trend-agent/reports/2026-05-04-0800-heartbeat.md` |\\n| Feishu doc | ✅ | https://www.feishu.cn/docx/UkXMdeIP6om6s7xLg62cmCAvnze |\\n| Bitable sync | ✅ | 10/10 records created (record IDs: recviEJDWDkyIK through recviEJDWDUIIo) |\\n| Heartbeat state | ✅ | Updated `state/heartbeat-state.json` |\\n| Feishu DM | ⚠️ | Fail in 2026-05-04T12-58-35-859Z_61d747ab-f198-40a7-aec1-70d460db2658.trajectory.jsonl",
+    "suggested_rule": "飞书消息投递失败时，省略显式 target 参数，让系统自动路由到当前会话",
+    "status": "synced",
+    "created_at": "2026-05-07T19:00:41Z",
+    "source_errors": [
+      "1ffb6ffc",
+      "c0a7702f",
+      "bb5f52a0",
+      "086cbbe9",
+      "6850c253",
+      "d51d8d72",
+      "7ff7a01c",
+      "fdc67148"
+    ],
+    "synced_at": "2026-05-07T19:00:41Z"
+  },
+  {
+    "id": "bb9aa2e9",
+    "error_type": "model_error",
+    "priority": "P0",
+    "occurrence": 437,
+    "cross_agent": true,
+    "agents_affected": [
+      "tech-explorer-agent",
+      "writer-agent",
+      "trend-agent",
+      "stock-analyst-agent",
+      "cognitive-agent",
+      "general-agent"
+    ],
+    "fix_target": "shared-rules",
+    "latest_description": "自动扫描发现: modelId\":\"MiniMax-M2.7-highspeed\",\"modelApi\":\"openai-completions\",\"data\":{\"capturedAt\":\"2026-05-05T04:05:21.633Z\",\"finalStatus\":\"success\",\"aborted\":false,\"externalAbort\":false,\"timedOut\":false,\"idleTimedOut\":false,\"timedOutDuringCompaction\":false,\"promptError in 26c7cbce-68cd-4cf5-a78f-e1eb48a286fd.trajectory.jsonl",
+    "suggested_rule": "模型调用失败时，按 fallback 链切换：primary -> zhongzhuan:once -> sub2api/gpt-5.4",
+    "status": "synced",
+    "created_at": "2026-05-07T19:00:41Z",
+    "source_errors": [
+      "c39df9d9",
+      "70eddecb",
+      "4820ec1e",
+      "171c7da3",
+      "1ef74b14",
+      "78c32537",
+      "78c32537",
+      "1ef74b14",
+      "c516fa5a",
+      "fab23cd1",
+      "52406a2a",
+      "463cdaa1",
+      "4cabeefb",
+      "9d9523b9",
+      "9d9523b9",
+      "9d9523b9",
+      "4c060fae",
+      "cddd73bf",
+      "2ae5f6e6",
+      "2ae5f6e6",
+      "2ae5f6e6"
+    ],
+    "synced_at": "2026-05-07T19:00:41Z"
+  },
+  {
+    "id": "90272dda",
+    "error_type": "timeout",
+    "priority": "P0",
+    "occurrence": 483,
+    "cross_agent": true,
+    "agents_affected": [
+      "tech-explorer-agent",
+      "writer-agent",
+      "trend-agent",
+      "stock-analyst-agent",
+      "cognitive-agent",
+      "general-agent"
+    ],
+    "fix_target": "shared-rules",
+    "latest_description": "自动扫描发现: 504 in 26c7cbce-68cd-4cf5-a78f-e1eb48a286fd.trajectory.jsonl",
+    "suggested_rule": "超时操作使用 yieldMs 延长等待，或拆分为更小任务；单任务超时上限60s",
+    "status": "synced",
+    "created_at": "2026-05-07T19:00:41Z",
+    "source_errors": [
+      "4e706748",
+      "98980a2a",
+      "e953e0f5",
+      "2db3fc7d",
+      "6f9d4b61",
+      "15c54275",
+      "2502b0ca",
+      "ed1356ed",
+      "027c1ff9",
+      "308ee01d",
+      "4e036496",
+      "94aa864b",
+      "4104e33b",
+      "83883d75",
+      "001e7f4e",
+      "7e5a2c95",
+      "2c61c6c8",
+      "8c2ce5f0",
+      "6a46bbbe",
+      "7bc8efef",
+      "63e027cc"
+    ],
+    "synced_at": "2026-05-07T19:00:41Z"
+  },
+  {
+    "id": "0d00edc2",
+    "error_type": "cron_error",
+    "priority": "P2",
+    "occurrence": 1,
+    "cross_agent": false,
+    "agents_affected": [
+      "general-agent"
+    ],
+    "fix_target": "agent:general-agent",
+    "latest_description": "trend-heartbeat-4h error: explicit open_id target caused HTTP 400 in current session reply",
+    "suggested_rule": "Cron 任务 error 时，先手动 run 验证逻辑，再判断是配置还是运行时异常",
+    "status": "pending",
+    "created_at": "2026-05-07T19:00:41Z",
+    "source_errors": [
+      "0fffe8ad"
+    ]
+  }
+]

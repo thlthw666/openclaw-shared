@@ -1,0 +1,12 @@
+{
+  "task_class": "inspection",
+  "runtime": "cron",
+  "target_file": "<workspace>/tasks/RUNTIME_TASKS.md",
+  "section": "Inactive / Legacy Cron Rules",
+  "mode": "write",
+  "entry_type": "registry",
+  "duplicate_mode": "error",
+  "action": "insert",
+  "duplicate_hit": null,
+  "entry_preview": "### 一键入口临时验证项\n- Status: inactive\n- Class: inspection\n- Goal: 验证 cron inactive 条目被映射到 legacy section\n- Done: 条目被正确插入 legacy section\n- Blocked: section 推断错误\n- Reply: 仅作回归\n- Runtime: cron\n- Schedule: 每周二 10:00 (Asia/Shanghai)\n- Trigger: 运行 regression case\n- Delivery: 不对外发送\n- Quiet-Hours: 23:00-08:00 非紧急不打扰"
+}

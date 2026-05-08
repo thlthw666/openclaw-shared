@@ -1,0 +1,48 @@
+{
+  "release_contract_version": "shared-core-release-v1",
+  "release_id": "orchestration-frontdoor-shared-0.45.0",
+  "shared_root_version": "0.45.0",
+  "release_date": "2026-03-25",
+  "release_channel": "live",
+  "previous_release_id": "legacy-live-fingerprint-fb42c12156f488efcdf38a240c5eb73f8140b4b1cf9803676de0b49133ac8f96",
+  "governance_contract_version": "shared-core-governance-v1",
+  "governance_manifest_path": "profiles/shared-core-governance.json",
+  "shared_core_fingerprint": "dd4259cdace329d6e4cd8664f039765e9205aaa5f17143fcce9bc79fc754a279",
+  "compatibility_boundary": {
+    "adapter_script_mode": "all_shared_wrappers",
+    "wrapper_generation": "thin-runpy-wrapper-v1",
+    "managed_adapter_skills": [
+      "orchestration-frontdoor",
+      "long-task-skill"
+    ],
+    "required_profile_copies": [
+      "shared-core-governance.json",
+      "shared-core-release.json"
+    ],
+    "workspace_runtime_boundary": [
+      "tasks/",
+      "SESSION-STATE.md",
+      "memory/",
+      "generated subagent state under tasks/"
+    ],
+    "behavior_edit_rule": "Edit behavior in the shared core; workspace adapters keep wrapper entrypoints plus copied profile mirrors only."
+  },
+  "release_contract": {
+    "check": "python3 /root/.openclaw/skills/orchestration-frontdoor-shared/scripts/sync_workspace_adapter_contract.py <workspace>",
+    "write": "python3 /root/.openclaw/skills/orchestration-frontdoor-shared/scripts/sync_workspace_adapter_contract.py <workspace> --write",
+    "notes": "Adapters are pinned to both the governance fingerprint and this release identity."
+  },
+  "rollback_contract": {
+    "rollback_model": "restore-shared-root-then-resync-workspace",
+    "target_release_id": "legacy-live-fingerprint-fb42c12156f488efcdf38a240c5eb73f8140b4b1cf9803676de0b49133ac8f96",
+    "workspace_resync_command": "python3 /root/.openclaw/skills/orchestration-frontdoor-shared/scripts/sync_workspace_adapter_contract.py <workspace> --write",
+    "shared_restore_required": true,
+    "runbook": "references/shared-release.md#rollback-contract"
+  },
+  "artifacts": {
+    "version_file": "VERSION",
+    "release_notes": "references/shared-release.md",
+    "shared_boundary": "references/shared-boundary.md",
+    "shared_governance": "references/shared-governance.md"
+  }
+}

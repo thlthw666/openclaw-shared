@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-04-16T13:50:53.911988",
+  "evolutions": [
+    {
+      "type": "enhancement",
+      "category": "operations-workflow",
+      "title": "高推理强度与75秒超时配置生效闭环（飞书/网页）",
+      "description": "沉淀推理强度high与timeout=75s的配置排障流程，明确session override优先级、单服务治理、端口入口校验和多轮工具调用验证方法",
+      "source": "本次飞书频道旧配置与网页不可对话排障实战",
+      "impact": "显著降低配置已改但渠道未生效的误判率，形成可复用的跨渠道验证SOP",
+      "sections_added": [
+        "现场症状矩阵：飞书旧配置、网页不可对话、推理强度异常",
+        "根因归类：全局配置正确但session override覆盖",
+        "优先级规则：inline > session > global > model fallback",
+        "服务冲突治理：openclaw.service与openclaw-gateway.service去重",
+        "入口校验：区分18789控制界面与5678旧监控页面",
+        "四段式诊断：配置值->运行日志->会话覆盖->渠道实测",
+        "多轮工具调用能力验证流程",
+        "预防机制：会话覆盖巡检与端口真值表"
+      ]
+    },
+    {
+      "type": "enhancement",
+      "category": "documentation",
+      "title": "OpenClaw 配置与故障排查规则",
+      "description": "整合系统服务管理、端口冲突解决、模型配置、代理管理、飞书配置、配置文件管理、常见问题排查、批量操作脚本、关键配置路径和运维提示等完整运维手册",
+      "source": "用户提供的运维文档",
+      "impact": "大幅提升故障排查效率，提供标准化的运维操作指南",
+      "sections_added": [
+        "1. 服务管理 - systemctl 操作和日志查看",
+        "2. 端口冲突解决 - netstat/lsof/docker 操作",
+        "3. 模型配置 - openclaw models CLI 和 Python 脚本",
+        "4. 代理管理 - agents list 和 bindings 配置",
+        "5. 飞书配置 - 账号配置和 Pairing 授权",
+        "6. 配置文件管理 - 备份/恢复/验证",
+        "7. 常见问题排查 - 消息无回复/路由错误/配置无效",
+        "8. 批量操作脚本 - 修改模型和添加 bindings",
+        "9. 关键配置路径 - 文件位置速查",
+        "10. 重要提示 - 运维最佳实践"
+      ]
+    }
+  ],
+  "preferences": [
+    "排查连接失败优先检查端口监听状态（ss -tlnp），再溯源启动脚本",
+    "本地代理服务应托管给 systemd 而非手动 nohup 启动",
+    "一次性列出所有代理的 model 配置：python3 -c \"import json; d=json.load(open(openclaw.json)); [print(a[id], a.get(model,{}).get(primary)) for a in d[agents][list]]\"",
+    "session ordering conflict 通常是模型解析失败的连带症状，优先排查模型配置而非 session 状态",
+    "换模型统一用 switch_model.py，不要手动编辑 openclaw.json",
+    "换模型前先 --check 确认端点连通，再 --list 确认当前配置",
+    "换模型后用 --list 验证结果",
+    "排查代理\"断线\"时先区分模型链故障与代理进程故障。"
+  ],
+  "fixes": [
+    "start-kimi-proxy.sh 路径从 /home/node/.openclaw/ 修正为 /root/.openclaw/",
+    "创建 /etc/systemd/system/kimi-proxy.service 并 enable，确保重启后自动拉起",
+    "排查代理模型时先用 python3 检查 openclaw.json agents.list 各代理的 model 字段",
+    "修改模型应在 openclaw.json agents.list 对应代理条目中修改，config.json 优先级更低",
+    "修改后必须 gateway restart 才能生效，仅改文件不够",
+    "连续 401 Unauthorized / Invalid token 优先按 provider/token 鉴权故障排查，不要先重启代理。"
+  ],
+  "custom_prompts": "当代理会话仍在更新但用户体感像断线时，先检查 session 是否活着、再检查模型链 fallback 与鉴权状态，最后再判断是否需要网关层操作。",
+  "source_articles": [],
+  "category": "other",
+  "co_usage": {}
+}

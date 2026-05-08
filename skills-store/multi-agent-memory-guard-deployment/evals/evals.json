@@ -1,0 +1,57 @@
+{
+  "skill_name": "multi-agent-memory-guard-deployment",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的general-agent最近老是卡住，经常出现assistant turn failed，怀疑是记忆插件的问题。之前在AGENTS.md里加了熔断器的bash代码，但好像从来没执行过？能帮我彻底排查一下吗，顺便把防护机制部署到所有代理上",
+      "expectations": [
+        "首先运行诊断命令检查熔断器状态和Gateway日志",
+        "检查~/openclaw/logs/memos_circuit_breaker.log是否存在，判断防护规则是否曾执行",
+        "创建startup_memory_guard.sh和safe_memory_search.sh两个防护脚本",
+        "在general-agent的AGENTS.md中添加'MANDATORY STARTUP CHECK'部分",
+        "提供同步脚本将配置部署到多个代理",
+        "解释为什么AGENTS.md中的bash代码块不会自动执行"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "想给我的几个agent（trend-agent, stock-analyst-agent, writer-agent）启用Memory Search功能，但不太清楚怎么配置embedding API。另外担心启用后会不会导致上下文爆满？需要配置什么防护措施吗",
+      "expectations": [
+        "说明Memory Search需要配置embedding API（如OpenAI或本地模型）",
+        "创建safe_memory_search.sh脚本，在调用前检查上下文使用率",
+        "在AGENTS.md中添加启动时检查机制",
+        "提供多代理同步部署的bash脚本",
+        "解释70%上下文阈值的设置逻辑",
+        "建议配置熔断器作为额外保护层"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "gateway重启后，cognitive-agent和tech-explorer-agent都出现了超时问题。检查了下/tmp/openclaw-gateway.log有很多timeout错误。是不是记忆插件在上下文已经很高的情况下还在注入历史记忆？怎么验证防护规则是否真的在工作",
+      "expectations": [
+        "运行python3 ~/openclaw/scripts/memos_circuit_breaker.py --check检查熔断器状态",
+        "检查~/openclaw/logs/memos_circuit_breaker.log文件是否存在和最后修改时间",
+        "如果日志不存在，说明防护规则从未执行，需要在AGENTS.md添加强制执行指令",
+        "创建startup_memory_guard.sh脚本并在'Every Session'部分添加MANDATORY检查",
+        "提供Gateway重启后的验证步骤",
+        "解释三层问题结构：表层超时→中层assistant turn失败→深层防护未生效"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "我在AGENTS.md里写了一堆防护规则，包括检查context usage、熔断器状态啥的，但感觉代理从来不执行这些检查。是不是openclaw不会自动运行markdown里的bash代码？如果是的话，怎么让代理每次启动时强制执行这些检查？另外能不能配置成自动Dream来清理记忆",
+      "expectations": [
+        "明确说明AGENTS.md中的bash代码块只是文档示例，不会自动执行",
+        "在'Every Session'部分添加'MANDATORY STARTUP CHECK'指令，使用强制性语言（MUST）",
+        "创建startup_memory_guard.sh脚本封装所有检查逻辑",
+        "解释为什么需要在Every Session中明确要求代理执行脚本",
+        "提供auto-dream配置示例或说明如何触发Dream功能",
+        "建议将防护脚本同步到所有代理"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+---
+description: 'Paper workflow: read papers + cast cards in one go. Takes one or more
+  arxiv links, paper URLs, PDFs, or paper names. For each paper, runs ljg-paper (generates
+  org analysis) then ljg-card -l (generates long reading card PNG). Use when user
+  says ''论文流'', ''paper flow'', ''读论文并做卡片'', ''论文卡片'', or provides multiple papers
+  wanting both analysis and cards.'
+metadata: {}
+name: ljg-paper-flow
+user_invocable: true
+version: 1.0.1
+---
+
+
+
+# ljg-paper-flow: 论文流
+
+一条命令完成：读论文 → 生成解读 → 铸成卡片。支持多篇并行。
+
+
+## 输出格式
+
+### 执行前准备
+
+在执行核心功能前，先读取必要的上下文：
+1. 检查相关配置文件
+2. 读取用户偏好设置
+3. 确认依赖项可用性
+
+
+
+返回结构化结果，包含：
+- 执行状态（成功/失败）
+- 关键数据（根据具体功能而定）
+- 错误信息（如有）
+- 下一步建议（可选）
+
+
+## 模式
+
+**强制 NATIVE 模式。** 本 workflow 是纯 skill 管道（ljg-paper → ljg-card），不需要 Algorithm 的七步流程。直接按下方执行步骤调用 skill，不走 OBSERVE/THINK/PLAN/BUILD/EXECUTE/VERIFY/LEARN。
+
+## 参数
+
+| 参数 | 说明 |
+|------|------|
+| 无参数 | 对话中已提供的论文链接/文件 |
+| `-c` | 卡片模具改用多卡模式（默认 `-l` 长图） |
+| `-i` | 卡片模具改用信息图模式 |
+
+## 执行
+
+### 1. 收集论文列表
+
+从用户消息中提取所有论文来源（arxiv URL、PDF 路径、论文名称等）。
+
+### 2. 并行处理每篇论文
+
+对每篇论文，启动一个 Agent subagent，每个 subagent 按顺序执行两步：
+
+**步骤 A — 读论文（ljg-paper）：**
+
+调用 Skill tool 执行 `ljg-paper`，传入该论文的来源。等待完成，获得生成的 org 文件路径。
+
+**步骤 B — 铸卡片（ljg-card）：**
+
+读取步骤 A 生成的 org 文件，调用 Skill tool 执行 `ljg-card`（默认 `-l`，或按用户指定的模具参数），以 org 文件内容为输入。等待完成，获得 PNG 文件路径。
+
+### 3. 汇总报告
+
+所有论文处理完成后，汇总输出：
+
+```
+════ 论文流完成 ═══════════════════════
+📄 {论文标题1}
+   📝 解读: {org 文件路径}
+   🖼️ 卡片: {PNG 文件路径}
+
+📄 {论文标题2}
+   📝 解读: {org 文件路径}
+   🖼️ 卡片: {PNG 文件路径}
+...
+```
+
+## 关键约束
+
+- 每篇论文的两步必须串行（先 paper 后 card），但多篇论文之间并行
+- ljg-paper 和 ljg-card 各自的质量标准、红线、品味准则不变
+- 卡片内容来自生成的 org 文件，不是原始论文
+
+
+## Out of Scope（不做什么）
+
+本技能**不处理**以下场景：
+- 超出核心功能范围的请求
+- 需要其他专门技能处理的任务
+- 不符合安全/权限要求的操作
+
+遇到以上情况，应路由到其他技能或明确告知用户。
+
+## User-Learned Best Practices & Constraints
+
+> **Auto-Generated Section**: This section is maintained by `skill-evolution-manager`. Do not edit manually.

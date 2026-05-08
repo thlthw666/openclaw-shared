@@ -1,0 +1,106 @@
+version: 1
+global_defaults:
+  include:
+  - agent-evolution-ledger
+  exclude: []
+agents:
+  general-agent:
+    include:
+    - agent-evolution-ledger
+    - skill-graph-auditor
+    - autonomous-ai-agents
+    - orchestration-frontdoor-shared
+    - brain-maintenance
+    - skill-evolution-manager
+    - skill-manager
+    - report-and-push
+    - task-ledger-update
+    - catalog-hot-swap
+    - bdpan-storage
+  writer-agent:
+    include:
+    - wechat-reader
+    - article-card-to-bitable
+    - humanizer-zh
+    - feeds
+    - media
+    - ljg-card
+    - ljg-paper
+    - ljg-paper-flow
+    - ljg-writes
+    - ljg-word
+    - ljg-x-download
+    - note-taking
+    - gifs
+    - creative
+    - dinox-cli
+    - dinox-adapter
+  trend-agent:
+    include:
+    - trend-aggregator
+    - crawler-search
+    - deep-research
+    - tavily-search
+    - agent-reach
+    - grok-search
+    - social-media
+    - research
+    - domain
+  cognitive-agent:
+    include:
+    - cognitive-model-analyzer
+    - openclaw-mem
+    - planning-with-files
+    - brain-maintenance
+    - note-taking
+    - knowbster
+    - superpowers
+    - productivity
+    - autonomous-ai-agents
+    - ljg-rank
+    - ljg-relationship
+    - ljg-roundtable
+    - ljg-learn
+  stock-analyst-agent:
+    include:
+    - stock-analysis
+    - stock-data-analyzer
+    - trading-agents-cn
+    - stock-analysis-orchestrator
+    - stock-analysis-skill
+    - stock-single-analyzer
+    - strategy-ask-stock
+    - signal-backtester
+    - market-regime-review
+    - miniqmt-skill
+    - tdx-main-formula-generator
+    - daily-stock-analysis-adapter
+    - watchlist-importer
+    - ljg-invest
+    - data-science
+  tech-explorer-agent:
+    include:
+    - agent-browser-clawdbot
+    - deep-research
+    - github-to-skills
+    - skill-manager
+    - skill-evolution-manager
+    - skill-seeker
+    - mcporter
+    - mcp
+    - moonkite-maliang
+    - devops
+    - diagramming
+    - dsa_skillkit
+    - software-development
+    - awesome-openclaw-skills
+    - clawops
+    - bdpan-video-summary
+private_skills:
+- long-task-skill
+- orchestration-frontdoor
+sync_mode:
+  default: symlink
+  overrides:
+    article-card-to-bitable: copy
+

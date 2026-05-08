@@ -1,0 +1,828 @@
+[
+  {
+    "skill": "agent-autonomy-kit",
+    "level": "healthy",
+    "lines": 29,
+    "bytes": 750,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "agent-browser-clawdbot",
+    "level": "warning",
+    "lines": 206,
+    "bytes": 5548,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 206 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "agent-evolution-ledger",
+    "level": "warning",
+    "lines": 213,
+    "bytes": 6678,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 213 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "agent-reach",
+    "level": "healthy",
+    "lines": 168,
+    "bytes": 5511,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "awesome-openclaw-skills",
+    "level": "healthy",
+    "lines": 173,
+    "bytes": 4259,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "baoyu-image-gen",
+    "level": "critical",
+    "lines": 355,
+    "bytes": 16876,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 2,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 355 超过警告阈值 200",
+  "SKILL.md 体积 16876B 超过阈值 16384B"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/"
+]
+  }
+,
+  {
+    "skill": "bdpan-storage",
+    "level": "healthy",
+    "lines": 192,
+    "bytes": 5692,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "bilibili-cli",
+    "level": "healthy",
+    "lines": 156,
+    "bytes": 4735,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "catalog-hot-swap",
+    "level": "warning",
+    "lines": 56,
+    "bytes": 2267,
+    "hasYaml": false,
+    "hasDescription": false,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "缺少 YAML description 字段"
+],
+    "suggestions": [
+  "添加 YAML frontmatter 的 description 字段"
+]
+  }
+,
+  {
+    "skill": "clawops",
+    "level": "healthy",
+    "lines": 9,
+    "bytes": 783,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "cognitive-model-analyzer",
+    "level": "healthy",
+    "lines": 31,
+    "bytes": 2853,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 15,
+    "refsWithYaml": 15,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "crawler-search",
+    "level": "healthy",
+    "lines": 44,
+    "bytes": 1861,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 3,
+    "refsWithYaml": 3,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "deep-research",
+    "level": "healthy",
+    "lines": 160,
+    "bytes": 7185,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 8,
+    "refsWithYaml": 8,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "dinoxai-notes",
+    "level": "healthy",
+    "lines": 145,
+    "bytes": 3356,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "github-to-skills",
+    "level": "healthy",
+    "lines": 56,
+    "bytes": 2808,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "grok-search",
+    "level": "healthy",
+    "lines": 56,
+    "bytes": 2462,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "humanizer-zh",
+    "level": "healthy",
+    "lines": 39,
+    "bytes": 2609,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 14,
+    "refsWithYaml": 14,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "knowbster",
+    "level": "warning",
+    "lines": 307,
+    "bytes": 8792,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 307 超过警告阈值 200",
+  "SKILL.md 体积 8792B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "mcporter",
+    "level": "healthy",
+    "lines": 38,
+    "bytes": 1480,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "memory-optimizer",
+    "level": "warning",
+    "lines": 249,
+    "bytes": 5051,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 249 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "moonkite-maliang",
+    "level": "critical",
+    "lines": 408,
+    "bytes": 17973,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 408 超过阈值 400",
+  "SKILL.md 体积 17973B 超过阈值 16384B",
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "需要碎片化拆分：将详细内容移到 references/ 目录",
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "openclaw-admin",
+    "level": "healthy",
+    "lines": 51,
+    "bytes": 3783,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 8,
+    "refsWithYaml": 8,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "openclaw-mem",
+    "level": "warning",
+    "lines": 215,
+    "bytes": 4401,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 215 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "orchestration-frontdoor-shared",
+    "level": "warning",
+    "lines": 94,
+    "bytes": 5049,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 17,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 17,
+    "hasIndexTable": true,
+    "issues": [
+  "17 个碎片文件缺少 YAML frontmatter",
+  "17 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "planning-with-files",
+    "level": "healthy",
+    "lines": 180,
+    "bytes": 5516,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 2,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "planning-with-files-repo",
+    "level": "healthy",
+    "lines": 180,
+    "bytes": 5516,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 2,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "proactive-agent",
+    "level": "healthy",
+    "lines": 58,
+    "bytes": 4676,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 36,
+    "refsWithYaml": 36,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "qveris",
+    "level": "healthy",
+    "lines": 87,
+    "bytes": 2825,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "save-to-dinox",
+    "level": "healthy",
+    "lines": 105,
+    "bytes": 3305,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "self-improving-agent",
+    "level": "healthy",
+    "lines": 48,
+    "bytes": 3923,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 27,
+    "refsWithYaml": 27,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-evolution-manager",
+    "level": "healthy",
+    "lines": 60,
+    "bytes": 3171,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-graph-auditor",
+    "level": "healthy",
+    "lines": 57,
+    "bytes": 2423,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-manager",
+    "level": "healthy",
+    "lines": 56,
+    "bytes": 2583,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-seeker",
+    "level": "healthy",
+    "lines": 30,
+    "bytes": 2369,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 15,
+    "refsWithYaml": 15,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "stock-analysis",
+    "level": "healthy",
+    "lines": 72,
+    "bytes": 3143,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "stock-data-analyzer",
+    "level": "healthy",
+    "lines": 28,
+    "bytes": 930,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "superpowers",
+    "level": "healthy",
+    "lines": 68,
+    "bytes": 2266,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "task-ledger-update",
+    "level": "warning",
+    "lines": 70,
+    "bytes": 2243,
+    "hasYaml": false,
+    "hasDescription": false,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "缺少 YAML description 字段"
+],
+    "suggestions": [
+  "添加 YAML frontmatter 的 description 字段"
+]
+  }
+,
+  {
+    "skill": "tavily-search",
+    "level": "healthy",
+    "lines": 48,
+    "bytes": 1140,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "trading-agents-cn",
+    "level": "healthy",
+    "lines": 32,
+    "bytes": 3483,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 19,
+    "refsWithYaml": 19,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "trend-aggregator",
+    "level": "healthy",
+    "lines": 163,
+    "bytes": 4715,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "trend-agveyor",
+    "level": "healthy",
+    "lines": 31,
+    "bytes": 813,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "vercel-composition-patterns",
+    "level": "healthy",
+    "lines": 89,
+    "bytes": 2886,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "vercel-react-best-practices",
+    "level": "healthy",
+    "lines": 136,
+    "bytes": 6165,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "vercel-react-native-skills",
+    "level": "healthy",
+    "lines": 121,
+    "bytes": 4439,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "weather",
+    "level": "healthy",
+    "lines": 49,
+    "bytes": 1169,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "web-design-guidelines",
+    "level": "healthy",
+    "lines": 39,
+    "bytes": 1231,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "wechat-reader",
+    "level": "healthy",
+    "lines": 87,
+    "bytes": 2871,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+]

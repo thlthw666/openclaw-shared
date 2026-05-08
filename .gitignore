@@ -1,0 +1,37 @@
+# Runtime data - excluded
+*.jsonl
+*.jsonl.bak*
+*.jsonl.deleted*
+*.jsonl.reset*
+*.trajectory*
+*.checkpoint*
+*.log
+*.db
+*.sqlite*
+*.sqlite3-shm
+*.sqlite3-wal
+sessions/
+memory/
+memory-local.db
+*.tmp
+*.bak
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.cache/
+logs/
+
+# Large data - excluded
+wechat-extractor/
+data-capsules/
+.venv/
+venv/
+*.zip
+*.tar.gz
+
+# Secrets - structure preserved, content masked
+credentials/
+.env
+.env.bak
+*.env

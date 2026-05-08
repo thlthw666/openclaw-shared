@@ -1,0 +1,54 @@
+{
+  "skill_name": "github-cli-batch-repo-setup-with-token-auth",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我有5个agent工作区需要推到github，但是gh repo create一直报错说token没权限，我的token是github_pat_开头的那种，能帮我搞定吗？另外这些工作区里的memory文件夹有api key不能推上去",
+      "expectations": [
+        "识别出token权限不足问题，解释github_pat_开头的token可能缺少repo权限",
+        "指导生成新的classic PAT并勾选repo权限",
+        "提供使用新token重新登录的命令：echo \"ghp_xxx\" | gh auth login --with-token",
+        "建议在.gitignore中添加memory/目录以排除敏感信息",
+        "提供批量创建仓库的并行命令示例"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "想把workspace-general-agent、workspace-stock-analyst-agent这几个文件夹都开启版本管理推到我的github上，需要配置token让多个代理进程都能用，具体怎么操作？",
+      "expectations": [
+        "提供完整的GitHub CLI认证流程",
+        "说明token持久化配置方法，推荐/etc/environment用于多进程共享",
+        "提供批量创建仓库的命令（针对提到的两个workspace）",
+        "包含git init、add、commit、remote add、push的完整步骤",
+        "提醒推送前检查敏感信息"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "git push的时候一直卡在Writing objects那里不动了，我看了下git config --global有个gh-proxy的配置，这个会影响push吗？还有就是GitHub一直提示我代码里有secret不让推",
+      "expectations": [
+        "识别出gh-proxy全局配置导致的push挂死问题",
+        "提供查看和移除全局代理配置的命令：git config --global --unset url.xxx.insteadOf",
+        "解释只读代理不支持push操作的原因",
+        "针对secret scanning问题，提供敏感信息检测命令（grep搜索api_key等）",
+        "建议使用.gitignore排除敏感目录，并提供git rm --cached清理已提交文件的方法"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "需要给所有项目统一管理代码库，大概有4-5个workspace要推github，之前用的token好像只能读不能写，另外.dreams文件夹里有些配置文件不能泄露出去",
+      "expectations": [
+        "识别出批量仓库管理需求",
+        "解释只读token（可能是缺少repo权限）无法创建仓库和推送的原因",
+        "指导生成具有repo权限的classic PAT",
+        "提供批量创建4-5个仓库的并行命令模板",
+        "建议在.gitignore中排除.dreams/目录",
+        "提供完整的git初始化和推送流程"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

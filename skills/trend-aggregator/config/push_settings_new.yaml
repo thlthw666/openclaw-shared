@@ -1,0 +1,185 @@
+# TrendRadar 推送配置 - 重新设计版本
+# 基于TrendRadar核心逻辑的三种推送模式
+
+# 推送模式配置
+push:
+  # 当日汇总模式 - 按时推送当日热点趋势
+  daily:
+    enabled: true
+    schedule: "0 8 * * *"              # 每天8点推送
+    time_window: 24                     # 24小时内的热点
+    min_items: 10                       # 最少推送条数
+    max_items: 50                       # 最多推送条数
+    channels: ["feishu"]               # 推送渠道
+    format: "markdown"                  # 内容格式
+    
+  # 当前榜单模式 - 按时推送实时热点
+  current:
+    enabled: true
+    schedule: "0 * * * *"               # 每小时推送
+    time_window: 1                      # 1小时内的热点
+    min_items: 5                        # 最少推送条数
+    max_items: 20                       # 最多推送条数
+    channels: ["feishu", "telegram"]   # 推送渠道
+    format: "card"                      # 卡片格式
+    
+  # 增量监控模式 - 仅推送新增内容
+  incremental:
+    enabled: true
+    schedule: "*/30 * * * *"            # 每30分钟检查
+    time_window: 0.5                    # 30分钟内的新热点
+    min_items: 1                        # 最少推送条数
+    max_items: 15                       # 最多推送条数
+    channels: ["feishu"]               # 推送渠道
+    format: "text"                      # 简单文本
+
+  # 全局配置
+  global:
+    deduplication: true                 # 启用去重
+    similarity_threshold: 0.8           # 相似度阈值
+    max_total_items: 100                # 单次推送最大总条数
+    batch_size: 10                      # 批量处理大小
+    retry_failed_channels: true         # 重试失败的渠道
+    push_timeout: 30                    # 推送超时时间(秒)
+    channels: ["feishu"]               # 默认推送渠道列表
+
+# 关键词过滤配置
+keywords:
+  # 关键词规则列表
+  patterns:
+    - "人工智能"                         # 普通关键词 - OR逻辑
+    - "科技 创新"                       # 多个关键词
+    - "+腾讯"                          # 必须包含 - AND逻辑
+    - "-广告"                          # 排除关键词
+    - "+AI 机器学习"                   # 必须包含多个
+    - "区块链 挖矿 -骗局"              # 复杂规则组合
+  
+  # 过滤配置
+  filtering:
+    enabled: true                       # 启用关键词过滤
+    strict_mode: false                  # 严格模式（所有规则都满足）
+    case_sensitive: false               # 大小写敏感
+    min_match_score: 1.0              # 最小匹配分数
+
+# 渠道配置
+channels:
+  # 飞书渠道
+  feishu:
+    enabled: true
+    webhook_url: "${FEISHU_WEBHOOK_URL}"
+    app_id: "${FEISHU_APP_ID}"
+    app_secret: "${FEISHU_APP_SECRET}"
+    chat_id: "${FEISHU_CHAT_ID}"
+    retry_count: 3
+    timeout: 30
+    formats: ["card", "markdown"]
+    
+  # 钉钉渠道
+  dingtalk:
+    enabled: false
+    webhook_url: "${DINGTALK_WEBHOOK_URL}"
+    secret: "${DINGTALK_SECRET}"
+    retry_count: 3
+    timeout: 30
+    formats: ["markdown"]
+    
+  # Telegram渠道
+  telegram:
+    enabled: false
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+    parse_mode: "Markdown"
+    retry_count: 3
+    timeout: 30
+    
+  # 邮件渠道
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "${EMAIL_USERNAME}"
+    password: "${EMAIL_PASSWORD}"
+    from_addr: "${EMAIL_FROM}"
+    to_addrs: ["${EMAIL_TO}"]
+    use_tls: true
+    retry_count: 3
+    timeout: 30
+
+# 内容格式配置
+formatting:
+  # 标题模板
+  title_templates:
+    daily: "📊 热点日报 | {time} | {count}条精选"
+    current: "🔥 实时热点 | {time} | {count}条更新"
+    incremental: "⚡ 新增热点 | {time} | {count}条发现"
+    
+  # 平台图标映射
+  platform_emojis:
+    weibo: "📱"
+    zhihu: "💭"
+    baidu: "🔍"
+    toutiao: "📰"
+    douyin: "🎵"
+    bilibili: "📺"
+    tieba: "💬"
+    pengpai: "⚡"
+    fenghuang: "🔥"
+    wallstreet: "💹"
+    cailian: "📊"
+    sina: "🌐"
+    netease: "📧"
+    qq: "🐧"
+    sohu: "🦊"
+    ifeng: "📺"
+    ithome: "💻"
+    weixin: "💬"
+
+# 存储配置
+storage:
+  # 推送历史存储
+  history:
+    enabled: true
+    retention_days: 7                  # 保留7天历史
+    max_records_per_type: 100          # 每种类型最多100条记录
+    
+  # 内容缓存存储
+  cache:
+    enabled: true
+    max_size: 1000                      # 最大缓存条数
+    cleanup_threshold: 1200            # 清理阈值
+    
+  # 数据快照存储
+  snapshots:
+    enabled: true
+    retention_days: 3                  # 保留3天快照
+
+# 监控配置
+monitoring:
+  # 推送统计
+  metrics:
+    enabled: true
+    collection_interval: 300            # 5分钟收集一次
+    
+  # 性能监控
+  performance:
+    slow_push_threshold: 10            # 慢推送阈值(秒)
+    error_threshold: 0.1                # 错误率阈值(10%)
+    
+  # 告警配置
+  alerts:
+    push_failure_threshold: 3          # 连续失败3次触发告警
+    channel_health_check: true         # 渠道健康检查
+    
+# 安全配置
+security:
+  # 内容过滤
+  content_filtering:
+    enabled: true
+    blocked_keywords: ["违法", "赌博", "色情"]
+    max_content_length: 4000           # 最大内容长度
+    
+  # 频率限制
+  rate_limiting:
+    enabled: true
+    max_pushes_per_hour: 60            # 每小时最多推送60次
+    max_items_per_push: 100            # 每次最多推送100条

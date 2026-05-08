@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "entries": {
+    "handoff": {
+      "path": "handoff.md",
+      "title": "handoff",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "",
+      "tags": []
+    },
+    "README": {
+      "path": "README.md",
+      "title": "README",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "",
+      "tags": []
+    },
+    "tooling-facts": {
+      "path": "tooling-facts.md",
+      "title": "tooling-facts",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "",
+      "tags": []
+    },
+    "global-decisions": {
+      "path": "global-decisions.md",
+      "title": "global-decisions",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "",
+      "tags": []
+    },
+    "feishu-bitable-snapshot": {
+      "path": "feishu-bitable-snapshot.md",
+      "title": "飞书多维表格结构快照（Bitable Snapshot）",
+      "source": "writer-agent",
+      "category": "feishu",
+      "subcategory": "bitable",
+      "review_status": "active",
+      "modified": "2026-03-29",
+      "tags": [
+        "feishu",
+        "bitable",
+        "snapshot",
+        "shared",
+        "P0"
+      ]
+    },
+    "dinox-shared-box": {
+      "path": "dinox-shared-box.md",
+      "title": "Dinox 六代理共享知识库操作手册",
+      "source": "tech-explorer-agent",
+      "category": "dinox",
+      "subcategory": "shared-box",
+      "review_status": "active",
+      "modified": "2026-03-30",
+      "tags": [
+        "dinox",
+        "shared",
+        "knowledge-base",
+        "all-agents",
+        "P0"
+      ]
+    },
+    "task-graph": {
+      "path": "task-graph.json",
+      "title": "全局任务图（Task Graph）",
+      "source": "general-agent",
+      "category": "task-management",
+      "subcategory": "task-graph",
+      "review_status": "active",
+      "modified": "2026-03-30",
+      "tags": [
+        "task-graph",
+        "shared",
+        "all-agents",
+        "P0"
+      ]
+    },
+    "task-graph-guide": {
+      "path": "task-graph-guide.md",
+      "title": "Task Graph 使用指南",
+      "source": "general-agent",
+      "category": "task-management",
+      "subcategory": "task-graph",
+      "review_status": "active",
+      "modified": "2026-03-30",
+      "tags": [
+        "task-graph",
+        "guide",
+        "shared",
+        "all-agents",
+        "P0"
+      ]
+    }
+  }
+}

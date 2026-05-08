@@ -1,0 +1,42 @@
+version: 1
+
+global_defaults:
+  include:
+    - agent-evolution-ledger
+  exclude: []
+
+agents:
+  writer-agent:
+    include:
+      - wechat-reader
+      - article-card-to-bitable
+      - humanizer-zh
+  trend-agent:
+    include:
+      - trend-aggregator
+      - crawler-search
+      - deep-research
+  cognitive-agent:
+    include:
+      - cognitive-model-analyzer
+      - openclaw-mem
+      - planning-with-files
+  stock-analyst-agent:
+    include:
+      - stock-analysis
+      - stock-data-analyzer
+      - trading-agents-cn
+  tech-explorer-agent:
+    include:
+      - agent-browser-clawdbot
+      - deep-research
+      - github-to-skills
+
+private_skills:
+  - long-task-skill
+  - orchestration-frontdoor
+
+sync_mode:
+  default: symlink
+  overrides:
+    article-card-to-bitable: copy

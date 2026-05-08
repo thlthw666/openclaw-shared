@@ -1,0 +1,20 @@
+{
+  "shadow_runs": 0,
+  "ledger_runs": 0,
+  "shadow_records_with_hash": 0,
+  "ledger_joinable_runs": 0,
+  "derived_ledger_hashes": 0,
+  "multi_shadow_hashes": 0,
+  "gate_modes": {},
+  "shadow_templates": {},
+  "joined_comparisons": 0,
+  "alignment": {
+    "aligned": 0,
+    "mismatched": 0,
+    "missing_join": 0,
+    "alignment_rate": null,
+    "join_coverage_rate": null
+  },
+  "comparisons": [],
+  "note": "Phase3+ metrics compare shadow recommendations against ledger rows with run_id/task_id/input_hash/source_input_hash joins."
+}

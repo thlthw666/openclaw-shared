@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "source": {
+    "source_type": "share_url",
+    "selected_name": "6-2 信息流拆解与输入清洗.mp4",
+    "stream_type": "M3U8_AUTO_480",
+    "segment_count": 9
+  },
+  "staging": {
+    "staging_mode": "share-direct-streaming",
+    "persistent_local_video_copy": false
+  },
+  "transcript_raw": {
+    "model": "faster-whisper-small",
+    "beam_size": 5,
+    "compute_type": "int8",
+    "text": "第二课主要讲输入清洗，如何把重复、噪音、无关信息排掉。"
+  },
+  "transcript_polished": {
+    "polished_text": "第二课主要讲输入清洗：如何把重复、噪音和无关信息排掉，并把真正值得保留的素材送入统一整理流程。",
+    "change_notes": [
+      {
+        "original": "排掉",
+        "corrected": "排掉，并把真正值得保留的素材送入统一整理流程",
+        "reason": "保留课程动作链。"
+      }
+    ]
+  },
+  "summary": {
+    "summary_markdown": "### 摘要\n本课围绕输入端治理展开，核心是降低噪音、提高后续整理效率。\n\n### 结构化大纲\n- 识别噪音输入\n- 建立筛选规则\n- 进入统一整理流程\n\n### 关键观点\n- 输入质量决定后续整理成本。\n- 过滤不是丢失信息，而是提升系统分辨率。\n\n### 行动建议\n- 先列出你每天最常见的三类噪音来源。"
+  },
+  "asr": {
+    "quality_preset": "balanced"
+  }
+}

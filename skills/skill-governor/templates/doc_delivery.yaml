@@ -1,0 +1,7 @@
+id: doc_delivery
+triggers: [文档, 总结, 复盘, 交付, 飞书, wiki]
+variables: [doc_length, update_vs_create, audience, structure_need]
+candidate_skills: [feishu_create_doc, feishu_update_doc, feishu_fetch_doc]
+success_criteria: [结构完整, 链接可用, 内容可读]
+failure_conditions: [结构混乱, 创建失败, 未返回链接]
+fallbacks: [先本地草稿再创建文档]

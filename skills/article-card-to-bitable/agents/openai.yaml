@@ -1,0 +1,3 @@
+interface:
+  display_name: "文章卡片入飞书多维表格"
+  short_description: "抓取文章、生成知识卡片并写入指定 Bitable"

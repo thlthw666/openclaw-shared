@@ -1,0 +1,181 @@
+# TrendRadar 智能筛选配置
+# 完全复刻TrendRadar的筛选和过滤能力
+
+# 关键词配置 - 支持智能语法
+keywords:
+  # 默认关键词组
+  default_groups:
+    - name: "科技热点"
+      keywords: ["+AI", "+人工智能", "+ChatGPT", "+OpenAI", "科技", "互联网", "5G", "区块链"]
+      priority: 1
+      enabled: true
+      
+    - name: "财经要闻"
+      keywords: ["+股市", "+基金", "+银行", "+经济", "投资", "金融", "A股", "美股"]
+      priority: 2
+      enabled: true
+      
+    - name: "国际时事"
+      keywords: ["国际", "美国", "欧洲", "日本", "政治", "外交", "冲突"]
+      priority: 3
+      enabled: true
+
+  # 过滤词配置
+  exclude_keywords:
+    - "娱乐八卦"
+    - "明星绯闻"
+    - "网络猎奇"
+    - "营销软文"
+    - "广告推广"
+
+# 智能语法说明:
+# +前置: 必须包含该词   例如: "+AI" 必须包含AI
+# !前置: 排除包含该词   例如: "!娱乐" 排除娱乐内容
+# 普通词: 匹配即可     例如: "科技" 匹配科技相关
+
+# 时间窗口控制
+time_windows:
+  work_mode:
+    enabled: true
+    start_time: "09:00"    # 工作时间开始
+    end_time: "18:00"      # 工作时间结束
+    timezone: "Asia/Shanghai"
+    push_frequency: "hourly"  # hourly/daily
+    
+  weekend_mode:
+    enabled: true
+    start_time: "10:00"
+    end_time: "20:00"
+    push_frequency: "daily"
+    
+  night_mode:
+    enabled: false    # 夜间不推送
+    start_time: "23:00"
+    end_time: "07:00"
+    emergency_only: true  # 仅紧急内容推送
+
+# 个性化算法权重
+algorithm_weights:
+  # 排名权重 (60%)
+  rank_factors:
+    position_1: 1.0      # 第1名
+    position_2: 0.95     # 第2名
+    position_3: 0.9      # 第3名
+    position_5: 0.85     # 第5名
+    position_10: 0.8     # 第10名
+    position_20: 0.7     # 第20名
+    position_50: 0.5     # 第50名
+    
+  # 持续性权重 (30%)
+  persistence_factors:
+    new_appeared: 0.6    # 新出现的
+    last_30min: 0.8      # 持续30分钟
+    last_1hour: 1.0      # 持续1小时
+    last_2hour: 0.9      # 持续2小时
+    last_4hour: 0.8      # 持续4小时
+    
+  # 质量权重 (10%)
+  quality_factors:
+    platform_quality: 0.4    # 平台质量分
+    content_length: 0.2      # 内容长度分
+    source_reliability: 0.3   # 信源可靠性
+    engagement_score: 0.1    # 互动指数
+
+# 内容质量评分标准
+quality_scores:
+  # 平台质量 (已在platforms.yaml中定义)
+  
+  # 内容长度评分
+  content_length:
+    min_10_chars: 0.1
+    min_20_chars: 0.3
+    min_50_chars: 0.8
+    min_100_chars: 1.0
+    
+  # 信源可靠性
+  source_reliability:
+    official_media: 1.0   # 官方媒体
+    authoritative_org: 0.95  # 权威机构
+    industry_leader: 0.9   # 行业领袖
+    verified_user: 0.8     # 认证用户
+    anonymous: 0.5         # 匿名来源
+    
+  # 互动指数 (如果可获取)
+  engagement:
+    high: 1.0     # 高互动 (评论>1000, 点赞>10000)
+    medium: 0.8   # 中等互动 (评论>100, 点赞>1000)
+    low: 0.6      # 低互动 (评论<100, 点赞<1000)
+    none: 0.4     # 无互动数据
+
+# 推送频率控制
+frequency_control:
+  # 当前榜单模式 - 高频率
+  current:
+    push_interval: 1800      # 30分钟
+    max_items_per_push: 20   # 每次最多20条
+    duplicate_threshold: 0.8 # 重复度阈值
+    
+  # 当日汇总模式 - 中频率  
+  daily:
+    push_intervals: ["09:00", "12:00", "15:00", "18:00", "21:00"]
+    max_items_per_push: 50   # 每次50条
+    include_trends: true     # 包含趋势分析
+    
+  # 增量监控模式 - 低频率
+  incremental:
+    check_interval: 600      # 10分钟检查一次
+    push_on_new: true        # 有新内容才推送
+    min_items_for_push: 5    # 最少5条才推送
+    max_interval: 7200       # 最长2小时强制推送一次
+
+# 去重和相似度控制
+deduplication:
+  enabled: true
+  similarity_threshold: 0.85  # 相似度阈值
+  time_window: 3600           # 去重时间窗口(秒)
+  algorithm: "jaccard"        # jaccard/cosine/levenshtein
+  
+# 热点评分阈值
+scoring_thresholds:
+  # 最低分数要求
+  min_total_score: 1.5        # 总分最低要求
+  min_rank_score: 0.3         # 排名分最低要求
+  
+  # 分类阈值
+  high_priority: 4.0          # 高优先级
+  medium_priority: 2.5        # 中优先级
+  low_priority: 1.5           # 低优先级
+
+# 紧急内容识别
+emergency_keywords:
+  - name: "突发事件"
+    keywords: ["突发", "紧急", "重大", "警报", "地震", "火灾", "事故", "冲突升级"]
+    boost_factor: 2.0    # 紧急内容评分倍数
+    force_push: true     # 强制推送
+    
+  - name: "重大政策"
+    keywords: ["央行", "降准", "加息", "重大政策", "新规", "国务院"]
+    boost_factor: 1.5
+    force_push: false
+
+# 语言和地区偏好
+preferences:
+  languages: ["zh-CN", "zh"]        # 中文优先
+  regions: ["CN", "HK", "TW"]        # 中国地区优先
+  exclude_foreign: false             # 不排除国外内容
+  
+# 自定义规则 (高级用户)
+custom_rules:
+  - name: "AI相关优先"
+    condition: "contains_any(['AI', '人工智能', 'ChatGPT', '机器学习'])"
+    priority_boost: 1.5
+    tags: ["technology", "AI"]
+    
+  - name: "排除低质量内容"  
+    condition: "length < 10 or contains_any(['广告', '推广', '营销'])"
+    action: "exclude"
+    
+  - name: "财经热点加权重"
+    condition: "contains_any(['股市', '基金', '投资']) and platform_quality > 0.8"
+    priority_boost: 1.2
+    tags: ["finance", "hot"]

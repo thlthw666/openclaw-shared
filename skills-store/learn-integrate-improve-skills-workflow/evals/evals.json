@@ -1,0 +1,53 @@
+{
+  "skill_name": "learn-integrate-improve-skills-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我写个脚本爬取京东商品价格，但是他们有反爬虫，用selenium老是被检测到，有没有更好的办法？我想监控 https://item.jd.com/100012345678.html 这个商品的价格变化",
+      "expectations": [
+        "识别出需要使用 Browser Use 来绕过反爬虫检测",
+        "安装 browser-use 包（使用 --break-system-packages 参数）",
+        "编写使用视觉识别的自动化脚本，提取商品价格",
+        "说明 Browser Use 如何通过模拟真人操作（鼠标轨迹、随机延迟）绕过反爬虫",
+        "运行脚本并验证能否成功提取价格"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "我想自动化测试我们的web应用，但是UI经常改，每次都要改selector太麻烦了。听说有种不用写selector的方案？能帮我在 http://localhost:3000/login 页面上自动填写用户名admin密码123456然后点登录吗",
+      "expectations": [
+        "推荐使用 Browser Use 的视觉识别方案，无需维护 DOM selector",
+        "安装依赖并处理可能的 pydantic 版本冲突",
+        "编写自然语言任务描述的自动化脚本（填写表单、点击按钮）",
+        "说明 Browser Use 如何通过截图+坐标定位代替传统 selector",
+        "执行脚本并确认登录操作是否成功"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "想爬个微信公众号文章 https://mp.weixin.qq.com/s/abc123，但是内容是js渲染的，beautifulsoup拿不到。而且试了下playwright好像也有问题，能搞定吗？主要想提取标题和正文内容",
+      "expectations": [
+        "识别出需要处理 JavaScript 动态渲染的内容",
+        "推荐使用 Browser Use 而非传统的 BeautifulSoup 或 Playwright",
+        "安装 browser-use 并解决依赖冲突（特别是 openai 版本问题）",
+        "编写脚本使用视觉识别提取标题和正文",
+        "说明为什么 Browser Use 更适合处理动态页面和反爬虫场景"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "我在用browser-use但是报错 Error: Model 'bu-latest' not found，是不是我openai key有问题？另外每次跑都要消耗好多token，有办法优化吗",
+      "expectations": [
+        "解释 bu-latest 模型需要 Browser Use 专用 API Key，不能用标准 OpenAI Key",
+        "提供解决方案：使用标准 OpenAI 模型（gpt-4o）",
+        "说明 Token 消耗高的原因（截图传输）",
+        "提供优化方案：结合 Prompt Caching 缓存通用指令",
+        "展示优化后的代码示例，说明如何将 Token 用量减少 90%"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

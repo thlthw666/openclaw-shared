@@ -1,0 +1,716 @@
+---
+name: openclaw-admin
+description: Comprehensive OpenClaw gateway maintenance and administration skill. Use when managing OpenClaw gateway configuration, agent model assignments, permission management, system health checks, or any administrative tasks related to OpenClaw deployment. Covers model configuration, agent management, permission auditing, proactive health monitoring, and troubleshooting. Triggers on requests involving openclaw configuration, agent management, model changes, permission issues, system maintenance, health checks, or administrative operations.
+---
+
+# OpenClaw Administration Skill
+
+Comprehensive administration and maintenance toolkit for OpenClaw gateway management.
+
+## Quick Reference
+
+| Task | Command/Tool | Section |
+|------|--------------|---------|
+| Check system status | `openclaw status` | Health Checks |
+| View config | `gateway config.get` | Configuration |
+| Modify models | `gateway config.patch` | Model Management |
+| List agents | `sessions_list` | Agent Management |
+| Validate config | `openclaw doctor --non-interactive` | Validation |
+
+## Core Capabilities
+
+### 1. Configuration Management
+
+#### Read Configuration
+```python
+# Get full configuration
+gateway config.get
+
+# Get specific path
+gateway config.get agents.defaults.model
+
+# View schema
+gateway config.schema
+```
+
+#### Modify Configuration
+
+**⚠️ CRITICAL RULES:**
+- `config.patch` **REPLACES** entire objects, not partial updates
+- Always include complete arrays (e.g., all agents in `agents.list`)
+- Backup before modifying: `cp ~/.openclaw/openclaw.json ~/.openclaw/openclaw.json.backup.$(date +%Y%m%d_%H%M%S)`
+
+**Safe Modification Pattern:**
+```python
+# Step 1: Get current config
+config = gateway config.get
+
+# Step 2: Modify in Python
+# Step 3: Apply with complete structure
+gateway config.patch {"agents": {"list": [...all_agents...]}}
+```
+
+### 2. Model Configuration
+
+#### Current Agent Setup (as of 2026-02-14)
+
+| Agent ID | Purpose | Model | Notes |
+|----------|---------|-------|-------|
+| defaults | Default settings | kimi-code/kimi-for-coding | Fallback model |
+| stock-analyst-agent | Investment analysis | kimi-code/kimi-for-coding | Elevated permissions |
+| writer-agent | Writing tasks | gemini-3-pro-preview-thinking | Reasoning model |
+| tech-explorer-agent | Technical research | claude-opus-4-6 | 1M context |
+| cognitive-agent | Cognitive processing | kimi-code/kimi-for-coding | Deep thinking |
+| trend-agent | Trend analysis | zai-org/GLM-4.6 | Real-time |
+
+#### Change Agent Model
+
+```python
+# Use the bundled script for safe model changes
+python3 skills/openclaw-admin/scripts/change_agent_model.py \
+  --agent stock-analyst-agent \
+  --model kimi-code/kimi-for-coding
+```
+
+Or manually:
+```python
+# 1. Backup
+cp ~/.openclaw/openclaw.json ~/.openclaw/openclaw.json.backup
+
+# 2. Read current config
+config = gateway config.get
+agents_config = config.agents
+
+# 3. Modify specific agent
+for agent in agents_config.list:
+    if agent.id == "target-agent":
+        agent.model = {"primary": "new-model-name"}
+
+# 4. Apply complete patch
+gateway config.patch {"agents": agents_config}
+
+# 5. Verify
+session_status
+```
+
+### 3. Permission Management
+
+#### Channel Permissions
+
+**WhatsApp/Feishu Channel Security:**
+```json
+{
+  "channels": {
+    "whatsapp": {
+      "allowFrom": ["+15555550123"],
+      "groups": {
+        "*": { "requireMention": true }
+      }
+    },
+    "feishu": {
+      "allowFrom": ["user_id_1", "user_id_2"],
+      "groups": {
+        "chat_id": { "requireMention": false }
+      }
+    }
+  }
+}
+```
+
+#### Agent Permissions
+
+**Security Levels:**
+- `standard`: Default, restricted tool access
+- `elevated`: Extended permissions (file operations, external calls)
+
+**Best Practice:** Only stock-analyst-agent and similar high-trust agents should have `elevated` permissions.
+
+### 4. Agent Group Management
+
+#### List All Agents
+```python
+sessions_list(limit=50)
+```
+
+#### Check Agent Status
+```python
+session_status(sessionKey="agent:stock-analyst-agent:main")
+```
+
+#### Send Message to Agent
+```python
+sessions_send(
+  sessionKey="agent:stock-analyst-agent:main",
+  message="Check stock prices for AAPL"
+)
+```
+
+#### Spawn Sub-Agent
+```python
+sessions_spawn(
+  agentId="stock-analyst-agent",
+  task="Analyze market trends",
+  label="market-analysis"
+)
+```
+
+### 5. Health Monitoring
+
+#### Automated Health Check
+
+Run the bundled health check script:
+```bash
+python3 skills/openclaw-admin/scripts/health_check.py
+```
+
+#### Manual Health Checks
+
+```python
+# Check gateway status
+openclaw status
+
+# Validate configuration
+openclaw doctor --non-interactive
+
+# View logs
+openclaw logs --tail 100
+
+# Check specific service
+openclaw health
+```
+
+#### Monitoring Checklist
+
+**Daily:**
+- [ ] Gateway running (`openclaw status`)
+- [ ] No config validation errors
+- [ ] Disk space < 80%
+- [ ] Memory usage normal
+
+**Weekly:**
+- [ ] Review agent activity logs
+- [ ] Check for failed cron jobs
+- [ ] Validate backup integrity
+- [ ] Review permission changes
+
+**Monthly:**
+- [ ] Full configuration backup
+- [ ] Security audit (permissions)
+- [ ] Update model versions
+- [ ] Clean old session files
+
+### 6. Troubleshooting
+
+#### Config Validation Failed
+
+```bash
+# Check exact errors
+openclaw doctor
+
+# Auto-fix common issues
+openclaw doctor --fix
+
+# Manual recovery
+cp ~/.openclaw/openclaw.json.backup ~/.openclaw/openclaw.json
+gateway restart
+```
+
+#### Agent Not Responding
+
+```python
+# Check agent status
+sessions_list(activeMinutes=60)
+
+# Restart agent session
+# (Spawn new session with same agent)
+sessions_spawn(agentId="problematic-agent", task="restart")
+
+# Check agent logs
+openclaw logs --agent problematic-agent
+```
+
+#### Model API Errors
+
+```python
+# Check model configuration
+gateway config.get agents.defaults.model
+
+# Verify API keys
+gateway config.get models.providers
+
+# Test with status check
+session_status
+```
+
+### 7. Backup and Recovery
+
+#### Automated Backup
+
+```bash
+# Run bundled backup script
+python3 skills/openclaw-admin/scripts/backup_config.py
+```
+
+#### Manual Backup
+
+```bash
+# Full backup
+tar -czf openclaw-full-backup-$(date +%Y%m%d).tar.gz ~/.openclaw
+
+# Config only
+cp ~/.openclaw/openclaw.json ~/openclaw-config-backup-$(date +%Y%m%d).json
+
+# Agents config
+tar -czf agents-config-backup-$(date +%Y%m%d).tar.gz ~/.openclaw/agents
+```
+
+#### Recovery
+
+```bash
+# Restore from backup
+cp ~/openclaw-config-backup-YYYYMMDD.json ~/.openclaw/openclaw.json
+gateway restart
+
+# Full restore
+tar -xzf openclaw-full-backup-YYYYMMDD.tar.gz -C /
+```
+
+## Advanced Operations
+
+### Hot Reload Configuration
+
+Most config changes apply automatically:
+- Agent settings: Hot-applied
+- Channel config: Hot-applied
+- Model assignments: Hot-applied
+- Gateway server settings: Requires restart
+
+### Environment Variables
+
+```json
+{
+  "env": {
+    "OPENROUTER_API_KEY": "sk-or-...",
+    "vars": { "GROQ_API_KEY": "gsk-..." }
+  }
+}
+```
+
+### Cron Job Management
+
+```python
+# List cron jobs
+cron action=list
+
+# Add new job
+cron action=add job={...}
+
+# Remove job
+cron action=remove jobId=xxx
+```
+
+## Reference Documentation
+
+- **[Configuration Reference](references/config_reference.md)**: Complete field reference
+- **[Model Providers](references/model_providers.md)**: Supported models and providers
+- **[Troubleshooting Guide](references/troubleshooting.md)**: Common issues and solutions
+- **[API Quick Reference](references/api_reference.md)**: All available tools and APIs
+
+## Best Practices
+
+1. **Always backup before changes**
+2. **Test in isolated session when possible**
+3. **Use `config.patch` with complete objects**
+4. **Monitor after significant changes**
+5. **Document custom configurations in MEMORY.md**
+6. **Regular health checks prevent emergencies**
+
+## Security Guidelines
+
+- Never commit API keys to git
+- Use `allowFrom` to restrict channel access
+- Review permissions quarterly
+- Enable `requireMention` for group chats
+- Keep gateway token secure
+- Monitor for unauthorized access attempts
+
+---
+
+## 运维复盘记录 (Operations Review)
+
+### 2026-02-15: OpenClaw 配置与故障排查规则
+
+#### 1. 服务管理
+
+**启动/重启/停止**
+```bash
+sudo systemctl start openclaw.service
+sudo systemctl restart openclaw.service
+sudo systemctl stop openclaw.service
+sudo systemctl status openclaw.service
+```
+
+**查看日志**
+```bash
+# 实时日志
+sudo journalctl -u openclaw.service -f
+
+# 最近N行
+sudo journalctl -u openclaw.service -n 100 --no-pager
+
+# 过滤特定内容
+sudo journalctl -u openclaw.service | grep -E "error|received message|dispatching"
+```
+
+#### 2. 端口冲突解决
+
+**检查端口占用**
+```bash
+sudo netstat -tulnp | grep 18789
+sudo lsof -i :18789
+```
+
+**停止占用端口的容器**
+```bash
+sudo docker ps -a | grep 18789
+sudo docker stop $(sudo docker ps -q --filter "publish=18789")
+sudo docker rm <container_id>
+```
+
+**强制释放端口**
+```bash
+sudo fuser -k 18789/tcp
+```
+
+#### 3. 模型配置
+
+**查看当前模型**
+```bash
+openclaw models
+```
+
+**设置默认模型**
+```bash
+openclaw models set kimi-coding/k2p5
+```
+
+**修改特定代理模型**
+```python
+import json
+
+with open('/root/.openclaw/openclaw.json', 'r') as f:
+    config = json.load(f)
+
+for agent in config['agents']['list']:
+    if agent['id'] == 'agent-name':
+        agent['model'] = {'primary': 'model-name'}
+        # 或删除 model 使用默认: del agent['model']
+
+with open('/root/.openclaw/openclaw.json', 'w') as f:
+    json.dump(config, f, indent=2, ensure_ascii=False)
+```
+
+#### 4. 代理管理
+
+**查看代理列表**
+```bash
+openclaw agents list
+openclaw agents list --bindings  # 查看路由规则
+```
+
+**Bindings 配置格式**
+```json
+{
+  "bindings": [
+    {
+      "agentId": "agent-name",
+      "match": {
+        "channel": "feishu",
+        "accountId": "account-name"
+      }
+    }
+  ]
+}
+```
+
+**注意**：
+- `match` 中只能有 `channel` 和 `accountId`
+- 不能使用 `account`、`peer` 等字段
+- `accountId` 必须与 `channels.feishu.accounts` 中的 key 匹配
+
+#### 5. 飞书配置
+
+**查看飞书账号**
+```bash
+cat ~/.openclaw/openclaw.json | jq '.channels.feishu.accounts'
+```
+
+**飞书账号配置格式**
+```json
+{
+  "channels": {
+    "feishu": {
+      "accounts": {
+        "account-name": {
+          "appId": "cli_xxx",
+          "appSecret": "xxx",
+          "name": "显示名称",
+          "agentId": "对应的agent-id"
+        }
+      }
+    }
+  }
+}
+```
+
+**用户授权（Pairing）**
+```bash
+# 查看待授权用户
+openclaw pairing list feishu
+
+# 批准用户
+openclaw pairing approve feishu <配对码>
+```
+
+#### 6. 配置文件管理
+
+**备份配置**
+```bash
+cp ~/.openclaw/openclaw.json ~/.openclaw/openclaw.json.backup_$(date +%Y%m%d_%H%M%S)
+```
+
+**恢复配置**
+```bash
+cp ~/.openclaw/openclaw.json.backup_xxx ~/.openclaw/openclaw.json
+sudo systemctl restart openclaw.service
+```
+
+**配置验证**
+```bash
+openclaw doctor
+openclaw doctor --fix  # 自动修复配置问题
+```
+
+#### 7. 常见问题排查
+
+**问题：飞书消息无回复**
+
+检查步骤：
+1. 查看消息是否被接收：`grep "received message" 日志`
+2. 查看是否有 dispatching：`grep "dispatching to agent" 日志`
+3. 查看是否有回复：`grep "dispatch complete" 日志` 检查 `replies` 数量
+4. 检查用户是否已授权：`openclaw pairing list feishu`
+
+**问题：路由到错误的 agent**
+
+解决方案：
+1. 检查 bindings 配置：`cat ~/.openclaw/openclaw.json | jq '.bindings'`
+2. 确认 `accountId` 与飞书账号名称匹配
+3. 确认 `agentId` 字段存在于飞书账号配置中
+
+**问题：配置无效**
+
+解决方案：
+1. 运行 `openclaw doctor` 检查配置错误
+2. 使用 `openclaw doctor --fix` 自动修复
+3. 删除不支持的配置字段（如 `routing`、`memory` 等）
+
+#### 8. 批量操作脚本模板
+
+**批量修改代理模型**
+```python
+import json
+
+with open('/root/.openclaw/openclaw.json', 'r') as f:
+    config = json.load(f)
+
+# 除了特定代理，其他都用默认模型
+for agent in config['agents']['list']:
+    if agent['id'] not in ['tech-explorer-agent']:
+        if 'model' in agent:
+            del agent['model']
+    else:
+        agent['model'] = {'primary': 'yunyi-claude/claude-opus-4-6'}
+
+with open('/root/.openclaw/openclaw.json', 'w') as f:
+    json.dump(config, f, indent=2, ensure_ascii=False)
+```
+
+**批量添加 bindings**
+```python
+import json
+
+with open('/root/.openclaw/openclaw.json', 'r') as f:
+    config = json.load(f)
+
+agents = ['writer-agent', 'tech-explorer-agent', 'cognitive-agent', 'trend-agent']
+config['bindings'] = [
+    {
+        'agentId': agent,
+        'match': {'channel': 'feishu', 'accountId': agent}
+    }
+    for agent in agents
+]
+
+with open('/root/.openclaw/openclaw.json', 'w') as f:
+    json.dump(config, f, indent=2, ensure_ascii=False)
+```
+
+#### 9. 关键配置路径
+
+- 主配置：`~/.openclaw/openclaw.json`
+- 代理目录：`~/.openclaw/agents/<agent-name>/agent/`
+- 模型配置：`~/.openclaw/agents/<agent-name>/agent/models.json`
+- 认证配置：`~/.openclaw/agents/<agent-name>/agent/auth-profiles.json`
+- 备份目录：`~/.openclaw/*.bak` 或 `~/.openclaw/*.backup*`
+
+#### 10. 重要提示
+
+1. **修改配置后必须重启服务**才能生效
+2. **bindings 配置格式严格**，不支持的字段会导致启动失败
+3. **用户授权是必需的**，未授权用户无法收到回复
+4. **配置文件使用 JSON 格式**，修改时注意语法正确性
+5. **备份配置文件**再进行重大修改
+
+---
+
+### 2026-02-14: Kimi Coding 内置登录配置
+
+#### 背景
+用户要求配置内置 kimi-coding 提供商，使用专属 API Key 替代原有本地代理配置。
+
+#### 配置变更过程
+
+**初始状态：**
+- `kimi-code` provider: `baseUrl: http://127.0.0.1:18899/coding/v1`
+- apiKey: 旧密钥
+
+**变更步骤：**
+
+1. **第一次尝试** (13:28 UTC)
+   - 误将 endpoint 改为 Moonshot 官方 API (`api.moonshot.cn`)
+   - 验证失败：密钥不是官方 API key
+   - 回滚决策
+
+2. **正确配置** (13:37 UTC)
+   - 识别到密钥是 **内置本地代理服务** 的认证密钥
+   - 确认本地服务运行在 `http://127.0.0.1:18899`
+   - 更新 `kimi-code` provider 配置
+
+**最终配置：**
+```json
+{
+  "kimi-code": {
+    "baseUrl": "http://127.0.0.1:18899/coding/v1",
+    "apiKey": "sk-kimi-KixXTZdQaDfDtMM4BPo7dXOP6SedH9GhgJBYEUanSDgpiAu4sdOH9AvrD8Ed8KG1",
+    "api": "openai-completions",
+    "models": [{
+      "id": "kimi-for-coding",
+      "contextWindow": 262144,
+      "maxTokens": 32768
+    }]
+  }
+}
+```
+
+**影响范围：**
+- ✅ stock-analyst-agent (投资分析师)
+- ✅ cognitive-agent (认知代理)
+- ✅ trend-agent (热点追踪)
+- ✅ 默认代理 (defaults)
+
+#### 关键经验
+
+**1. 密钥类型识别**
+- 不是所有 `sk-` 开头的密钥都是官方 API key
+- 本地代理服务通常有自己的认证机制
+- 验证方式：`curl -H "Authorization: Bearer $KEY" $ENDPOINT/models`
+
+**2. Endpoint 识别技巧**
+- `/v1/models` 返回 404 → 尝试其他路径（如 `/coding/v1/models`）
+- 返回 `invalid_authentication_error` = 密钥问题
+- 返回模型列表 = 配置正确
+
+**3. 配置验证流程**
+```bash
+# 1. 测试连接
+curl -H "Authorization: Bearer $KEY" $ENDPOINT/models
+
+# 2. 确认返回
+{"data":[{"id":"kimi-for-coding",...}]}
+
+# 3. 应用配置
+gateway config.patch
+
+# 4. 自动重启验证
+session_status
+```
+
+#### 问题与解决
+
+| 问题 | 原因 | 解决方案 |
+|------|------|----------|
+| 官方 API 验证失败 | 密钥非官方签发 | 识别为本地代理密钥 |
+| 404 Not Found | 路径错误 | 使用 `/coding/v1` 而非 `/v1` |
+| 密钥无效错误 | 字符转义问题 | 仔细核对密钥完整字符串 |
+
+#### 后续建议
+
+1. **文档化本地服务端点**
+   - 记录所有本地代理服务的地址和路径
+   - 保存各服务的认证方式和密钥来源
+
+2. **标准化验证脚本**
+   ```bash
+   # 建议添加到 health_check.py
+   def verify_kimi_coding():
+       endpoint = "http://127.0.0.1:18899/coding/v1"
+       key = config.models.providers.kimi-code.apiKey
+       # 自动验证并报告状态
+   ```
+
+3. **配置版本控制**
+   - 重大变更前自动备份
+   - 记录变更时间和操作人
+   - 保留回滚路径
+
+---
+
+*复盘记录由系统自动生成，用于积累运维经验*
+
+
+## User-Learned Best Practices & Constraints
+
+> **Auto-Generated Section**: This section is maintained by `skill-evolution-manager`. Do not edit manually.
+
+### Evolution 2026-02-15: OpenClaw 配置与故障排查规则
+
+**类型**: 文档增强 (enhancement)  
+**来源**: 用户提供的运维文档  
+**影响**: 大幅提升故障排查效率，提供标准化的运维操作指南
+
+**新增内容概览**:
+
+| 章节 | 内容 |
+|------|------|
+| 1. 服务管理 | systemctl 操作、日志查看命令 |
+| 2. 端口冲突解决 | netstat/lsof/docker 端口管理 |
+| 3. 模型配置 | openclaw models CLI、Python 脚本修改 |
+| 4. 代理管理 | agents list、bindings 配置格式 |
+| 5. 飞书配置 | 账号配置、Pairing 用户授权 |
+| 6. 配置文件管理 | 备份/恢复/验证流程 |
+| 7. 常见问题排查 | 消息无回复、路由错误、配置无效诊断 |
+| 8. 批量操作脚本 | 修改模型、添加 bindings 模板 |
+| 9. 关键配置路径 | 所有重要文件位置速查 |
+| 10. 重要提示 | 5条运维最佳实践 |
+
+**关键要点**:
+- ✅ 修改配置后必须重启服务
+- ✅ bindings 配置格式严格，不支持 `account`、`peer` 等字段
+- ✅ 用户授权是必需的，未授权用户无法收到回复
+- ✅ 配置文件使用 JSON 格式
+- ✅ 备份配置文件再进行重大修改
+
+**文件位置**:
+- evolution.json: `~/.openclaw/workspace/skills/openclaw-admin/evolution.json`
+- 更新记录: 运维复盘记录章节 (2026-02-15)

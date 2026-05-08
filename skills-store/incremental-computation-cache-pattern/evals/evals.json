@@ -1,0 +1,53 @@
+{
+  "skill_name": "incremental-computation-cache-pattern",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的知识库编译太慢了，每次改一个文件都要重新处理所有 markdown，能不能只编译变化的部分？项目在 ~/.openclaw/skill-wiki/my-docs",
+      "expectations": [
+        "创建 incremental_cache.py 装饰器文件",
+        "实现基于文件 mtime 的状态验证器",
+        "使用 @incremental 装饰器包装编译函数",
+        "首次运行全量计算，后续运行只处理变化文件",
+        "输出缓存命中/未命中的日志信息"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "我有个数据处理脚本 process_logs.py，每次跑都要重新算，但其实输入文件 /data/logs/*.json 大部分都没变。能帮我加个缓存吗？最好能自动检测文件变化",
+      "expectations": [
+        "实现增量计算装饰器",
+        "设计基于输入文件哈希的缓存键",
+        "创建文件变化检测的状态验证器",
+        "修改 process_logs.py 使用装饰器",
+        "验证缓存在文件未变化时生效"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "我在做代码索引工具，每次都要扫描整个 src/ 目录重新建索引，但实际上只有几个文件改了。有没有类似 CocoIndex 那种增量更新的方案？",
+      "expectations": [
+        "参考 CocoIndex 设计实现双重哈希策略",
+        "创建 code_ast hash + input_content hash 的缓存键",
+        "实现状态验证机制检测代码变化",
+        "提供声明式 API（装饰器）",
+        "解释为什么需要双重哈希"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "报表生成脚本 generate_report.py 跑一次要 10 分钟，但数据库里的数据其实很少更新。能不能做个 memoization，只有数据变了才重新算？需要检查 PostgreSQL 表的最后更新时间",
+      "expectations": [
+        "实现增量计算装饰器",
+        "创建基于数据库状态的验证器（查询表的 last_modified）",
+        "设计缓存键包含查询逻辑哈希",
+        "集成到 generate_report.py",
+        "处理数据库连接和状态查询逻辑"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

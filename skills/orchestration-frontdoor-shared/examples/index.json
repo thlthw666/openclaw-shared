@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "case_count": 6,
+  "cases": [
+    {
+      "name": "queue_insert_ready",
+      "example_file": "examples/queue_insert_ready.json"
+    },
+    {
+      "name": "queue_duplicate_noop",
+      "example_file": "examples/queue_duplicate_noop.json"
+    },
+    {
+      "name": "queue_duplicate_error",
+      "example_file": "examples/queue_duplicate_error.json"
+    },
+    {
+      "name": "queue_duplicate_skip",
+      "example_file": "examples/queue_duplicate_skip.json"
+    },
+    {
+      "name": "queue_duplicate_replace",
+      "example_file": "examples/queue_duplicate_replace.json"
+    },
+    {
+      "name": "runtime_insert_legacy",
+      "example_file": "examples/runtime_insert_legacy.json"
+    }
+  ]
+}

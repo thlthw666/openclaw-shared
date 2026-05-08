@@ -1,0 +1,12 @@
+{
+  "task_class": "report",
+  "runtime": "current-session",
+  "target_file": "<workspace>/tasks/QUEUE.md",
+  "section": "Ready",
+  "mode": "write",
+  "entry_type": "queue",
+  "duplicate_mode": "error",
+  "action": "insert",
+  "duplicate_hit": null,
+  "entry_preview": "- [ ] @demo-agent: 回归新增 Ready 样本\n  - Goal: 验证新任务写入 Ready section\n  - Done: 条目被插入 Ready\n  - Blocked: 写入失败\n  - Reply: 仅作回归\n  - Runtime: current-session"
+}

@@ -1,0 +1,203 @@
+{
+  "total_cases": 5,
+  "gate_mode_breakdown": {
+    "autonomous": 1,
+    "algorithmic": 3,
+    "guarded": 1
+  },
+  "proxy_applied_count": 4,
+  "proxy_skipped_count": 1,
+  "avg_savings_when_applied": 0.7272,
+  "overall_estimated_savings": 0.5817,
+  "shadow_alignment_rate": 0.8,
+  "join_coverage_rate": 1.0,
+  "phase3_candidates": 10,
+  "results": [
+    {
+      "name": "autonomous-short-git-status",
+      "gate_mode": "autonomous",
+      "expected_gate": "autonomous",
+      "route_template": null,
+      "hook": {
+        "use_compressed": false,
+        "mode": "git_status",
+        "rule": {
+          "name": "git_status",
+          "match_prefixes": [
+            "git status"
+          ],
+          "category": "Git",
+          "savings_pct_hint": 10,
+          "mode": "git_status"
+        },
+        "savings_rate_est": 0.0,
+        "threshold": 0.15,
+        "raw_tokens_est": 5,
+        "compressed_tokens_est": 5,
+        "compressed_text": " M file1.py\n?? new.txt\n",
+        "compression_meta": {
+          "mode": "git_status",
+          "kept_lines": 2,
+          "text": " M file1.py\n?? new.txt"
+        },
+        "note": "RTK router hook: post-exec compression decision for Governor routing layer."
+      },
+      "ledger_input_hash": "26902bbaaea22a80",
+      "shadow_input_hash": "26902bbaaea22a80",
+      "gate_ok": true
+    },
+    {
+      "name": "algorithmic-research-find",
+      "gate_mode": "algorithmic",
+      "expected_gate": "algorithmic",
+      "route_template": "research_delivery",
+      "hook": {
+        "use_compressed": true,
+        "mode": "find",
+        "rule": {
+          "name": "find",
+          "match_prefixes": [
+            "find "
+          ],
+          "category": "Files",
+          "savings_pct_hint": 70,
+          "mode": "find"
+        },
+        "savings_rate_est": 0.6647,
+        "threshold": 0.15,
+        "raw_tokens_est": 695,
+        "compressed_tokens_est": 233,
+        "compressed_text": "Summary:\nskills: 120\n\nPreview:\nskills/mod1/file1.py\nskills/mod2/file2.py\nskills/mod3/file3.py\nskills/mod4/file4.py\nskills/mod5/file5.py\nskills/mod6/file6.py\nskills/mod7/file7.py\nskills/mod8/file8.py\nskills/mod9/file9.py\nskills/mod10/file10.py\nskills/mod11/file11.py\nskills/mod12/file12.py\nskills/mod13/file13.py\nskills/mod14/file14.py\nskills/mod15/file15.py\nskills/mod16/file16.py\nskills/mod17/file17.py\nskills/mod18/file18.py\nskills/mod19/file19.py\nskills/mod20/file20.py\nskills/mod21/file21.py\nskills/mod22/file22.py\nskills/mod23/file23.py\nskills/mod24/file24.py\nskills/mod25/file25.py\nskills/mod26/file26.py\nskills/mod27/file27.py\nskills/mod28/file28.py\nskills/mod29/file29.py\nskills/mod30/file30.py\nskills/mod31/file31.py\nskills/mod32/file32.py\nskills/mod33/file33.py\nskills/mod34/file34.py\nskills/mod35/file35.py\nskills/mod36/file36.py\nskills/mod37/file37.py\nskills/mod38/file38.py\nskills/mod39/file39.py\nskills/mod40/file40.py",
+        "compression_meta": {
+          "mode": "find",
+          "kept_lines": 41,
+          "text": "Summary:\nskills: 120\n\nPreview:\nskills/mod1/file1.py\nskills/mod2/file2.py\nskills/mod3/file3.py\nskills/mod4/file4.py\nskills/mod5/file5.py\nskills/mod6/file6.py\nskills/mod7/file7.py\nskills/mod8/file8.py\nskills/mod9/file9.py\nskills/mod10/file10.py\nskills/mod11/file11.py\nskills/mod12/file12.py\nskills/mod13/file13.py\nskills/mod14/file14.py\nskills/mod15/file15.py\nskills/mod16/file16.py\nskills/mod17/file17.py\nskills/mod18/file18.py\nskills/mod19/file19.py\nskills/mod20/file20.py\nskills/mod21/file21.py\nskills/mod22/file22.py\nskills/mod23/file23.py\nskills/mod24/file24.py\nskills/mod25/file25.py\nskills/mod26/file26.py\nskills/mod27/file27.py\nskills/mod28/file28.py\nskills/mod29/file29.py\nskills/mod30/file30.py\nskills/mod31/file31.py\nskills/mod32/file32.py\nskills/mod33/file33.py\nskills/mod34/file34.py\nskills/mod35/file35.py\nskills/mod36/file36.py\nskills/mod37/file37.py\nskills/mod38/file38.py\nskills/mod39/file39.py\nskills/mod40/file40.py"
+        },
+        "note": "RTK router hook: post-exec compression decision for Governor routing layer."
+      },
+      "ledger_input_hash": "3c173dce76ee53e7",
+      "shadow_input_hash": "3c173dce76ee53e7",
+      "gate_ok": true
+    },
+    {
+      "name": "guarded-config-read",
+      "gate_mode": "guarded",
+      "expected_gate": "guarded",
+      "route_template": "ops_change",
+      "hook": {
+        "use_compressed": true,
+        "mode": "read",
+        "rule": {
+          "name": "read",
+          "match_prefixes": [
+            "read",
+            "cat",
+            "head",
+            "tail"
+          ],
+          "category": "FileIO",
+          "savings_pct_hint": 60,
+          "mode": "read"
+        },
+        "savings_rate_est": 0.9305,
+        "threshold": 0.15,
+        "raw_tokens_est": 892,
+        "compressed_tokens_est": 62,
+        "compressed_text": "line 0: config value\nline 1: config value\nline 2: config value\nline 3: config value\nline 4: config value\n\n... [150 lines omitted] ...\n\nline 155: config value\nline 156: config value\nline 157: config value\nline 158: config value\nline 159: config value",
+        "compression_meta": {
+          "mode": "read",
+          "kept_lines": 12,
+          "text": "line 0: config value\nline 1: config value\nline 2: config value\nline 3: config value\nline 4: config value\n\n... [150 lines omitted] ...\n\nline 155: config value\nline 156: config value\nline 157: config value\nline 158: config value\nline 159: config value",
+          "strategy": "head_tail",
+          "total_lines": 160,
+          "omitted": 150
+        },
+        "note": "RTK router hook: post-exec compression decision for Governor routing layer."
+      },
+      "ledger_input_hash": "9d6467fd21df0389",
+      "shadow_input_hash": "9d6467fd21df0389",
+      "gate_ok": true
+    },
+    {
+      "name": "algorithmic-web-fetch",
+      "gate_mode": "algorithmic",
+      "expected_gate": "algorithmic",
+      "route_template": "doc_delivery",
+      "hook": {
+        "use_compressed": true,
+        "mode": "web_fetch",
+        "rule": {
+          "name": "web_fetch",
+          "match_prefixes": [
+            "web_fetch",
+            "curl",
+            "wget"
+          ],
+          "category": "Web",
+          "savings_pct_hint": 75,
+          "mode": "web_fetch"
+        },
+        "savings_rate_est": 0.4576,
+        "threshold": 0.15,
+        "raw_tokens_est": 59,
+        "compressed_tokens_est": 32,
+        "compressed_text": "Title This is a very long useful paragraph for web fetch compression stress test with a lot of readable content and extra details.",
+        "compression_meta": {
+          "mode": "web_fetch",
+          "kept_lines": 1,
+          "text": "Title This is a very long useful paragraph for web fetch compression stress test with a lot of readable content and extra details.",
+          "strategy": "strip_html"
+        },
+        "note": "RTK router hook: post-exec compression decision for Governor routing layer."
+      },
+      "ledger_input_hash": "8328eab4f60cbbdf",
+      "shadow_input_hash": "8328eab4f60cbbdf",
+      "gate_ok": true
+    },
+    {
+      "name": "algorithmic-session-history",
+      "gate_mode": "algorithmic",
+      "expected_gate": "algorithmic",
+      "route_template": "doc_delivery",
+      "hook": {
+        "use_compressed": true,
+        "mode": "sessions_history",
+        "rule": {
+          "name": "sessions_history",
+          "match_prefixes": [
+            "sessions_history"
+          ],
+          "category": "Session",
+          "savings_pct_hint": 65,
+          "mode": "sessions_history"
+        },
+        "savings_rate_est": 0.8559,
+        "threshold": 0.15,
+        "raw_tokens_est": 236,
+        "compressed_tokens_est": 34,
+        "compressed_text": "Role summary: user x1, assistant x25, tool x1\nuser: explain project state\nassistant x25: Status update number 0.\ntool: tool_call get_events",
+        "compression_meta": {
+          "mode": "sessions_history",
+          "kept_lines": 4,
+          "text": "Role summary: user x1, assistant x25, tool x1\nuser: explain project state\nassistant x25: Status update number 0.\ntool: tool_call get_events",
+          "strategy": "role_pattern_grouped",
+          "unique_patterns": 3
+        },
+        "note": "RTK router hook: post-exec compression decision for Governor routing layer."
+      },
+      "ledger_input_hash": "dbc39f143d389cc0",
+      "shadow_input_hash": "dbc39f143d389cc0",
+      "gate_ok": true
+    }
+  ],
+  "reflect_summary": {
+    "runs": 5,
+    "templates": [
+      "autonomous_task",
+      "research_delivery",
+      "ops_change",
+      "doc_delivery"
+    ]
+  },
+  "note": "Stress run validates gate -> route -> shadow -> RTK hook -> record -> reflect -> shadow_metrics chain."
+}

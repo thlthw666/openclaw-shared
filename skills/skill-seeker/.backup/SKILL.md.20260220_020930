@@ -1,0 +1,418 @@
+---
+name: skill-seeker
+description: AI技能包自动生成工具，将文档网站、GitHub仓库和PDF转换为Claude/Gemini/ChatGPT技能包。支持文档抓取、代码AST分析、多源融合冲突检测。20-40分钟自动生成，支持多平台导出。
+---
+
+# Skill Seeker - AI技能包自动生成工具
+
+## 概述
+
+Skill Seeker是一个自动化工具，可以将文档网站、GitHub仓库和PDF文件转换为AI技能包（支持Claude、Gemini、ChatGPT）。
+
+**核心价值**：
+- ⏱️ 20-40分钟自动生成技能包，而不是数小时手动工作
+- 🔍 同时分析文档和代码，发现不一致之处
+- 🤖 支持多个LLM平台
+- 🏢 企业级特性：私有仓库、CI/CD集成
+
+## 核心功能
+
+### 1️⃣ 文档网站抓取
+- 自动检测llms.txt文件（速度提升10倍）
+- 通用网页抓取器
+- 智能分类和代码语言检测
+- 8个预设配置（Godot、React、Vue、Django、FastAPI等）
+
+### 2️⃣ GitHub仓库分析
+- 深度AST代码解析（Python、JS、TS、Java、C++、Go）
+- API提取（函数、类、方法、参数、类型）
+- 仓库元数据（README、文件树、语言分布、Stars）
+- Issues和PR分析
+- CHANGELOG和发布历史
+
+### 3️⃣ PDF处理
+- 基础文本提取
+- OCR扫描PDF
+- 密码保护PDF处理
+- 表格提取
+- 并行处理（3倍加速）
+
+### 4️⃣ 多源融合与冲突检测 ⭐
+- 组合文档 + GitHub + PDF
+- 自动检测文档和代码之间的差异
+- 智能冲突解决
+- 透明报告（并排比较，⚠️警告）
+- 文档差距分析
+
+### 5️⃣ 多平台支持
+| 平台 | 格式 | 自动上传 | AI增强 |
+|------|------|----------|--------|
+| Claude AI | ZIP + YAML | ✅ | ✅ |
+| Google Gemini | tar.gz | ✅ | ✅ |
+| OpenAI ChatGPT | ZIP + Vector Store | ✅ | ✅ |
+| Generic Markdown | ZIP | ❌ 手动 | ❌ |
+
+## 安装方法
+
+### 方式1：PyPI安装（推荐）
+
+```bash
+# 基础安装（仅Claude支持）
+pip install skill-seekers
+
+# 安装Gemini支持
+pip install skill-seekers[gemini]
+
+# 安装OpenAI支持
+pip install skill-seekers[openai]
+
+# 安装所有平台
+pip install skill-seekers[all-llms]
+```
+
+### 方式2：从源码安装
+
+```bash
+git clone https://github.com/yusufkaraaslan/Skill_Seekers.git
+cd Skill_Seekers
+pip install -e .
+```
+
+### 方式3：Docker
+
+```bash
+docker pull yusufkaraaslan/skill-seekers:latest
+docker run -it skill-seekers scrape --interactive
+```
+
+## 使用方法
+
+### 快速开始（3步）
+
+#### 步骤1：使用预设配置
+
+```bash
+# Godot引擎
+skill-seekers scrape --config configs/godot.json
+
+# React
+skill-seekers scrape --config configs/react.json
+
+# Vue.js
+skill-seekers scrape --config configs/vue.json
+
+# Django
+skill-seekers scrape --config configs/django.json
+
+# FastAPI
+skill-seekers scrape --config configs/fastapi.json
+```
+
+#### 步骤2：增强SKILL.md（推荐）
+
+```bash
+# 本地增强（无需API密钥，使用Claude Code Max）
+skill-seekers enhance output/godot/
+```
+
+**效果**：60秒内显著提升SKILL.md质量
+
+#### 步骤3：打包技能
+
+```bash
+skill-seekers package output/godot/
+```
+
+完成！现在你有了`godot.zip`可以使用。
+
+### 高级用法
+
+#### 交互式模式
+
+```bash
+skill-seekers scrape --interactive
+```
+
+#### 快速命令
+
+```bash
+skill-seekers scrape --name react --url https://react.dev/
+```
+
+#### 统一多源抓取（NEW - v2.0.0）
+
+```bash
+# 组合文档 + GitHub代码
+skill-seekers unified --config configs/react_unified.json
+```
+
+**自动检测文档和代码之间的冲突！**
+
+#### 导出到不同平台
+
+```bash
+# Claude AI（默认）
+skill-seekers package output/react/
+skill-seekers upload react.zip
+
+# Google Gemini
+skill-seekers package output/react/ --target gemini
+skill-seekers upload react-gemini.tar.gz --target gemini
+
+# OpenAI ChatGPT
+skill-seekers package output/react/ --target openai
+skill-seekers upload react-openai.zip --target openai
+
+# Generic Markdown
+skill-seekers package output/react/ --target markdown
+```
+
+### 使用现有数据（快速）
+
+如果已经抓取过一次：
+
+```bash
+skill-seekers scrape --config configs/godot.json
+
+# 提示时选择：
+✓ Found existing data: 245 pages
+Use existing data? (y/n): y
+
+# 几秒内完成！
+```
+
+或使用`--skip-scrape`：
+
+```bash
+skill-seekers scrape --config configs/godot.json --skip-scrape
+```
+
+## 配置文件结构
+
+### 单源配置（文档）
+
+```json
+{
+  "name": "react",
+  "version": "1.0.0",
+  "start_urls": [
+    "https://react.dev/learn",
+    "https://react.dev/reference"
+  ],
+  "base_domain": "react.dev",
+  "max_pages": 500,
+  "llms_txt_url": "https://react.dev/llms.txt",
+  "selectors": {
+    "content": "article, main",
+    "code": "pre code",
+    "exclude": "nav, footer, .sidebar"
+  },
+  "categories": {
+    "getting-started": ["learn", "tutorial"],
+    "api-reference": ["reference", "api"],
+    "hooks": ["hooks", "use"]
+  }
+}
+```
+
+### 统一多源配置（文档 + GitHub）
+
+```json
+{
+  "name": "react_unified",
+  "version": "2.0.0",
+  "sources": [
+    {
+      "type": "docs",
+      "priority": 1,
+      "url": "https://react.dev/",
+      "llms_txt_url": "https://react.dev/llms.txt"
+    },
+    {
+      "type": "github",
+      "priority": 2,
+      "repo": "facebook/react",
+      "branch": "main",
+      "analysis": {
+        "ast": true,
+        "issues": true,
+        "releases": true
+      }
+    }
+  ],
+  "conflict_detection": {
+    "enabled": true,
+    "resolution": "ai"
+  }
+}
+```
+
+## Pro技巧
+
+### 1. 小范围测试
+
+```json
+{
+  "max_pages": 20  // 仅测试20页
+}
+```
+
+### 2. 即时重建
+
+```bash
+# 首次抓取后，可以即时重建：
+skill-seekers scrape --config configs/react.json --skip-scrape
+```
+
+### 3. 创建自定义配置
+
+```bash
+# 复制预设
+cp configs/react.json configs/myframework.json
+
+# 编辑它
+nano configs/myframework.json
+
+# 使用它
+skill-seekers scrape --config configs/myframework.json
+```
+
+### 4. MCP集成
+
+```bash
+# 自然语言调用
+"抓取GitHub仓库 facebook/react"
+```
+
+## 输出结构
+
+```
+output/
+├── godot_data/          # 原始抓取数据（可重用！）
+└── godot/               # 技能
+    ├── SKILL.md        # 包含真实代码示例！
+    └── references/     # 组织好的文档
+```
+
+## 环境变量
+
+```bash
+# Claude AI
+export ANTHROPIC_API_KEY=your_key_here
+
+# Google Gemini
+export GOOGLE_API_KEY=your_key_here
+
+# OpenAI
+export OPENAI_API_KEY=your_key_here
+
+# GitHub（可选，用于私有仓库）
+export GITHUB_TOKEN=your_token_here
+```
+
+## 适用场景
+
+### 开发者
+从文档 + GitHub仓库创建技能，带冲突检测
+
+### 游戏开发者
+为游戏引擎生成技能（Godot文档 + GitHub、Unity等）
+
+### 团队
+将内部文档 + 代码仓库组合成单一真理源
+
+### 学习者
+从文档、代码示例和PDF构建全面的技能
+
+### 开源维护者
+分析仓库以发现文档差距和过时的示例
+
+## 故障排查
+
+### 问题1：抓取速度慢
+**解决**：
+- 检查是否有llms.txt文件（快10倍）
+- 使用`--max-pages`限制页面数
+- 启用缓存
+
+### 问题2：GitHub访问失败
+**解决**：
+- 设置`GITHUB_TOKEN`环境变量
+- 检查仓库是否为私有
+- 验证token权限
+
+### 问题3：增强失败
+**解决**：
+- 检查API密钥
+- 使用`--enhance-local`（无需API）
+- 查看错误日志
+
+### 问题4：PDF提取不完整
+**解决**：
+- 启用OCR：`--enable-ocr`
+- 检查PDF是否加密
+- 尝试不同的PDF库
+
+## 资源链接
+
+- **官方网站**：https://skillseekersweb.com/
+- **GitHub仓库**：https://github.com/yusufkaraaslan/Skill_Seekers
+- **PyPI包**：https://pypi.org/project/skill-seekers/
+- **文档**：https://github.com/yusufkaraaslan/Skill_Seekers/tree/main/docs
+- **项目看板**：https://github.com/users/yusufkaraaslan/projects/2
+- **Twitter**：https://x.com/_yUSyUS_
+
+## 版本信息
+
+- **当前版本**：v2.7.4
+- **许可证**：MIT
+- **Python要求**：3.10+
+- **测试覆盖**：1200+ 测试通过
+
+## 贡献指南
+
+查看[CONTRIBUTING.md](https://github.com/yusufkaraaslan/Skill_Seekers/blob/main/CONTRIBUTING.md)了解如何参与贡献。
+
+## 完整工作流示例
+
+```bash
+# 1. 安装（一次性）
+pip install skill-seekers[all-llms]
+
+# 2. 抓取React文档并进行本地增强
+skill-seekers scrape --config configs/react.json --enhance-local
+# 等待15-30分钟（抓取）+ 60秒（增强）
+
+# 3. 打包
+skill-seekers package output/react/
+
+# 4. 上传到Claude（可选）
+skill-seekers upload react.zip
+
+# 5. 在Claude中使用react.zip！
+```
+
+**替代方案：延迟增强**
+
+```bash
+# 2a. 仅抓取（无增强）
+skill-seekers scrape --config configs/react.json
+
+# 2b. 稍后增强
+skill-seekers enhance output/react/
+
+# 3. 打包
+skill-seekers package output/react/
+```
+
+---
+
+## 🎯 核心理念
+
+> **"如果你想让AI理解一个框架，不要只喂文档，也要喂代码。"**
+
+Skill Seeker通过融合多个来源并检测冲突，确保AI获得的知识既全面又准确。
+
+---
+
+*最后更新：2026-02-13*

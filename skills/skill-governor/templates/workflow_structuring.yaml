@@ -1,0 +1,7 @@
+id: workflow_structuring
+triggers: [方案, 架构, 工作流, 编排, 路线图, 设计, goal, checkpoint, delivery, 验收标准]
+variables: [complexity, dependencies, delivery_need, rollout_plan]
+candidate_skills: [clawops, planning-with-files, feishu_create_doc]
+success_criteria: [结构清晰, 可执行, 边界明确]
+failure_conditions: [只有空话, 无实施顺序, 缺验收]
+fallbacks: [先输出MVP路径]

@@ -1,0 +1,505 @@
+# 13 QMT Python API 文档目录索引
+
+> 来源：`https://qmt.ptradeapi.com/QMT_Python_API_Doc.html`
+> 由 `scripts/pull_qmt_api_toc.py` 自动抽取站内目录锚点生成
+> 目录项总数：**467**
+
+## 使用方法
+
+- 先看本文件，确定要跳去的官方文档章节。
+- 再结合 `14-qmt-contextinfo-and-data-map.md`、`15-qmt-trading-and-callback-map.md`、`16-qmt-appendix-and-object-map.md` 做人工理解。
+- 本文件偏机器索引，不替代人工解释层。
+
+## 01-策略生命周期与运行机制（17）
+
+- `#id2` 1. 创建策略
+- `#id3` 1.1. 策略示例
+- `#python` 1.1.1. 一个简单的 Python 策略
+- `#id4` 1.2. 运行机制
+- `#id5` 1.2.1. 重要概念
+- `#id6` 1.2.2. Python 策略运行机制
+- `#id7` 1.2.3. Python 交易函数运行机制
+- `#id8` 2. 创建一个 Python 策略
+- `#id9` 2.1. 新建一个 Python 策略
+- `#id10` 2.2. 策略编写
+- `#id11` 2.3. 补充数据
+- `#id12` 2.4. 策略运行
+- `#id13` 2.5. 策略调试
+- `#id14` 2.6. 策略回测
+- `#id15` 2.7. 回测、运行两种模式的区别
+- `#init` （1）初始化函数 init()
+- `#handlebar` （2）行情事件函数 handlebar()
+
+## 02-ContextInfo 对象（73）
+
+- `#contextinfo` 3.2.2. ContextInfo 对象
+- `#contextinfo-set-universe` （1）设定股票池 ContextInfo.set_universe()
+- `#contextinfo-set-account` （2）设定交易账号 ContextInfo.set_account()
+- `#contextinfo-start-contextinfo-end` （3）设定回测起止时间 ContextInfo.start / ContextInfo.end
+- `#contextinfo-capital` （4）设定回测初始资金 ContextInfo.capital
+- `#contextinfo-set-slippage` （5）设定策略回测滑点 ContextInfo.set_slippage()
+- `#contextinfo-set-commission` （6）设定策略回测各种手续费率 ContextInfo.set_commission()
+- `#contextinfo-get-universe` （7）获取股票池中的股票 ContextInfo.get_universe()
+- `#contextinfo-period` （8）获取当前周期 ContextInfo.period
+- `#k-contextinfo-barpos` （9）获取当前运行到 K 线索引号 ContextInfo.barpos
+- `#k-contextinfo-time-tick-size` （10）获取当前图 K 线数目 ContextInfo.time_tick_size
+- `#k-contextinfo-is-last-bar` （11）判定是否为最后一根 K 线 ContextInfo.is_last_bar()
+- `#k-contextinfo-is-new-bar` （12）判定是否为新的 K 线 ContextInfo.is_new_bar()
+- `#contextinfo-is-suspended-stock` （13）判定股票是否停牌 ContextInfo.is_suspended_stock()
+- `#contextinfo-stockcode` （17）获取当前图代码 ContextInfo.stockcode
+- `#contextinfo-dividend-type` （18）获取当前主图复权处理方式 ContextInfo.dividend_type
+- `#contextinfo-market` （19）获取当前主图市场 ContextInfo.market
+- `#contextinfo-get-stock-name` （20）根据代码获取名称 ContextInfo.get_stock_name()
+- `#contextinfo-do-back-test` （22）表示当前是否开启回测模式 ContextInfo.do_back_test
+- `#contextinfo-benchmark` （23）获取回测基准 ContextInfo.benchmark
+- `#contextinfo-data-info-level` （24）设定回测系统输出日志显示级别 ContextInfo.data_info_level
+- `#contextinfo-get-last-volume` （1）获取最新流通股本 ContextInfo.get_last_volume()
+- `#k-contextinfo-get-bar-timetag` （2）获取当前 K 线对应时间的时间戳 ContextInfo.get_bar_timetag()
+- `#contextinfo-get-tick-timetag` （3）获取当前主图品种最新分笔对应的时间的时间戳 ContextInfo.get_tick_timetag()
+- `#contextinfo-get-sector` （4）获取指数成份股 ContextInfo.get_sector()
+- `#contextinfo-get-industry` （5）获取行业成份股 ContextInfo.get_industry()
+- `#contextinfo-get-stock-list-in-sector` （6）获取板块成份股 ContextInfo.get_stock_list_in_sector()
+- `#contextinfo-get-weight-in-index` （7）获取某只股票在某指数中的绝对权重 ContextInfo.get_weight_in_index()
+- `#contextinfo-get-contract-multiplier` （8）获取合约乘数 ContextInfo.get_contract_multiplier()
+- `#contextinfo-get-risk-free-rate` （9）获取无风险利率 ContextInfo.get_risk_free_rate()
+- `#k-contextinfo-get-date-location` （10）获取给定日期对应的 K 线索引号 ContextInfo.get_date_location()
+- `#contextinfo-get-slippage` （11）获取策略设定的滑点 ContextInfo.get_slippage()
+- `#contextinfo-get-commission` （12）获取策略设定的各种手续费率 ContextInfo.get_commission()
+- `#contextinfo-get-net-value` （13）获取策略回测的净值 ContextInfo.get_net_value()
+- `#contextinfo-get-financial-data` （14）获取财务数据 ContextInfo.get_financial_data()
+- `#id25` （15）获取财务数据 ContextInfo.get_financial_data()
+- `#contextinfo-get-history-data` （16）获取历史行情数据 ContextInfo.get_history_data()
+- `#contextinfo-get-market-data` （17）获取行情数据 ContextInfo.get_market_data()
+- `#contextinfo-get-market-data-ex` （18）获取行情数据第二版 ContextInfo.get_market_data_ex()
+- `#contextinfo-get-full-tick` （19）获取分笔数据 ContextInfo.get_full_tick()
+- `#contextinfo-get-divid-factors` （20）获取除权除息日和复权因子 ContextInfo.get_divid_factors()
+- `#contextinfo-get-main-contract` （21）获取当前期货主力合约 ContextInfo.get_main_contract()
+- `#contextinfo-get-total-share` （23）获取总股数 ContextInfo.get_total_share()
+- `#k-contextinfo-get-trading-dates` （24）获取指定个股 / 合约 / 指数的 K 线（交易日）列表 ContextInfo.get_trading_dates()
+- `#contextinfo-get-svol` （25）根据代码获取对应股票的内盘成交量 ContextInfo.get_svol()
+- `#contextinfo-get-bvol` （26）根据代码获取对应股票的外盘成交量 ContextInfo.get_bvol()
+- `#contextinfo-get-longhubang` （27）获取龙虎榜数据 ContextInfo.get_longhubang()
+- `#contextinfo-get-top10-share-holder` （28）获取十大股东数据 ContextInfo.get_top10_share_holder()
+- `#contextinfo-get-option-detail-data` （29）获取指定期权品种的详细信息 ContextInfo.get_option_detail_data()
+- `#contextinfo-load-stk-list` （30）获取一篮子证券编码数据 ContextInfo.load_stk_list()
+- `#contextinfo-load-stk-vol-list` （31）获取一篮子证券编码及数量数据ContextInfo.load_stk_vol_list()
+- `#contextinfo-get-local-data` （32）获取本地行情数据 ContextInfo.get_local_data()
+- `#contextinfo-get-turnover-rate` （33）获取换手率 ContextInfo.get_turnover_rate()
+- `#contextinfo-get-instrumentdetail` （36）根据代码获取合约详细信息 ContextInfo.get_instrumentdetail()
+- `#contextinfo-get-contract-expire-date` （37）获取期货合约到期日 ContextInfo.get_contract_expire_date()
+- `#contextinfo-get-option-undl-data` （38）获取指定期权标的对应的期权品种列表 ContextInfo.get_option_undl_data()
+- `#contextinfo-get-factor-data` （41）获取多因子数据 ContextInfo.get_factor_data()
+- `#st-contextinfo-get-his-st-data` （42）获取过期ST数据 ContextInfo.get_his_st_data()
+- `#contextinfo-get-his-index-data` （43）获取过期指数数据 ContextInfo.get_his_index_data()
+- `#contextinfo-subscribe-quote` （44）订阅行情数据 ContextInfo.subscribe_quote()
+- `#contextinfo-unsubscribe-quote` （45）反订阅行情数据 ContextInfo.unsubscribe_quote()
+- `#contextinfo-get-all-subscription` （46）获取当前所有的行情订阅信息 ContextInfo.get_all_subscription()
+- `#contextinfo-get-option-list` （47）获取指定期权列表 ContextInfo.get_option_list()
+- `#contextinfo-get-his-contract-list` （48）获取指定市场过期合约列表 ContextInfo.get_his_contract_list()
+- `#contextinfo-get-option-iv` （49）获取指定期权品种的实时隐含波动率 ContextInfo.get_option_iv()
+- `#bs-contextinfo-bsm-price` （50）基于BS模型计算欧式期权理论价格 ContextInfo.bsm_price()
+- `#bs-contextinfo-bsm-iv` （51）基于BS模型计算欧式期权隐含波动率 ContextInfo.bsm_iv()
+- `#contextinfo-get-ext-all-data` （5）引用扩展数据在指定时间区域内的所有值和排名 ContextInfo.get_ext_all_data()
+- `#contextinfo-paint` （1）在界面上画图 ContextInfo.paint()
+- `#contextinfo-draw-text` （2）在图形上显示文字 ContextInfo.draw_text()
+- `#contextinfo-draw-number` （3）在图形上显示数字 ContextInfo.draw_number()
+- `#contextinfo-draw-vertline` （4）在数字 1 和数字 2 之间绘垂直线 ContextInfo.draw_vertline()
+- `#contextinfo-draw-icon` （5）在图形上绘制小图标 ContextInfo.draw_icon()
+
+## 03-数据接口（40）
+
+- `#get-industry-name-of-stock` （16）判定给定股票代码是否在指定的行业分类中 get_industry_name_of_stock()
+- `#get-open-date` （21）根据代码返回对应股票的上市时间 get_open_date()
+- `#get-result-records` （25）获取某个记录类型对应的某个时刻的记录情况 get_result_records()
+- `#id24` 3.2.3. 获取数据
+- `#etfetf-get-etf-info` （34）根据ETF基金代码获取ETF申赎清单及对应成分股数据 get_etf_info()
+- `#etfetf-get-etf-iopv` （35）根据ETF基金代码获取ETF的基金份额参考净值 get_etf_iopv()
+- `#get-trade-detail-data` （4）获取交易明细数据 get_trade_detail_data()
+- `#get-value-by-order-id` （5）根据委托号获取委托或成交信息 get_value_by_order_id()
+- `#get-last-order-id` （6）获取最新的委托或成交的委托号 get_last_order_id()
+- `#order-target-value` （16）指定目标价值交易 order_target_value()
+- `#order-target-percent` （17）指定目标比例交易 order_target_percent()
+- `#get-debt-contract` （25）获取两融负债合约明细 get_debt_contract()
+- `#get-assure-contract` （26）获取两融担保标的明细 get_assure_contract()
+- `#get-enable-short-contract` （27）获取可融券明细 get_enable_short_contract()
+- `#get-ipo-data` （28）获取当日新股新债信息 get_ipo_data()
+- `#get-new-purchase-limit` （29）获取账户新股申购额度 get_new_purchase_limit()
+- `#get-factor-value` （6）获取因子数据 get_factor_value()
+- `#get-factor-rank` （7）获取引用的因子数据的数值在所有品种中排名 get_factor_rank()
+- `#id33` 4. 财务数据接口使用方法
+- `#id34` 4.1. 财务数据 Python 接口
+- `#id37` 4.2. 财务数据字段对照表
+- `#id38` 5. 多因子数据接口使用方法
+- `#id39` 5.1. 多因子数据 Python 接口
+- `#id42` 5.2. 股票因子库_表名对照表
+- `#id43` 5.2.1. 股票因子_偿债能力和资本结构
+- `#id44` 5.2.2. 股票因子_超买超卖型
+- `#id45` 5.2.3. 股票因子_成长能力
+- `#id46` 5.2.4. 股票因子_成交量型
+- `#id47` 5.2.5. 股票因子_分析师预期
+- `#id48` 5.2.6. 股票因子_估值与市值
+- `#id49` 5.2.7. 股票因子_均线型
+- `#id50` 5.2.8. 股票因子_每股指标
+- `#id51` 5.2.9. 股票因子_能量型
+- `#id52` 5.2.10. 股票因子_趋势型
+- `#id53` 5.2.11. 股票因子_收益类
+- `#id54` 5.2.12. 股票因子_现金流指标
+- `#id55` 5.2.13. 股票因子_衍生数据
+- `#id56` 5.2.14. 股票因子_盈利能力和收益质量
+- `#id57` 5.2.15. 股票因子_营运能力
+- `#id58` 5.3. 大盘预测因子字段对照表
+
+## 04-交易函数（25）
+
+- `#query-credit-opvolume` （39）查询两融最大可下单量 query_credit_opvolume()
+- `#credit-opvolume-callback` （40）查询两融最大可下单量的回调 credit_opvolume_callback()
+- `#id26` 3.2.4. 交易函数
+- `#id27` 3.2.4.1. 交易函数基本信息
+- `#id28` 3.2.4.2. 交易函数介绍
+- `#passorder` （1）综合交易下单 passorder()
+- `#algo-passorder` （2）算法交易下单 algo_passorder()
+- `#smart-algo-passorder` （3）智能算法交易 smart_algo_passorder()
+- `#can-cancel-order` （7）查询委托是否可撤销 can_cancel_order()
+- `#cancel` （8）取消委托 cancel()
+- `#cancel-task` （9）撤销任务 cancel_task()
+- `#id29` （11）继续任务 cancel_task()
+- `#order-lots` （13）指定手数交易 order_lots()
+- `#order-value` （14）指定价值交易 order_value()
+- `#order-percent` （15）指定比例交易 order_percent()
+- `#order-shares` （18）指定股数交易 order_shares()
+- `#buy-open` （19）期货买入开仓 buy_open()
+- `#buy-close-tdayfirst` （20）期货买入平仓（平今优先） buy_close_tdayfirst()
+- `#buy-close-ydayfirst` （21）期货买入平仓（平昨优先） buy_close_ydayfirst()
+- `#sell-open` （22）期货卖出开仓 sell_open()
+- `#sell-close-tdayfirst` （23）期货卖出平仓（平今优先） sell_close_tdayfirst()
+- `#sell-close-ydayfirst` （24）期货卖出平仓（平昨优先） sell_close_ydayfirst()
+- `#order-callback` （2）账号委托状态变化主推 order_callback()
+- `#id64` 6.4. 附录4 交易函数内含属性说明
+- `#passorderarguments` 6.4.9 PassorderArguments 下单函数参数对象
+
+## 05-实时回调（5）
+
+- `#id30` 3.2.5. 交易回报实时主推函数
+- `#account-callback` （1）资金账号状态变化主推 account_callback()
+- `#deal-callback` （3）账号成交状态变化主推 deal_callback()
+- `#position-callback` （4）账号持仓状态变化主推 position_callback()
+- `#ordererror-callback` （5）账号异常下单主推 orderError_callback()
+
+## 06-引用与绘图（6）
+
+- `#id31` 3.2.6. 引用函数
+- `#ext-data` （1）获取扩展数据 ext_data()
+- `#ext-data-rank` （2）获取引用的扩展数据的数值在所有品种中的排名 ext_data_rank()
+- `#ext-data-rank-range` （3）获取引用的扩展数据的数值在指定时间区间内所有品种中的排名 ext_data_rank_range()
+- `#ext-data-range` （4）获取扩展数据在指定时间区间内的值 ext_data_range()
+- `#id32` 3.2.7. 绘图函数
+
+## 07-财务与多因子（9）
+
+- `#id35` 4.1.1. 用法1
+- `#id36` 4.1.2. 用法2
+- `#asharebalancesheet` 4.2.1. 资产负债表 (ASHAREBALANCESHEET)
+- `#ashareincome` 4.2.2. 利润表 (ASHAREINCOME)
+- `#asharecashflow` 4.2.3. 现金流量表 (ASHARECASHFLOW)
+- `#capitalstructure` 4.2.4. 股本表 (CAPITALSTRUCTURE)
+- `#pershareindex` 4.2.5. 主要指标 (PERSHAREINDEX)
+- `#id40` 5.1.1. 用法1（取多股数据）
+- `#id41` 5.1.2. 用法2（取单股数据）
+
+## 08-附录与对象/枚举（37）
+
+- `#id59` 6. 对象内置属性-附录
+- `#id60` 6.1. 附录1 市场简称代码
+- `#csrc` 6.2. 附录2 CSRC行业列表
+- `#id61` 6.3. 附录3 is_typed_stock 函数证券分类表
+- `#id62` 6.3.1. 基础类型
+- `#id63` 6.3.2. 扩展类型
+- `#account` 6.4.1. account 资金账号对象
+- `#order` 6.4.2. order 委托对象
+- `#deal` 6.4.3. deal 成交对象
+- `#position` 6.4.4. position 持仓对象
+- `#ccreditaccountdetail` 6.4.5. CCreditAccountDetail信用账号对象
+- `#creditsloenableamount` 6.4.6. CreditSloEnableAmount 可融券明细对象
+- `#stkcompacts` 6.4.7. StkCompacts负债合约对象
+- `#stksubjects` 6.4.8. StkSubjects担保标的对象
+- `#ctaskdetail` 6.4.10 CTaskDetail 任务对象
+- `#id65` 6.5. 附录5 对象中属性一些需要的状态字段释义
+- `#enum-eentrustbs` 6.5.1. enum_EEntrustBS 买卖方向
+- `#eentrustsubmitstatus` 6.5.2. EEntrustSubmitStatus 报单状态
+- `#enum-eentrusttypes` 6.5.3. enum_EEntrustTypes 委托类型
+- `#enum-eentruststatus` 6.5.4. enum_EEntrustStatus 委托状态
+- `#enum-ehedge-flag-type` 6.5.5. enum_EHedge_Flag_Type
+- `#enum-efuturetradetype` 6.5.6. enum_EFutureTradeType 成交类型
+- `#enum-ebrokerpricetype` 6.5.7. enum_EBrokerPriceType 价格类型
+- `#enum-eoffset-flag-type` 6.5.8. enum_EOffset_Flag_Type 操作类型
+- `#enum-extsubjectsstatus` 6.5.9. enum EXTSubjectsStatus 融资融券状态
+- `#enum-extslotypequerymode` 6.5.10. enum EXTSloTypeQueryMode 查询类型
+- `#enum-extcompacttype` 6.5.11. enum EXTCompactType 合约类型
+- `#enum-extcompactstatus` 6.5.12. enum EXTCompactStatus 合约状态
+- `#enum-extcompactbrushsource` 6.5.13. enum EXTCompactBrushSource 头寸来源
+- `#enum-extspecialassure` 6.5.14. enum_EXTSpecialAssure 是否可以用融券资金买入
+- `#enum-eoperationtype` 6.5.15. enum_EOperationType 下单操作类型 主要交易类型
+- `#enum-eordertype` 6.5.16 enum_EOrderType 算法交易、普通交易类型
+- `#enum-epricetype` 6.5.17 enum_EPriceType 价格类型
+- `#enum-etaskstatus` 6.5.18 enum_ETaskStatus 任务状态
+- `#level2` 6.6. 附录6 Level2 数据
+- `#id66` 6.6.1 Level2 行情快照指标
+- `#id67` 6.6.2 Level2 逐笔成交统计
+
+## 09-其他目录（255）
+
+- `#` QMT_Python_API_Doc
+- `#id1` 概述
+- `#python-api` 3. Python API 手册
+- `#id16` 3.1. 对第三方库的支持
+- `#id17` 3.1.1. 平台自带的 Python 环境
+- `#id18` 3.1.2. 用户自行安装 Python 三方库
+- `#id19` 3.1.3. 用户自行设置 Python 三方库路径
+- `#id20` 3.2. 使用说明
+- `#id21` 3.2.1. 概述
+- `#id22` 3.2.1.1. 一般规定
+- `#id23` 3.2.1.2. 重要方法
+- `#is-sector-stock` （14）判定给定股票代码是否在指定的板块中 is_sector_stock()
+- `#is-typed-stock` （15）判定给定股票是否属于某个类别 is_typed_stock()
+- `#run-time` （26）设置定时器 run_time()
+- `#stop` （27）停止处理函数 stop()
+- `#timetag-to-datetime` （22）将毫秒时间转换成日期时间 timetag_to_datetime()
+- `#pause-task` （10）暂停任务 pause_task()
+- `#bar-do-order` （12）实时触发前一根 bar 信号函数 do_order()
+- `#id70` 7. QMT下载与试用 & 技术交流
+- `#id71` 7.1 QMT下载与试用
+- `#id72` 7.2 交流 & 知识星球
+- `#id73` 7.3 QMT策略代写
+- `#quant-python-api-doc` 
+- `#id1` 
+- `#id2` 
+- `#id3` 
+- `#python` 
+- `#id4` 
+- `#id5` 
+- `#id6` 
+- `#id7` 
+- `#id8` 
+- `#id9` 
+- `#id10` 
+- `#id11` 
+- `#id12` 
+- `#id13` 
+- `#id14` 
+- `#id15` 
+- `#python-api` 
+- `#id16` 
+- `#id17` 
+- `#id18` 
+- `#id19` 
+- `#id20` 
+- `#id21` 
+- `#id22` 
+- `#id23` 
+- `#init` 
+- `#handlebar` 
+- `#contextinfo` 
+- `#contextinfo-set-universe` 
+- `#contextinfo-set-account` 
+- `#contextinfo-start-contextinfo-end` 
+- `#contextinfo-capital` 
+- `#contextinfo-set-slippage` 
+- `#contextinfo-set-commission` 
+- `#contextinfo-get-universe` 
+- `#contextinfo-period` 
+- `#k-contextinfo-barpos` 
+- `#k-contextinfo-time-tick-size` 
+- `#k-contextinfo-is-last-bar` 
+- `#k-contextinfo-is-new-bar` 
+- `#contextinfo-is-suspended-stock` 
+- `#is-sector-stock` 
+- `#is-typed-stock` 
+- `#get-industry-name-of-stock` 
+- `#contextinfo-stockcode` 
+- `#contextinfo-dividend-type` 
+- `#contextinfo-market` 
+- `#contextinfo-get-stock-name` 
+- `#get-open-date` 
+- `#contextinfo-do-back-test` 
+- `#contextinfo-benchmark` 
+- `#contextinfo-data-info-level` 
+- `#get-result-records` 
+- `#run-time` 
+- `#stop` 
+- `#id24` 
+- `#contextinfo-get-last-volume` 
+- `#k-contextinfo-get-bar-timetag` 
+- `#contextinfo-get-tick-timetag` 
+- `#contextinfo-get-sector` 
+- `#contextinfo-get-industry` 
+- `#contextinfo-get-stock-list-in-sector` 
+- `#contextinfo-get-weight-in-index` 
+- `#contextinfo-get-contract-multiplier` 
+- `#contextinfo-get-risk-free-rate` 
+- `#k-contextinfo-get-date-location` 
+- `#contextinfo-get-slippage` 
+- `#contextinfo-get-commission` 
+- `#contextinfo-get-net-value` 
+- `#contextinfo-get-financial-data` 
+- `#id25` 
+- `#contextinfo-get-history-data` 
+- `#contextinfo-get-market-data` 
+- `#contextinfo-get-market-data-ex` 
+- `#contextinfo-get-full-tick` 
+- `#contextinfo-get-divid-factors` 
+- `#contextinfo-get-main-contract` 
+- `#timetag-to-datetime` 
+- `#contextinfo-get-total-share` 
+- `#k-contextinfo-get-trading-dates` 
+- `#contextinfo-get-svol` 
+- `#contextinfo-get-bvol` 
+- `#contextinfo-get-longhubang` 
+- `#contextinfo-get-top10-share-holder` 
+- `#contextinfo-get-option-detail-data` 
+- `#contextinfo-load-stk-list` 
+- `#contextinfo-load-stk-vol-list` 
+- `#contextinfo-get-local-data` 
+- `#contextinfo-get-turnover-rate` 
+- `#etfetf-get-etf-info` 
+- `#etfetf-get-etf-iopv` 
+- `#contextinfo-get-instrumentdetail` 
+- `#contextinfo-get-contract-expire-date` 
+- `#contextinfo-get-option-undl-data` 
+- `#query-credit-opvolume` 
+- `#credit-opvolume-callback` 
+- `#contextinfo-get-factor-data` 
+- `#st-contextinfo-get-his-st-data` 
+- `#contextinfo-get-his-index-data` 
+- `#contextinfo-subscribe-quote` 
+- `#contextinfo-unsubscribe-quote` 
+- `#contextinfo-get-all-subscription` 
+- `#contextinfo-get-option-list` 
+- `#contextinfo-get-his-contract-list` 
+- `#contextinfo-get-option-iv` 
+- `#bs-contextinfo-bsm-price` 
+- `#bs-contextinfo-bsm-iv` 
+- `#id26` 
+- `#id27` 
+- `#id28` 
+- `#passorder` 
+- `#algo-passorder` 
+- `#smart-algo-passorder` 
+- `#get-trade-detail-data` 
+- `#get-value-by-order-id` 
+- `#get-last-order-id` 
+- `#can-cancel-order` 
+- `#cancel` 
+- `#cancel-task` 
+- `#pause-task` 
+- `#id29` 
+- `#bar-do-order` 
+- `#order-lots` 
+- `#order-value` 
+- `#order-percent` 
+- `#order-target-value` 
+- `#order-target-percent` 
+- `#order-shares` 
+- `#buy-open` 
+- `#buy-close-tdayfirst` 
+- `#buy-close-ydayfirst` 
+- `#sell-open` 
+- `#sell-close-tdayfirst` 
+- `#sell-close-ydayfirst` 
+- `#get-debt-contract` 
+- `#get-assure-contract` 
+- `#get-enable-short-contract` 
+- `#get-ipo-data` 
+- `#get-new-purchase-limit` 
+- `#id30` 
+- `#account-callback` 
+- `#order-callback` 
+- `#deal-callback` 
+- `#position-callback` 
+- `#ordererror-callback` 
+- `#id31` 
+- `#ext-data` 
+- `#ext-data-rank` 
+- `#ext-data-rank-range` 
+- `#ext-data-range` 
+- `#contextinfo-get-ext-all-data` 
+- `#get-factor-value` 
+- `#get-factor-rank` 
+- `#id32` 
+- `#contextinfo-paint` 
+- `#contextinfo-draw-text` 
+- `#contextinfo-draw-number` 
+- `#contextinfo-draw-vertline` 
+- `#contextinfo-draw-icon` 
+- `#id33` 
+- `#id34` 
+- `#id35` 
+- `#id36` 
+- `#id37` 
+- `#asharebalancesheet` 
+- `#ashareincome` 
+- `#asharecashflow` 
+- `#capitalstructure` 
+- `#pershareindex` 
+- `#id38` 
+- `#id39` 
+- `#id40` 
+- `#id41` 
+- `#id42` 
+- `#id43` 
+- `#id44` 
+- `#id45` 
+- `#id46` 
+- `#id47` 
+- `#id48` 
+- `#id49` 
+- `#id50` 
+- `#id51` 
+- `#id52` 
+- `#id53` 
+- `#id54` 
+- `#id55` 
+- `#id56` 
+- `#id57` 
+- `#id58` 
+- `#id59` 
+- `#id60` 
+- `#csrc` 
+- `#id61` 
+- `#id62` 
+- `#id63` 
+- `#id64` 
+- `#account` 
+- `#order` 
+- `#deal` 
+- `#position` 
+- `#ccreditaccountdetail` 
+- `#creditsloenableamount` 
+- `#stkcompacts` 
+- `#stksubjects` 
+- `#passorderarguments` 
+- `#ctaskdetail` 
+- `#id65` 
+- `#enum-eentrustbs` 
+- `#eentrustsubmitstatus` 
+- `#enum-eentrusttypes` 
+- `#enum-eentruststatus` 
+- `#enum-ehedge-flag-type` 
+- `#enum-efuturetradetype` 
+- `#enum-ebrokerpricetype` 
+- `#enum-eoffset-flag-type` 
+- `#enum-extsubjectsstatus` 
+- `#enum-extslotypequerymode` 
+- `#enum-extcompacttype` 
+- `#enum-extcompactstatus` 
+- `#enum-extcompactbrushsource` 
+- `#enum-extspecialassure` 
+- `#enum-eoperationtype` 
+- `#enum-eordertype` 
+- `#enum-epricetype` 
+- `#enum-etaskstatus` 
+- `#level2` 
+- `#id66` 
+- `#id67` 
+- `#id71` QMT下载与试用
+- `#id72` 
+- `#id73` 

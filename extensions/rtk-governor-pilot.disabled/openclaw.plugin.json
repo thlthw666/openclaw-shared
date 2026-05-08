@@ -1,0 +1,22 @@
+{
+  "id": "rtk-governor-pilot",
+  "name": "RTK Governor Pilot",
+  "description": "Global pilot plugin for RTK-style tool result compression via plugin hooks.",
+  "version": "0.1.0",
+  "enabledByDefault": false,
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "agentAllow": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "commandAllow": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "failOpen": { "type": "boolean" }
+    }
+  }
+}

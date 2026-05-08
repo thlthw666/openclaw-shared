@@ -1,0 +1,25 @@
+{
+  "last_updated": "2026-02-21T19:25:25.334076",
+  "preferences": [
+    "中文大宗商品研究优先使用百度搜索页直接 web_fetch，而非 SearXNG/Tavily",
+    "每轮搜索后提炼 learnings 而非传递原始结果，单条 learning 控制在 50 token 以内",
+    "反思驱动维度扩展：核心层→区域/技术面→产业链/政策→公司/关联品种→历史/环保→综合分析",
+    "搜索引擎耗尽后切换纯分析模式：交叉验证、量化打分、情景推演"
+  ],
+  "fixes": [
+    "SearXNG 对中文大宗商品查询质量极差（relevance score 全为 0），Bing 后端返回的是通用知识而非行业数据",
+    "Tavily 对中文查询可能超时无响应，需设置 45s timeout 并准备降级方案",
+    "东方财富(eastmoney)、生意社(100ppi)、我的钢铁(mysteel) 等站点使用动态渲染，web_fetch 直接抓取返回 404，不可用",
+    "新浪财经期货页面可以 200 但内容是乱码（编码问题），提取不到有效数据",
+    "百度搜索约 10 次后触发验证码（IP 级别），需要控制请求节奏或准备多引擎降级",
+    "Bing 中文搜索返回完全不相关结果（游戏、家具修复等），不适合中文专业领域搜索",
+    "Sogou 搜索同样快速触发反爬验证码",
+    "Google web_fetch 直接 fetch failed",
+    "DuckDuckGo HTML 模式 fetch failed",
+    "web_fetch 屏蔽 localhost，无法直接调用本地 SearXNG，需通过 exec+curl 绕行"
+  ],
+  "custom_prompts": "中文搜索查询设计两个技巧：(1)关键词堆叠——百度对长查询容忍度高，把多个关键概念塞进一条查询；(2)时间锚定——每条查询带年份(2025/2026)确保时效性。并行发出多个 web_fetch，部分失败不影响整体。",
+  "source_articles": [],
+  "category": "knowledge-management",
+  "co_usage": {}
+}

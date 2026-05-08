@@ -1,0 +1,51 @@
+# Shared Memory Abstract
+updated_at: 2026-05-08 03:00:50 +0800
+total: 46
+
+## Files
+- `EVOLUTION-RULES.md` | Evolution-Rules.md - 六代理核心规则（精简版）
+- `Index.md` | Global Index Memory (Shared)
+- `META_REFLECTION_UPDATE_NOTIFICATION.md` | 元反思规则更新通知（2026-04-30）
+- `Procedural.md` | Global Procedural Memory (Shared)
+- `README-SHARED-SOUL.md` | Shared Soul 快速说明
+- `README.md` | shared-memory
+- `SHARED_SOUL_SCHEMA.md` | Shared Soul Schema（共享灵魂契约）
+- `agent-runtime-rules-v2.md` | 6个代理通用运行规则 v2.0 - 基于Devin/Cursor/Kiro实战提示词
+- `agent-runtime-rules.md` | Agent Runtime Rules（代理运行时规则）
+- `asset-discovery-protocol.md` | Durable Asset Discovery Protocol (DADP) - R-2026-04-01-06
+- `dinox-shared-box.md` | Dinox 六代理共享知识库 · 操作手册
+- `error-patterns.md` | Error Patterns - 错误模式积累
+- `feishu-bitable-snapshot.md` | ---
+- `feishu-long-doc-delivery-sop.md` | Feishu Long-Form Delivery SOP
+- `global-decisions.md` | Global Decisions
+- `governor-2.1-promoted-rules.md` | Governor 2.1 Key Rules Promotion
+- `governor-2.1-shared-baseline.md` | Governor 2.1 Shared Baseline
+- `governor-2.2-shared-baseline.md` | Governor 2.2 Shared Baseline
+- `governor-brain-dual-governance.md` | Governor × brain 双脑协同工作约定（共享版）
+- `governor-longtask-integration-baseline.md` | Governor × Long-Task Shared Baseline
+- `governor-longtask-perfect-collab-baseline.md` | Governor × Long-Task Perfect Collaboration Shared Baseline
+- `governor-longtask-shared-root-contract-candidate.md` | Shared Root Contract Candidate: Governor × Long-Task v1
+- `handoff.md` | Cross-Agent Handoff
+- `knowledge-governance-adoption-kit.md` | 6 代理知识治理基线接入包
+- `knowledge-governance-baseline.abstract.md` | 6-Agent Knowledge Governance Baseline
+- `knowledge-governance-baseline.md` | 6 代理共享知识治理基线（Governor × Wiki × brain）
+- `knowledge-governance-rollout-checklist.md` | 6 代理知识治理基线 rollout checklist
+- `long-task-protocol-b-lite.md` | Long Task Protocol (B-lite+, no heartbeat)
+- `md-file-delivery-rule.md` | MD文档附件发送规则（六代理共享铁规）
+- `memory-layer-protocol.md` | 分层记忆协议（Subject-Object Memory）
+- `memory-mece-rollup-2026-04-08.md` | Cross-Agent Memory MECE Rollup (2026-04-08)
+- `memos-local-optimization-guide.md` | MemOS Local 优化指南
+- `self-knowledge-manifest.md` | OpenClaw "Self-Knowledge" (自知) Manifest - R-2026-04-01-07
+- `six-agent-meta-reflection-analysis.md` | 六代理通用任务元反思分析报告
+- `six-agents-memory-guard-protocol.md` | 六代理记忆防护协议
+- `six-agents-skill-graph-sync-protocol.md` | 六代理共享规则 - 技能图谱同步协议
+- `skill-review-report.md` | 技能 Review 报告
+- `task-graph-guide.md` | Task Graph 使用指南
+- `task-pending.md` | Task Pending - 待处理任务队列
+- `tinyfish-integration.md` | TinyFish 免费 Search + Fetch API 集成指南
+- `tool-call-new-errors.md` | 工具调用新类型错误记录
+- `tool-call-repair-rules.md` | 工具调用质量保证 - 六代理共享规则
+- `tool-call-success-cases.md` | 工具调用成功修复案例库
+- `tooling-facts.md` | Tooling Facts
+- `trend-agent-model-chain-failure-2026-04-16.md` | Trend-Agent 2026-04-16 模型链故障复盘（共享素材）
+- `workflow-schema-v1.md` | OpenClaw Multi-Agent Workflow Schema v2 (Engineering Hardened)

@@ -1,0 +1,25 @@
+{
+  "name": "awesome-openclaw-skills",
+  "version": "1.0.0",
+  "description": "Comprehensive OpenClaw skills management and discovery tool",
+  "main": "skill-manager.js",
+  "bin": {
+    "skill": "./skill-manager.js"
+  },
+  "scripts": {
+    "start": "node skill-manager.js",
+    "test": "node skill-manager.js health"
+  },
+  "keywords": [
+    "openclaw",
+    "skills",
+    "management",
+    "awesome",
+    "clawhub"
+  ],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

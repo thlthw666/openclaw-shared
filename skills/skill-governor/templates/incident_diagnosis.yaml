@@ -1,0 +1,7 @@
+id: incident_diagnosis
+triggers: [报错, 卡住, 停了, timeout, 失败, 崩溃, 故障, 排障, 热重载, 没生效, 401, unauthorized]
+variables: [reproducibility, scope, shared_layer, severity]
+candidate_skills: [openclaw-admin, healthcheck, exec, read, session_status]
+success_criteria: [有根因, 有修复动作, 有验证]
+failure_conditions: [只复述表象, 无验证, 无根因]
+fallbacks: [缩小范围后重试, 请求更多上下文]

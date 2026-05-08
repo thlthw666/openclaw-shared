@@ -1,0 +1,94 @@
+{
+  "description": "技能路由表 - 六代理通用",
+  "version": "2.0.0",
+  "created": "2026-04-30",
+  "last_updated": "2026-04-30",
+  "design_philosophy": {
+    "core": "技能是基础设施，不是临时工具",
+    "principles": [
+      "维护 > 替换：当技能失败时，先维护再考虑换方案",
+      "持久化配置 > 每次重试：积累状态、cookies、经验",
+      "积累经验 > 从零开始：记录失败模式，固化为 SOP"
+    ]
+  },
+  "skill_status_tracking": {
+    "enabled": true,
+    "status_file": "~/.openclaw/skills/{skill}/status.md",
+    "metrics_file": "/root/.openclaw/shared-memory/rule-enforcement/metrics.json",
+    "health_check_interval": "weekly"
+  },
+  "routing_rules": {
+    "url_patterns": {
+      "mp.weixin.qq.com": {
+        "skill_chain": [
+          {
+            "name": "wechat-reader",
+            "path": "/root/.openclaw/skills/wechat-reader/main.js",
+            "command": "node main.js read \"{url}\"",
+            "type": "nodejs",
+            "description": "Node.js 主版本"
+          },
+          {
+            "name": "wechat-reader-python",
+            "path": "/root/.openclaw/skills/wechat-reader/wechat_article_reader.py",
+            "command": "python3 wechat_article_reader.py \"{url}\"",
+            "type": "python",
+            "description": "Python fallback 版本"
+          }
+        ],
+        "priority": 1,
+        "description": "微信公众号文章读取（自动fallback链）",
+        "fallback_rule": "node失败 → python → 请求用户提供内容"
+      },
+      "github.com": {
+        "skill": "github-to-skills",
+        "path": "/root/.openclaw/skills/github-to-skills",
+        "description": "GitHub 技能安装"
+      },
+      "tavily.ai": {
+        "skill": "tavily-search",
+        "path": "/root/.openclaw/skills/tavily-search",
+        "description": "Tavily 实时搜索"
+      }
+    },
+    "task_patterns": {
+      "文章阅读": {
+        "skill": "wechat-reader",
+        "fallback": ["browser"]
+      },
+      "实时搜索": {
+        "skill": "tavily-search",
+        "fallback": ["web_fetch", "browser"]
+      },
+      "技术文档": {
+        "skill": "context7",
+        "path": "/root/.mcporter/mcporter.json",
+        "description": "Context7 MCP 技术文档查询"
+      },
+      "飞书文档": {
+        "skill": "feishu-*",
+        "description": "飞书系列技能"
+      }
+    }
+  },
+  "central_skills_location": "/root/.openclaw/skills",
+  "workspace_override_location": "<workspace>/skills",
+  "installation_rules": {
+    "new_skill_location": "central",
+    "skill_sync": "automatic",
+    "duplicate_handling": "workspace_override"
+  },
+  "deprecated_duplicates": [
+    {
+      "skill": "baoyu-image-gen",
+      "duplicate_locations": [
+        "/root/.openclaw/workspace-cognitive-agent/skills/baoyu-image-gen",
+        "/root/.openclaw/workspace-general-agent/skills/baoyu-image-gen",
+        "/root/.openclaw/workspace-stock-analyst-agent/skills/baoyu-image-gen",
+        "/root/.openclaw/workspace-writer-agent/skills/baoyu-image-gen"
+      ],
+      "action": "keep_central_remove_duplicates",
+      "central_location": "/root/.openclaw/skills/baoyu-image-gen"
+    }
+  ]
+}

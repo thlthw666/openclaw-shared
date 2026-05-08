@@ -1,0 +1,71 @@
+[
+  {
+    "skill": "feishu-doc",
+    "level": "warning",
+    "lines": 105,
+    "bytes": 2367,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": false,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "feishu-drive",
+    "level": "healthy",
+    "lines": 97,
+    "bytes": 2350,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "feishu-perm",
+    "level": "healthy",
+    "lines": 119,
+    "bytes": 2517,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "feishu-wiki",
+    "level": "healthy",
+    "lines": 111,
+    "bytes": 2199,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "skill_name": "disable-openclaw-agent-heartbeat-task",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "hey can you stop the daily trend scan for my openclaw agent? it's running every morning at 8am and I need to pause it for a few weeks while we're doing maintenance",
+      "expectations": [
+        "Checks the cron configuration in /root/.openclaw/workspace-{agent-name}/.openclaw/cron.yml first",
+        "Identifies that the real trigger is in HEARTBEAT.md, not just cron",
+        "Edits HEARTBEAT.md to comment out the execution rules while preserving the original content",
+        "Explains the difference between HEARTBEAT_OK messages (health checks) and actual task execution",
+        "Verifies the change by reading the updated HEARTBEAT.md file"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "I keep seeing HEARTBEAT_OK messages in the logs but my agent is still doing the automated scans. The cron.yml shows enabled: false already. What's going on and how do I actually disable this thing?",
+      "expectations": [
+        "Explains that HEARTBEAT_OK messages are just system health checks, not task execution indicators",
+        "Identifies that even with cron disabled, the agent can execute via HEARTBEAT.md rules",
+        "Locates and reads the HEARTBEAT.md file to find the execution rules",
+        "Comments out the rule-based execution logic in HEARTBEAT.md",
+        "Clarifies the two execution paths: cron-based vs rule-based"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "need to turn off the recurring job in /root/.openclaw/workspace-trend-monitor/ but dont want to lose the config, might need it later. its the one that does the full scan and posts to feishu",
+      "expectations": [
+        "Reads the HEARTBEAT.md file in the specified workspace directory",
+        "Comments out the execution rules instead of deleting them",
+        "Preserves the complete task definition including trigger conditions and execution steps",
+        "Confirms the agent will still respond with HEARTBEAT_OK but won't execute tasks",
+        "Verifies the change was applied correctly"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "my openclaw agent workspace has a HEARTBEAT.md with some daily task rules. I want to suspend the automatic operations temporarily - what's the safest way to do this without breaking anything?",
+      "expectations": [
+        "Recommends commenting out rules in HEARTBEAT.md rather than deleting or modifying cron",
+        "Explains why this approach is safer and allows easy restoration",
+        "Shows the proper comment syntax to wrap the execution rules",
+        "Verifies the current state before and after the change",
+        "Mentions that system health checks will continue but task execution will stop"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

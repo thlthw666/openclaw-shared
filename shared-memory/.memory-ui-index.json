@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "entries": {
+    "handoff.md": {
+      "path": "handoff.md",
+      "title": "- 待补充",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "2026-02-23",
+      "tags": [],
+      "has_frontmatter": false,
+      "pinned": false,
+      "pin_order": 0
+    },
+    "README.md": {
+      "path": "README.md",
+      "title": "跨 Agent 共享记忆层（去敏后的共识层）。",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "2026-02-23",
+      "tags": [],
+      "has_frontmatter": false,
+      "pinned": false,
+      "pin_order": 0
+    },
+    "tooling-facts.md": {
+      "path": "tooling-facts.md",
+      "title": "- 待补充",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "2026-02-23",
+      "tags": [],
+      "has_frontmatter": false,
+      "pinned": false,
+      "pin_order": 0
+    },
+    "global-decisions.md": {
+      "path": "global-decisions.md",
+      "title": "2026-02-24 新增",
+      "source": "",
+      "category": "",
+      "subcategory": "",
+      "review_status": "",
+      "modified": "2026-03-01",
+      "tags": [],
+      "has_frontmatter": false,
+      "pinned": false,
+      "pin_order": 0
+    }
+  }
+}

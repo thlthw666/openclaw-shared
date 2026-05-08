@@ -1,0 +1,53 @@
+{
+  "skill_name": "diagnose-agent-pause-workflow-status",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的 stock-analyst-agent 已经跑了快20分钟了，一直没新输出，sessions_send 也超时，是不是卡死了？怎么看它到底在干嘛",
+      "expectations": [
+        "引导用户检查 ~/.openclaw/sessions/stock-analyst-agent/ 目录下最新的 session",
+        "建议读取最新的 seq 文件来查看 agent 最后的操作",
+        "解释 sessions_send 超时通常是因为 agent 正在执行 LLM 推理，这是正常行为",
+        "提供判断标准：检查 seq 号是否在增长（如 131 → 142 → 148）",
+        "说明如果 seq 号持续增长，说明 agent 在正常工作而非卡住"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "skill-wiki-evolver 编译流程看起来停了，最后一个 seq 文件里写着 waiting for response file，这是啥意思？需要我手动做点什么吗",
+      "expectations": [
+        "解释 'waiting for response file' 是暂停式工作流的正常状态",
+        "说明 agent 在等待主会话将 LLM 推理结果写入 /tmp/llm_compile_response_*.txt",
+        "强调这是设计的暂停-继续模式，不是 bug",
+        "建议检查响应文件路径是否存在，或等待主会话完成 LLM 调用",
+        "说明大多数情况下无需人工干预，agent 会自动继续"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "agent 的 seq 文件一直在读 /tmp/llm_compile_request_1234567.txt，但是 ps aux 看不到子进程，这正常吗？还是我该重启它",
+      "expectations": [
+        "解释没有子进程是正常的，说明 agent 不在执行计算密集型任务",
+        "说明反复检查临时文件路径意味着 agent 在等待响应文件出现",
+        "建议检查 seq 号是否在增长来判断是否在推进",
+        "提供判断标准：只有 seq 号长时间不增长（超过30分钟）且进程不存在才需要干预",
+        "建议不要急于重启，先确认是否真的卡住"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "我不太确定我的 agent 是在等待还是真挂了，seq 142 显示在读某个文件，但10分钟了都没动静，有没有快速判断的方法",
+      "expectations": [
+        "提供快速诊断步骤：ls -lt 查看最新 session 时间，cat 读取最新 seq 文件",
+        "说明如何识别关键信息：read_file、waiting for response、文件路径等",
+        "解释如果看到 'read_file: /tmp/llm_compile_request_*.txt' 说明在读取编译请求",
+        "建议等待几分钟后再次检查 seq 号，如果从 142 增长到更大的数字说明在正常工作",
+        "提供常见误判场景的说明：10分钟无输出 + sessions_send 超时通常是 LLM 推理中，不是卡住"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

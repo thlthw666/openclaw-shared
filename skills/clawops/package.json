@@ -1,0 +1,25 @@
+{
+  "name": "clawops",
+  "version": "1.0.0",
+  "description": "The orchestration tool for OpenClaw, managing and coordinating all your skills seamlessly.",
+  "main": "skill-manager.js",
+  "bin": {
+    "clawops": "./skill-manager.js"
+  },
+  "scripts": {
+    "start": "node skill-manager.js",
+    "test": "node test.js",
+    "help": "node skill-manager.js --help"
+  },
+  "keywords": ["openclaw", "skills", "management", "automation"],
+  "author": "ClawOps Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^4.0.0",
+    "chalk": "^5.0.0",
+    "inquirer": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

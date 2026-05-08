@@ -1,0 +1,19 @@
+---
+title: {TITLE}
+date: {DATE}
+keywords: [{KEYWORDS}]
+linked_section: "{SECTION_ID}"
+source: {SOURCE}
+author: {AUTHOR}
+tags: [{TAGS}]
+confidence: {CONFIDENCE}
+status: confirmed
+---
+
+# {TITLE}
+
+{CONTENT}
+
+---
+
+**引用位置**：[MASTER.md § {SECTION_ID}](../MASTER.md#{SECTION_ANCHOR})

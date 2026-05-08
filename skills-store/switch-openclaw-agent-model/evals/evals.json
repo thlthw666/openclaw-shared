@@ -1,0 +1,54 @@
+{
+  "skill_name": "switch-openclaw-agent-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我想把 stock-analyst-agent 从 sonnet 换成 opus，但是改完 ~/.openclaw/config/openclaw.json 之后发现还是用的老模型，是不是配置没生效？",
+      "expectations": [
+        "识别出这是永久配置切换场景",
+        "解释会话模型绑定机制：当前会话保持旧模型是正常行为",
+        "指导发送 HUP 信号进行配置热重载",
+        "说明需要新会话才能使用新模型",
+        "提供验证配置是否生效的方法"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "怎么临时切换下模型试试 opus 的效果？不想改配置文件",
+      "expectations": [
+        "识别出这是临时切换场景",
+        "提供 /model 命令的使用方法",
+        "说明临时切换仅对当前会话生效",
+        "解释临时切换和永久切换的区别",
+        "给出完整的模型路径格式示例（如 ccvibe/claude-opus-4-6）"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "修改了 openclaw.json 里的 defaultModel 字段，把 ccvibe/claude-sonnet-4-6 改成了 claude-opus-4-6，但是 gateway 报错说找不到模型，咋回事",
+      "expectations": [
+        "识别出模型路径格式错误（缺少路由前缀）",
+        "指出正确格式应该是 ccvibe/claude-opus-4-6 而不是 claude-opus-4-6",
+        "建议使用 jq 验证 JSON 语法",
+        "提醒修改后需要热重载配置",
+        "提供从备份恢复的方法"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "每次新开会话都要 /model 切换一次好麻烦，能不能让 my-custom-agent 默认就用 opus？另外改完配置要重启整个 openclaw 吗",
+      "expectations": [
+        "识别出需要永久配置修改",
+        "提供修改 ~/.openclaw/config/openclaw.json 的具体步骤",
+        "强调使用 HUP 信号热重载，无需重启服务",
+        "说明热重载的优势（不中断现有会话）",
+        "提供查找 Gateway 进程 PID 和发送信号的命令",
+        "建议修改前备份配置文件"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

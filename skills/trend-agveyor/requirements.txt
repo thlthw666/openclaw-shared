@@ -1,0 +1,74 @@
+# TrendRadar-Style 热点智能聚合器依赖包
+# 完全复刻TrendRadar功能所需的核心依赖
+
+# HTTP客户端
+aiohttp>=3.9.0
+requests>=2.28.0
+
+# HTML解析
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 数据处理
+pyyaml>=6.0
+jsonpickle>=3.0.0
+
+# 中文分词和分析
+jieba>=0.42.1
+jieba-analyse>=0.42.1
+
+# 数据库
+sqlite3
+
+# 数据分析
+pandas>=2.0.0
+numpy>=1.24.0
+
+# 图表生成
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# 邮件发送
+aiosmtplib>=3.0.0
+
+# 时间处理
+python-dateutil>=2.8.0
+
+# 文本相似度计算
+scikit-learn>=1.3.0
+
+# 缓存支持
+redis>=4.5.0
+
+# 配置管理
+python-dotenv>=1.0.0
+
+# 日志增强
+loguru>=0.7.0
+
+# 并发处理
+asyncio-mqtt>=0.16.0
+
+# Web框架 (API服务)
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# 任务调度
+apscheduler>=3.10.0
+
+# 监控和指标
+prometheus-client>=0.18.0
+
+# 开发和测试工具
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+
+# 代码质量
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.5.0
+
+# 文档生成
+mkdocs>=1.5.0
+mkdocs-material>=9.4.0

@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "source": {
+    "source_type": "share_url",
+    "selected_name": "6-1 认知升级与外挂大脑导论.mp4",
+    "stream_type": "M3U8_AUTO_480",
+    "segment_count": 12
+  },
+  "staging": {
+    "staging_mode": "share-direct-streaming",
+    "persistent_local_video_copy": false
+  },
+  "transcript_raw": {
+    "model": "faster-whisper-small",
+    "beam_size": 5,
+    "compute_type": "int8",
+    "text": "今天这一课先讲为什么要从信息堆积转向知识系统。原始转写会更噪一些。"
+  },
+  "transcript_polished": {
+    "polished_text": "今天这一课先讲，为什么要从信息堆积转向知识系统。课程先定义外挂大脑，再解释训练路径，最后给出执行顺序。",
+    "change_notes": [
+      {
+        "original": "只是堆积信息",
+        "corrected": "从信息堆积转向知识系统",
+        "reason": "补足上下文并消除 ASR 残缺。"
+      }
+    ]
+  },
+  "summary": {
+    "summary_markdown": "好的，这是根据您提供的视频文字稿整理的结构化总结。\n\n### 1) 摘要\n本课解释了为什么仅靠收藏与囤积信息无法形成真正的外挂大脑。讲师把重点放在系统化整理、检索路径与持续训练上。\n\n### 2) 结构化大纲\n- 为什么囤积信息不等于知识\n- 外挂大脑的三层结构\n- 后续训练的执行顺序\n\n### 3) 关键观点\n- 信息如果不能复用，就不会转化为能力。\n- 外挂大脑必须同时解决存储、检索和重组。\n\n### 4) 行动建议\n- 先梳理你当前的信息来源，再定义统一的整理入口。"
+  },
+  "asr": {
+    "quality_preset": "balanced"
+  }
+}

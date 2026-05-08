@@ -1,0 +1,908 @@
+[
+  {
+    "skill": "1password",
+    "level": "warning",
+    "lines": 70,
+    "bytes": 2625,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": true,
+    "issues": [
+  "2 个碎片文件缺少 YAML frontmatter",
+  "2 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "apple-notes",
+    "level": "healthy",
+    "lines": 77,
+    "bytes": 2090,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "apple-reminders",
+    "level": "healthy",
+    "lines": 118,
+    "bytes": 3123,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "bear-notes",
+    "level": "healthy",
+    "lines": 107,
+    "bytes": 2662,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "blogwatcher",
+    "level": "healthy",
+    "lines": 69,
+    "bytes": 1415,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "blucli",
+    "level": "healthy",
+    "lines": 47,
+    "bytes": 1020,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "bluebubbles",
+    "level": "healthy",
+    "lines": 131,
+    "bytes": 3084,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "camsnap",
+    "level": "healthy",
+    "lines": 45,
+    "bytes": 1089,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "canvas",
+    "level": "warning",
+    "lines": 198,
+    "bytes": 5505,
+    "hasYaml": false,
+    "hasDescription": false,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "缺少 YAML description 字段"
+],
+    "suggestions": [
+  "添加 YAML frontmatter 的 description 字段"
+]
+  }
+,
+  {
+    "skill": "clawhub",
+    "level": "healthy",
+    "lines": 77,
+    "bytes": 1613,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "coding-agent",
+    "level": "warning",
+    "lines": 284,
+    "bytes": 10528,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 284 超过警告阈值 200",
+  "SKILL.md 体积 10528B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "discord",
+    "level": "healthy",
+    "lines": 197,
+    "bytes": 3446,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "eightctl",
+    "level": "healthy",
+    "lines": 50,
+    "bytes": 1097,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "food-order",
+    "level": "healthy",
+    "lines": 48,
+    "bytes": 2062,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "gemini",
+    "level": "healthy",
+    "lines": 43,
+    "bytes": 937,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "gh-issues",
+    "level": "critical",
+    "lines": 865,
+    "bytes": 34284,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 865 超过阈值 400",
+  "SKILL.md 体积 34284B 超过阈值 16384B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "需要碎片化拆分：将详细内容移到 references/ 目录",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "gifgrep",
+    "level": "healthy",
+    "lines": 79,
+    "bytes": 2185,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "github",
+    "level": "healthy",
+    "lines": 163,
+    "bytes": 4125,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "gog",
+    "level": "healthy",
+    "lines": 116,
+    "bytes": 4572,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "goplaces",
+    "level": "healthy",
+    "lines": 52,
+    "bytes": 1538,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "healthcheck",
+    "level": "warning",
+    "lines": 245,
+    "bytes": 10538,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 245 超过警告阈值 200",
+  "SKILL.md 体积 10538B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "himalaya",
+    "level": "warning",
+    "lines": 257,
+    "bytes": 4616,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 257 超过警告阈值 200",
+  "2 个碎片文件缺少 YAML frontmatter",
+  "2 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "imsg",
+    "level": "healthy",
+    "lines": 122,
+    "bytes": 2976,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "mcporter",
+    "level": "healthy",
+    "lines": 61,
+    "bytes": 1674,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "model-usage",
+    "level": "warning",
+    "lines": 69,
+    "bytes": 2253,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": true,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "nano-banana-pro",
+    "level": "healthy",
+    "lines": 58,
+    "bytes": 1583,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "nano-pdf",
+    "level": "healthy",
+    "lines": 38,
+    "bytes": 954,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "notion",
+    "level": "healthy",
+    "lines": 172,
+    "bytes": 5147,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "obsidian",
+    "level": "healthy",
+    "lines": 81,
+    "bytes": 2531,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "openai-image-gen",
+    "level": "healthy",
+    "lines": 89,
+    "bytes": 3124,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "openai-whisper",
+    "level": "healthy",
+    "lines": 38,
+    "bytes": 915,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "openai-whisper-api",
+    "level": "healthy",
+    "lines": 52,
+    "bytes": 1158,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "openhue",
+    "level": "healthy",
+    "lines": 112,
+    "bytes": 2460,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "oracle",
+    "level": "healthy",
+    "lines": 125,
+    "bytes": 5073,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ordercli",
+    "level": "healthy",
+    "lines": 78,
+    "bytes": 2389,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "peekaboo",
+    "level": "healthy",
+    "lines": 190,
+    "bytes": 5970,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "sag",
+    "level": "healthy",
+    "lines": 87,
+    "bytes": 2300,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "session-logs",
+    "level": "healthy",
+    "lines": 115,
+    "bytes": 3429,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "sherpa-onnx-tts",
+    "level": "healthy",
+    "lines": 103,
+    "bytes": 3404,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-creator",
+    "level": "critical",
+    "lines": 372,
+    "bytes": 18452,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 372 超过警告阈值 200",
+  "SKILL.md 体积 18452B 超过阈值 16384B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "slack",
+    "level": "healthy",
+    "lines": 144,
+    "bytes": 2501,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "songsee",
+    "level": "healthy",
+    "lines": 49,
+    "bytes": 1314,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "sonoscli",
+    "level": "healthy",
+    "lines": 65,
+    "bytes": 2455,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "spotify-player",
+    "level": "healthy",
+    "lines": 64,
+    "bytes": 1686,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "summarize",
+    "level": "healthy",
+    "lines": 87,
+    "bytes": 2232,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "things-mac",
+    "level": "healthy",
+    "lines": 86,
+    "bytes": 3555,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "tmux",
+    "level": "healthy",
+    "lines": 153,
+    "bytes": 3485,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "trello",
+    "level": "healthy",
+    "lines": 95,
+    "bytes": 2687,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "video-frames",
+    "level": "healthy",
+    "lines": 46,
+    "bytes": 964,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "voice-call",
+    "level": "healthy",
+    "lines": 45,
+    "bytes": 1159,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "wacli",
+    "level": "healthy",
+    "lines": 72,
+    "bytes": 2385,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "weather",
+    "level": "healthy",
+    "lines": 112,
+    "bytes": 2291,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "xurl",
+    "level": "critical",
+    "lines": 461,
+    "bytes": 14720,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 461 超过阈值 400",
+  "SKILL.md 体积 14720B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "需要碎片化拆分：将详细内容移到 references/ 目录",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+]

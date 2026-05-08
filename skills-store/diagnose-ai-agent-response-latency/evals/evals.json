@@ -1,0 +1,49 @@
+{
+  "skill_name": "diagnose-ai-agent-response-latency",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "怎么回事啊,我发个 HEARTBEAT 要等快半分钟才有反应,之前不是挺快的吗?是不是哪里出问题了",
+      "expectations": [
+        "从对话历史中提取精确的时间戳,计算实际延迟时间(如用户消息到助手首字回复的秒数)",
+        "分析当前会话的上下文规模,包括压缩摘要批次数、记忆检索结果、总 token 数",
+        "识别 HEARTBEAT 请求中执行的工具调用(如 search_memory、session_status)",
+        "提出针对性优化方案:跳过 HEARTBEAT 的记忆检索、减少不必要的工具调用、考虑使用快速模型"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "感觉最近模型反应变慢了,特别是上下文多的时候。我看日志里有 3 批结构化摘要,还有记忆检索,这些会不会影响 TTFT?有没有办法在不影响功能的情况下优化一下",
+      "expectations": [
+        "确认当前使用的模型名称和版本(如 ccvibe/claude-sonnet-4-6)",
+        "计算输入上下文的 token 总量,分析摘要、记忆、Bootstrap 文件各占比例",
+        "解释大输入对 TTFT 的影响机制",
+        "提供分层优化方案:立即可执行的(动态调整摘要批次数、根据请求类型跳过上下文注入)和需要配置的(切换快速模型、启用 streaming)"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "src/agent/memory.py 里的 search_memory 调用好像每次都要跑,即使是简单问题也要等好几秒。能帮我看看是不是可以加个判断,不重要的请求就别查记忆了?另外 trajectory_logger 写日志会不会也在阻塞响应",
+      "expectations": [
+        "读取 src/agent/memory.py 文件,分析 search_memory 的调用逻辑",
+        "识别串行执行的工具调用开销(记忆检索、日志写入)",
+        "提出具体代码优化方案:添加请求类型判断跳过不必要的记忆检索、将日志写入改为异步执行",
+        "提供代码示例展示如何实现条件性工具调用和异步日志"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "卡住了,等了好久都没反应...是不是 context 太大了?我看 AGENTS.md 好像被截断了,会不会是这个原因",
+      "expectations": [
+        "从对话历史确认实际延迟时间(区分主观感受和客观测量)",
+        "检查 AGENTS.md 等 Bootstrap 文件的注入大小和是否被截断",
+        "分析上下文窗口使用率(如是否接近 30% 或更高)",
+        "解释文件截断和大上下文对延迟的影响,提供优化建议(减少注入内容、提高压缩率、考虑分批加载)"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

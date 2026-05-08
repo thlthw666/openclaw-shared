@@ -1,0 +1,62 @@
+{
+  "skill_name": "single-doc-wiki-knowledge-base",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我搭建一个投资笔记的知识库，我经常看到一些零散的投资理念、公司分析啥的，想把它们都整理到一个文档里，而且要能追溯每条信息是从哪来的。最好能自动分类，我不想每次都手动决定放哪个章节",
+      "expectations": [
+        "创建 ~/.openclaw/single-doc-wiki/ 目录结构，包含 materials/、rules/、.state/ 子目录",
+        "生成 MASTER.md 主文档，包含元数据区、大纲区、索引区三个部分",
+        "创建 rules/SCHEMA.md 定义投资领域的 MECE 分类体系（如：基本面分析、技术分析、投资理念、公司研究等）",
+        "创建 rules/METADATA.md、rules/OPERATIONS.md、rules/FORMATS.md 三个规范文件",
+        "初始化 git 仓库并完成首次提交",
+        "向用户说明如何添加第一条笔记的流程"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "我刚看到一篇文章说\"巴菲特的护城河理论包括无形资产、转换成本、网络效应、成本优势四个维度\"，帮我加到知识库里。另外我还有张波特五力模型的图，也一起整理进去",
+      "expectations": [
+        "读取 rules/SCHEMA.md 进行智能分类，将内容归类到投资理念或相关章节",
+        "创建素材文件 materials/2026-XX-XX-护城河理论.md，包含完整的 frontmatter 元数据",
+        "保存图片到 materials/images/2026-XX-XX-波特五力模型.png",
+        "创建图片素材文档 materials/2026-XX-XX-波特五力模型.md",
+        "在 MASTER.md 对应章节插入两条要点，格式为 \"- [要点摘要] [[→ 素材](materials/...)]\"",
+        "更新 MASTER.md 的素材索引表，添加两行新记录",
+        "更新 MASTER.md 的 frontmatter（updated 日期、total_materials +2、version 递增）",
+        "执行 git commit，提交信息包含关键词和分类编号"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "我的知识库里之前记录\"市盈率低于15倍是低估\"，但今天看到新观点说\"成长股市盈率30-40倍也合理\"，这俩不是矛盾了吗？怎么处理",
+      "expectations": [
+        "读取 MASTER.md 中关于市盈率的现有内容",
+        "使用 LLM 检测冲突，识别出两者针对不同类型股票（价值股 vs 成长股）",
+        "在主文档中同时保留两条信息，标记 ⚠️ 冲突标识",
+        "创建新素材文件记录新观点",
+        "向用户输出冲突对比分析，说明两者可能都正确但适用场景不同",
+        "询问用户是否需要细化分类（如：将估值方法拆分为\"价值股估值\"和\"成长股估值\"两个子分类）",
+        "提交 git commit，标记为冲突处理"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "感觉我的知识库分类有点乱，\"其他\"里堆了好多东西。能不能帮我检查下是不是符合mece原则？如果不行就重构一下",
+      "expectations": [
+        "读取 rules/SCHEMA.md 和 MASTER.md，分析当前分类结构",
+        "执行 MECE 验证：检查互斥性（是否有重叠分类）和完整性（是否有兜底分类）",
+        "统计\"其他\"分类下的内容数量和主题分布",
+        "识别\"其他\"中的高频主题，建议提升为独立分类",
+        "输出验证报告，包含具体问题和改进建议",
+        "如果用户同意重构，更新 SCHEMA.md，重新映射内容到新分类",
+        "更新所有受影响素材文件的 linked_section 元数据",
+        "执行 git commit，标记为\"重构\"类型变更"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

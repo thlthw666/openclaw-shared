@@ -1,0 +1,228 @@
+{
+  "general-agent": {
+    "summary": {
+      "total_calls": 0,
+      "success": 0,
+      "failures": 0,
+      "success_rate": 0
+    },
+    "error_patterns": [],
+    "repeated_failures": [],
+    "slow_calls": [],
+    "action_stats": {}
+  },
+  "writer-agent": {
+    "summary": {
+      "total_calls": 1,
+      "success": 1,
+      "failures": 0,
+      "success_rate": 100.0
+    },
+    "error_patterns": [],
+    "repeated_failures": [],
+    "slow_calls": [
+      {
+        "ts": "2026-04-15T18:00:54.251597",
+        "agent": "writer-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "2026-04-15 18:00 CST | dream_v2=skipped(already done at 04:01 today; gap 14h>4h) | task_graph=checked | actionable_change=none | notes=no new writer-agent actionable change; article-card-to-bitable still waiting real article sample trigger; shared/all tasks unchanged",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": null
+      }
+    ],
+    "action_stats": {
+      "heartbeat": {
+        "total": 1,
+        "success": 1,
+        "errors": 0,
+        "avg_duration_ms": 0.0
+      }
+    }
+  },
+  "cognitive-agent": {
+    "summary": {
+      "total_calls": 1,
+      "success": 1,
+      "failures": 0,
+      "success_rate": 100.0
+    },
+    "error_patterns": [],
+    "repeated_failures": [],
+    "slow_calls": [
+      {
+        "ts": "2026-04-16T08:43:55.937532",
+        "agent": "cognitive-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": null
+      }
+    ],
+    "action_stats": {
+      "heartbeat": {
+        "total": 1,
+        "success": 1,
+        "errors": 0,
+        "avg_duration_ms": 0.0
+      }
+    }
+  },
+  "stock-analyst-agent": {
+    "summary": {
+      "total_calls": 2,
+      "success": 2,
+      "failures": 0,
+      "success_rate": 100.0
+    },
+    "error_patterns": [],
+    "repeated_failures": [],
+    "slow_calls": [
+      {
+        "ts": "2026-04-15T16:07:11.721324",
+        "agent": "stock-analyst-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": null
+      },
+      {
+        "ts": "2026-04-15T18:56:34.290649",
+        "agent": "stock-analyst-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": null
+      }
+    ],
+    "action_stats": {
+      "heartbeat": {
+        "total": 2,
+        "success": 2,
+        "errors": 0,
+        "avg_duration_ms": 0.0
+      }
+    }
+  },
+  "trend-agent": {
+    "summary": {
+      "total_calls": 0,
+      "success": 0,
+      "failures": 0,
+      "success_rate": 0
+    },
+    "error_patterns": [],
+    "repeated_failures": [],
+    "slow_calls": [],
+    "action_stats": {}
+  },
+  "tech-explorer-agent": {
+    "summary": {
+      "total_calls": 19,
+      "success": 19,
+      "failures": 0,
+      "success_rate": 100.0
+    },
+    "error_patterns": [],
+    "repeated_failures": [],
+    "slow_calls": [
+      {
+        "ts": "2026-04-16T00:04:44.610826",
+        "agent": "tech-explorer-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": "heartbeat-20260416000444"
+      },
+      {
+        "ts": "2026-04-16T01:00:29.404081",
+        "agent": "tech-explorer-agent",
+        "session": "unknown",
+        "action": "snapshot",
+        "params": {
+          "file_count": 19
+        },
+        "observation": "Brain快照: 19 个文件",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": "brain-daily-snapshot"
+      },
+      {
+        "ts": "2026-04-16T02:03:26.225714",
+        "agent": "tech-explorer-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": "heartbeat-20260416020323"
+      },
+      {
+        "ts": "2026-04-16T04:10:41.248725",
+        "agent": "tech-explorer-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": "heartbeat-20260416041041"
+      },
+      {
+        "ts": "2026-04-16T06:14:26.340945",
+        "agent": "tech-explorer-agent",
+        "session": "unknown",
+        "action": "heartbeat",
+        "params": {},
+        "observation": "HEARTBEAT触发",
+        "error": null,
+        "duration_ms": 0,
+        "success": true,
+        "task_id": "heartbeat-20260416061300"
+      }
+    ],
+    "action_stats": {
+      "heartbeat": {
+        "total": 15,
+        "success": 15,
+        "errors": 0,
+        "avg_duration_ms": 0.0
+      },
+      "snapshot": {
+        "total": 3,
+        "success": 3,
+        "errors": 0,
+        "avg_duration_ms": 0.0
+      },
+      "test": {
+        "total": 1,
+        "success": 1,
+        "errors": 0,
+        "avg_duration_ms": 0.0
+      }
+    }
+  }
+}

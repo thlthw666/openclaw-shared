@@ -1,0 +1,18 @@
+{
+  "task_class": "report",
+  "runtime": "current-session",
+  "target_file": "<workspace>/tasks/QUEUE.md",
+  "section": "In Progress",
+  "mode": "write",
+  "entry_type": "queue",
+  "duplicate_mode": "replace",
+  "action": "replace",
+  "duplicate_hit": {
+    "title": "@demo-agent: 方案 B 第十七阶段（回归夹具 / golden cases）",
+    "section": "In Progress",
+    "start_line": 11,
+    "end_line": 17,
+    "preview": "- [ ] @demo-agent: 方案 B 第十七阶段（回归夹具 / golden cases）\n  - Goal: 把 frontdoor 当前关键语义固化成可执行回归样本，降低后续重构回归风险\n  - Done: 至少覆盖 noop / error / skip / replace / preview 这 5 类关键行为\n  - Blocked: 若夹具成本过高，则先保留最小高价值样本集\n  - Reply: 开始时占位；完成后给夹具范围与回归结果\n  - Runtime: current-session\n"
+  },
+  "entry_preview": "- [ ] @demo-agent: 方案 B 第十七阶段（回归夹具 / golden cases）\n  - Goal: 把 frontdoor 当前关键语义固化成可执行回归样本，降低后续重构回归风险\n  - Done: 同标题不同正文时应继续走 duplicate guard，而不是被误判为 noop\n  - Blocked: 若夹具成本过高，则先保留最小高价值样本集\n  - Reply: diff regression running\n  - Runtime: current-session"
+}

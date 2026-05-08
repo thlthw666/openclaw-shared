@@ -1,0 +1,54 @@
+{
+  "skill_name": "scheduled-script-execution-with-deduplication",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to set up a cleanup script that runs every 6 hours to delete old temp files in /var/app/tmp, but I'm worried about it running twice if the server restarts. How do I make sure it only runs once per execution window?",
+      "expectations": [
+        "Implements time-based deduplication with minimum interval check (6 hours)",
+        "Adds persistent state tracking for last execution timestamp",
+        "Includes logic to prevent duplicate runs within the time window",
+        "Suggests silent mode execution to avoid noise on skipped runs",
+        "Returns heartbeat status when trigger conditions aren't met"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "my log consolidation script keeps running multiple times a day even tho i only want it once daily. its checking the timestamp but still fires like 3-4 times. heres the current check: `if last_run_date != today: run()` whats wrong??",
+      "expectations": [
+        "Identifies the missing time-window check as the root cause",
+        "Recommends compound condition combining daily flag AND minimum time interval",
+        "Explains why date-only checks can trigger multiple times per day",
+        "Provides corrected trigger logic with both conditions",
+        "Suggests tracking both last_run timestamp and last_run_date"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "Build a health check script for our data pipeline that should run every 4 hours. It needs to verify database connections, check disk space, and send alerts if anything's wrong. The script should be idempotent and not spam us with duplicate alerts.",
+      "expectations": [
+        "Implements scheduled execution with 4-hour minimum interval",
+        "Adds deduplication logic to prevent redundant health checks",
+        "Includes silent mode to suppress output when checks pass",
+        "Tracks execution state (timestamp, daily flag) persistently",
+        "Structures alert logic to respect execution windows and avoid spam"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "We have a Python script at /opt/scripts/process_orders.py that consolidates orders from the last 24hrs. Right now we're calling it from cron every 2 hours but sometimes it runs twice in a row (maybe cron overlap?). Can you add deduplication so it only processes once per day even if cron fires it multiple times?",
+      "expectations": [
+        "Adds daily execution flag to prevent multiple runs per day",
+        "Implements time-window check (e.g., minimum 2-4 hour gap) as secondary protection",
+        "Modifies script to accept --silent flag for cron-friendly execution",
+        "Tracks last successful run date and timestamp",
+        "Returns early with heartbeat status when already executed today",
+        "Keeps internal execution details (session IDs, stats) out of user-facing output"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

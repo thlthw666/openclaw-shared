@@ -1,0 +1,396 @@
+---
+name: skill-governor
+description: 超级管理技能。全生命周期任务管理 + 运行时治理 + 质量保证 + 系统集成 + 进化学习。适用于复杂任务（>3步）、多系统协同、长时间运行（>1小时）场景。
+---
+
+# Skill Governor - 超级管理技能
+
+## 核心定位
+
+**超级管理技能**：不是简单的任务入口层，而是覆盖任务全生命周期、运行时治理、质量保证、系统集成、进化学习的完整管理体系。
+
+## 核心能力（7 大模块）
+
+### 1. 核心功能（Core）- 10 个脚本
+
+**职责**：任务接入、分解、编排、Token 压缩、成本优化、状态管理
+
+| 脚本 | 功能 | 使用场景 |
+|------|------|---------|
+| `core/meta_gate.py` | 任务接入判断 | 判断任务是否需要进入 Governor |
+| `core/decompose_task.py` | 任务分解 | 将复杂任务拆解为工单 |
+| `core/orchestrate_execution.py` | 执行编排 | 按工单顺序调度执行 |
+| `core/compress_context.py` | Token 压缩 | 压缩 checkpoint，减少重复上下文 |
+| `core/optimize_cost.py` | 成本优化 | 为每个工单选择最优模型 |
+| `core/manage_state.py` | 状态管理 | 记录执行进度、支持失败恢复 |
+| `lifecycle/route_task.py` | 任务路由 | 路由任务到合适的执行器 |
+| `lifecycle/closeout_task.py` | 任务收尾 | 任务完成后的收尾工作 |
+| `lifecycle/reflect_task.py` | 任务反思 | 任务完成后的反思与学习 |
+| `lifecycle/auto_advance.py` | 自动推进 | 自动推进长时间运行任务 |
+
+**示例**：
+```bash
+# 任务接入判断
+python3 scripts/core/meta_gate.py --task "复杂任务描述" --json
+
+# 任务分解
+python3 scripts/core/decompose_task.py --task "复杂任务" --steps 5 --json
+
+# 成本优化
+python3 scripts/core/optimize_cost.py --input task.json --json
+```
+
+---
+
+### 2. 运行时治理（Runtime）- 10 个脚本
+
+**职责**：运行时监控、性能优化、故障诊断
+
+#### 2.1 监控（Monitoring）- 4 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `runtime/monitoring/runtime_shim.py` | 运行时垫片 | 实时监控任务执行 |
+| `runtime/monitoring/event_bridge.py` | 事件桥接 | 事件流转与通知 |
+| `runtime/monitoring/shadow_metrics.py` | 影子指标 | 性能指标收集 |
+| `runtime/monitoring/shadow_mode.py` | 影子模式 | 灰度测试 |
+
+#### 2.2 优化（Optimization）- 3 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `runtime/optimization/router_hook.py` | 路由劫持 | 智能路由优化 |
+| `runtime/optimization/skip_families.py` | 跳过族群 | 跳过重复执行 |
+| `runtime/optimization/exec_proxy.py` | 执行代理 | 执行层拦截与优化 |
+
+#### 2.3 诊断（Diagnostics）- 3 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `runtime/diagnostics/classify_model_faults.py` | 模型链故障分类 | 快速定位模型链路问题 |
+| `runtime/diagnostics/classify_fallback_faults.py` | Fallback 故障分析 | 分析 Fallback 失败原因 |
+| `runtime/diagnostics/classify_delivery_faults.py` | 交付尾部故障诊断 | 诊断交付阶段问题 |
+
+**示例**：
+```bash
+# 运行时监控
+python3 scripts/runtime/monitoring/shadow_metrics.py --task-id task_001
+
+# 故障诊断
+python3 scripts/runtime/diagnostics/classify_model_faults.py --log-file error.log
+```
+
+---
+
+### 3. 质量保证（Quality）- 9 个脚本
+
+**职责**：测试验收、规则管理
+
+#### 3.1 测试（Testing）- 4 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `quality/testing/acceptance_harness.py` | 验收测试框架 | 自动化验收测试 |
+| `quality/testing/acceptance_runner.py` | 验收测试运行器 | 测试执行引擎 |
+| `quality/testing/empirical_harness.py` | 经验测试框架 | 基于经验的测试 |
+| `quality/testing/coverage_harness.py` | 模板覆盖测试 | 模板覆盖率检查 |
+
+#### 3.2 规则（Rules）- 5 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `quality/rules/build_snapshot.py` | 构建规则快照 | 规则版本快照 |
+| `quality/rules/apply_snapshot.py` | 应用规则快照 | 规则应用 |
+| `quality/rules/promote_snapshot.py` | 晋升规则快照 | 规则晋升 |
+| `quality/rules/release_rules.py` | 发布当前规则 | 规则发布 |
+| `quality/rules/rollback_rules.py` | 回滚规则 | 规则回滚 |
+
+**示例**：
+```bash
+# 验收测试
+python3 scripts/quality/testing/acceptance_harness.py --test-suite full
+
+# 规则管理
+python3 scripts/quality/rules/build_snapshot.py --version v2.0
+python3 scripts/quality/rules/release_rules.py --snapshot v2.0
+```
+
+---
+
+### 4. 系统集成（Integration）- 8 个脚本
+
+**职责**：多系统同步、工具集成
+
+#### 4.1 同步（Sync）- 4 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `integration/sync/master_checklist.py` | 主检查清单同步 | 统一同步框架 |
+| `integration/sync/context7_gateway.py` | Context7 + Gateway | Context7 与 Model Gateway 同步 |
+| `integration/sync/graphify_lite.py` | Graphify Lite | Graphify Lite 集成 |
+| `integration/sync/model_governance.py` | Model Governance | Model Governance 同步 |
+
+#### 4.2 工具（Tools）- 4 个脚本
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `integration/tools/feishu_compiler.py` | 飞书问题编译器 | 飞书问题结构化 |
+| `integration/tools/snip_batch.py` | 批量代码片段 | 批量执行代码片段 |
+| `integration/tools/snip_apply.py` | 代码片段应用 | 应用代码片段 |
+| `integration/tools/verifier_delegation.py` | 验证器委托 | 验证器委托执行 |
+
+**示例**：
+```bash
+# 多系统同步
+python3 scripts/integration/sync/master_checklist.py --systems all
+
+# 工具集成
+python3 scripts/integration/tools/feishu_compiler.py --input questions.json
+```
+
+---
+
+### 5. 进化学习（Evolution）- 3 个脚本
+
+**职责**：模式识别、知识写回、自动进化
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `evolution/promote_patterns.py` | 模式晋升 | 自动识别成功模式 |
+| `evolution/evolution_writeback.py` | 进化写回 | 经验写回到知识库 |
+| `evolution/auto_evolve.py` | 自动进化 | 自动进化能力 |
+
+**示例**：
+```bash
+# 模式识别
+python3 scripts/evolution/promote_patterns.py --task-id task_001
+
+# 知识写回
+python3 scripts/evolution/evolution_writeback.py --learnings learnings.json
+```
+
+---
+
+### 6. 可视化监控（Visualization）- 2 个脚本
+
+**职责**：仪表盘、三维指标
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `visualization/dashboard.py` | A 级仪表盘 | 实时监控 |
+| `visualization/three_dim_metrics.py` | 三维指标构建 | 三维指标可视化 |
+
+**示例**：
+```bash
+# 仪表盘
+python3 scripts/visualization/dashboard.py --port 8080
+
+# 三维指标
+python3 scripts/visualization/three_dim_metrics.py --metrics metrics.json
+```
+
+---
+
+### 7. 辅助工具（Utils）- 2 个脚本
+
+**职责**：技能注册表、噪声去除
+
+| 脚本 | 功能 | 价值 |
+|------|------|------|
+| `utils/skill_registry.py` | 技能注册表 | 维护技能清单 |
+| `utils/denoise_reload.py` | 噪声去除 | 去除重载事件噪声 |
+
+**示例**：
+```bash
+# 技能注册表
+python3 scripts/utils/skill_registry.py --action list
+
+# 噪声去除
+python3 scripts/utils/denoise_reload.py --log-file reload.log
+```
+
+---
+
+## 主入口（governor.py）
+
+**完整流程调度**：Meta-Gate → Decompose → Optimize → Orchestrate → Monitor → Quality
+
+**使用示例**：
+```bash
+# 完整流程
+python3 scripts/governor.py --task "复杂任务描述" --mode full
+
+# 只运行核心功能
+python3 scripts/governor.py --task "简单任务" --mode core
+
+# 预览模式
+python3 scripts/governor.py --task "任务" --dry-run
+
+# 直接调用模块
+python3 scripts/governor.py --module core/meta_gate.py --module-args "--task '任务' --json"
+```
+
+---
+
+## 适用场景
+
+### ✅ 适合使用 Skill-Governor
+
+1. **复杂任务**（>3 步）
+2. **多系统协同任务**
+3. **长时间运行任务**（>1 小时）
+4. **需要运行时监控**
+5. **需要故障诊断**
+6. **需要质量保证**
+7. **需要系统集成**
+8. **需要进化学习**
+9. **团队规模大**（>3 人）
+
+### ❌ 不适合使用 Skill-Governor
+
+1. 简单任务（<3 步）
+2. 单系统任务
+3. 短时间任务（<10 分钟）
+4. 不需要监控诊断
+5. 不需要质量保证
+6. 团队规模小（1-2 人）
+
+---
+
+## 触发词
+
+- "复杂任务"
+- "超过 3 步"
+- "需要分解"
+- "节省成本"
+- "压缩 Token"
+- "自动运行 8 小时"
+- "Governor"
+- "超级管理技能"
+- "运行时监控"
+- "故障诊断"
+- "质量保证"
+- "系统集成"
+- "进化学习"
+
+---
+
+## 预期效果
+
+| 指标 | 优化前 | 优化后 | 改善 |
+|------|-------|-------|------|
+| Token 消耗 | 500k | 200k | -60% |
+| 成本 | $0.30 | $0.12 | -60% |
+| 脚本数量 | 66 | 45 | -32% |
+| 职责边界 | 模糊 | 清晰 | ✅ |
+| 系统重复 | 70% | 0% | ✅ |
+| 运行时监控 | 无 | 有 | ✅ |
+| 故障诊断 | 无 | 有 | ✅ |
+| 质量保证 | 无 | 有 | ✅ |
+
+---
+
+## 目录结构
+
+```
+skill-governor/
+├── scripts/
+│   ├── core/                    # 核心功能（6 个）
+│   ├── lifecycle/               # 任务生命周期（4 个）
+│   ├── runtime/                 # 运行时治理（10 个）
+│   │   ├── monitoring/          # 监控（4 个）
+│   │   ├── optimization/        # 优化（3 个）
+│   │   └── diagnostics/         # 诊断（3 个）
+│   ├── quality/                 # 质量保证（9 个）
+│   │   ├── testing/             # 测试（4 个）
+│   │   └── rules/               # 规则（5 个）
+│   ├── integration/             # 系统集成（8 个）
+│   │   ├── sync/                # 同步（4 个）
+│   │   └── tools/               # 工具（4 个）
+│   ├── evolution/               # 进化学习（3 个）
+│   ├── visualization/           # 可视化监控（2 个）
+│   ├── utils/                   # 辅助工具（2 个）
+│   └── governor.py              # 主入口（1 个）
+├── SKILL.md                     # 本文件
+├── MASTER_WORKORDER.md          # 总工单
+├── VERSION_COMPARISON.md        # 版本对比
+└── SUPER_SKILL_INTEGRATION_PLAN.md  # 整合方案
+```
+
+**总计**：45 个脚本
+
+---
+
+## 与现有系统的关系
+
+| 现有系统 | 职责 | Skill-Governor 如何复用 |
+|---------|------|----------------------|
+| **长任务技能** | 队列式任务调度、子代理管理 | `core/orchestrate_execution.py` 生成配置，交给长任务技能执行 |
+| **Deputy 协调层** | 复杂任务的子任务回收与验收 | 复用 Deputy 的验收机制 |
+| **Trajectory Logger** | 执行轨迹记录 | `core/manage_state.py` 调用 Trajectory Logger |
+| **Auto-Dream v2** | 记忆压缩、知识升级 | `core/compress_context.py` 复用压缩逻辑 |
+| **P0-P4 记忆工作流** | Checkpoint / Recall / Writeback | 复用 P0 Checkpoint 机制 |
+
+---
+
+## 下一步
+
+1. ✅ 整合完成（66 个脚本 → 45 个脚本）
+2. ⏳ 测试所有模块
+3. ⏳ 生成使用文档
+4. ⏳ 生产环境试运行
+5. ⏳ 验证 Token 压缩效果
+6. ⏳ 验证成本优化效果
+
+
+## User-Learned Best Practices & Constraints
+
+> **Auto-Generated Section**: This section is maintained by `skill-evolution-manager`. Do not edit manually.
+
+### User Preferences
+- 遇到连续 401 Unauthorized / Invalid token 时，优先判定为模型链故障，不误判为代理断线。
+- 复杂任务没有 goal/success_criteria/failure_conditions/recommended_path 时，不进入执行。
+
+### Known Fixes & Workarounds
+- 长上下文或长任务在 fallback 切到弱模型时，先降载、分段，再决定是否继续执行。
+- 复杂任务必须切 checkpoint，完成前必须验证 planned/verified/delivered 三层状态。
+- P2: infer_mode ^锚点匹配bug + compress_web_fetch顺序bug已修复
+- P3收尾：shadow_metrics/record_execution/shadow_mode 支持 data-dir；新增 RTK×Governor 联合压力实测；install summary 已交付。
+- P3后续推进：sessions_history 改为角色分桶+模式归一+计数摘要；负收益样本已转正到 85.59%；新增 governor_preexec_bridge 原型。
+- P3继续推进：新增 governor_execution_chain，bridge 决策可写入 ledger，状态进入 execution chain 半接入。
+- P3最终推进：downstream_packet 已真实消费 compressed/raw context，状态更新为 execution chain 可运行接入原型。
+- P3外层推进：已探测本机 OpenClaw runtime 接点(reply-Dc-Y3T7i.js)，并生成可挂接 governor_runtime_shim packet。
+- P3稳健路线推进：已形成 runtime pilot 方案、patch/shim 回退方案与指标验证脚本 validate_runtime_pilot_metrics.py。
+- P3 pilot落地准备：已新增 runtime_pilot_patch_helper 与 runtime-pilot-apply-guide，当前 runtime ready_for_pilot_patch=true。
+- P3 pilot dry-run 完成：runtime_pilot_patch_dry_run/test 已通过，patch preview 已生成，无 apply blockers。
+- 接点重评估：reply bundle 更适合作为 pilot gate；正式 RTK/Governor 逻辑更应挂到 pi-agent-core 的 transformContext/beforeToolCall/afterToolCall。
+- 正式承载层原型：已新增 governor_pi_hook_adapter，对齐 transformContext/beforeToolCall/afterToolCall，且本地验证通过。
+- Pilot链路原型：已新增 governor_pi_pilot_adapter，验证外层 feature flag + 内层 pi hooks 承载可跑。
+- Pilot patch layer：已新增 governor_pi_runtime_bindings，可将 pilot gate + hooks 组装为 AgentLoopConfig patchFields。
+- 接线层探明：agent-runner.runtime (line 748/760) 作为外层 gate 注入层，pi-embedded-runner (line 1350/1409/1410/1422) 作为内层 hook 接线层。
+- Hook层探明：compact-CMxQKbp-.js 已真实包装 transformContext；pi-tools.before-tool-call-CTG1JUPE.js 已真实包装 beforeToolCall。
+- Hook-layer pilot 准备：hook_layer_patch_dry_run/test 通过，compact 与 before-tool-call 两层均 ready_for_hook_layer_pilot_patch=true。
+- Workspace plugin 路线落地：rtk-governor-pilot 自检 ready，已补启用说明；第一版真实 pilot 优先推荐启用 workspace plugin 而非直接 patch runtime bundle。
+
+### Custom Instruction Injection
+
+借鉴 Superpowers 的工程纪律：先计划、再执行、先验证、再交付。Governor 的价值不是增加更多技能，而是减少复杂任务中的自由发挥与乱来。
+[P2-20260417] RTK P2扩展至read/web_fetch/sessions_history/memory_get/feishu_fetch_doc，benchmark 64.94%。
+[P3-20260417] 联合压力实测：5 case，proxy_applied=3，avg_savings_when_applied=68.43%，overall=40.72%，shadow_alignment=0.8。
+[P3-next-20260417] sessions_history=-1.69%→85.59%；pre-exec bridge 已能对 find/git status 给出 compressed/raw 决策。
+[P3-chain-20260417] execution_chain: find→compressed_context(savings=0.5777), git status→raw_context(savings=0.0).
+[P3-downstream-20260417] downstream_packet: find→compressed_context(tokens=701), git status→raw_context(tokens=128).
+[P3-runtime-20260417] runtime hookpoints found in reply-Dc-Y3T7i.js; shim packet ready for future outer-runtime integration.
+[P3-pilot-20260417] pilot metrics validator ok: bridge_decision=compressed_context, context_tokens_est=701, bridge_savings_rate_est=0.5893.
+[P3-patch-ready-20260417] runtime_pilot_patch_helper: ready_for_pilot_patch=true; anchors hit on reply-Dc-Y3T7i.js.
+[P3-dryrun-20260417] runtime pilot dry-run ok; preview generated; apply_blockers=[].
+[P3-layer-20260417] integration-layer reassessment: prefer pi-agent-core hooks over reply bundle for formal RTK/Governor hosting.
+[P3-pi-hook-20260417] pi hook adapter ok: transformContext=0.8559, afterToolCall=0.9292.
+[P3-pilot-chain-20260417] pi pilot adapter ok: allowlisted read applied, non-allowlisted sessions_history skipped with observability.
+[P3-runtime-bindings-20260417] runtime bindings ok: pilot on -> patchFields(transformContext,beforeToolCall,afterToolCall).
+[P3-attachpoints-20260417] attachpoints found: agent-runner.runtime lines 748/760; pi-embedded-runner lines 1350/1409/1410/1422.
+[P3-hook-layer-20260417] hook-layer attachpoints found: compact lines 5566/5572/12416; before-tool-call lines 11/17/72.
+[P3-hook-dryrun-20260417] compact + before-tool-call hook-layer dry-run ok; preview generated.
+[P3-workspace-plugin-20260417] workspace plugin ready: pluginId=rtk-governor-pilot, enabledByDefault=false, status=ready.
+[P3-gateway-ops-20260417] Gateway 排障必须先分清 managed/unmanaged、监听 PID 与父子进程；SIGUSR1 热重载后用 build 水印验证插件代码是否真进运行态。
+[P3-stats-20260417] token 节省统计改按 applied/bypassed/skipped 三桶分开；find 低收益样本改走 bypass，不再污染 applied 统计。

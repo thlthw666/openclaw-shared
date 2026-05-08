@@ -1,0 +1,7 @@
+id: bitable_design
+triggers: [多维表格, bitable, 字段, 数据表, 记录, 视图]
+variables: [entity_count, field_types, workflow_need, scale]
+candidate_skills: [feishu-bitable]
+success_criteria: [字段合理, 可扩展, 数据流明确]
+failure_conditions: [字段混乱, 后续难扩展, 视图失配]
+fallbacks: [先做最小表结构]

@@ -1,0 +1,53 @@
+{
+  "skill_name": "skill-quality-evaluation-system",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我们的技能库现在有200多个技能，但感觉质量参差不齐。能帮我评估一下整体质量吗？最好能生成一份报告，告诉我哪些技能需要优先改进，目标是让平均分达到85分以上",
+      "expectations": [
+        "运行或创建技能质量评估脚本（skill_quality_evaluator.py）",
+        "扫描技能目录并进行静态分析（描述质量、指令清晰度、输出格式等6个维度）",
+        "生成评估报告，包含总分、等级分布、平均分等统计数据",
+        "识别低分技能（<85分）并提供改进建议",
+        "给出批量优化方案以提升平均分到85分"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "刚写了个新技能 skill-api-integration.md，放在 skills/ 目录下。能帮我检查下质量怎么样？我们团队要求新技能必须达到A级（85分以上）才能合并到主分支",
+      "expectations": [
+        "读取 skills/skill-api-integration.md 文件内容",
+        "执行静态分析检查（描述长度、触发场景、输出格式、边界定义等）",
+        "计算技能评分并判断是否达到85分标准",
+        "如果未达标，列出具体扣分项和改进建议",
+        "如果达标，确认可以通过质量门禁"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "我看到 anthropics 有个 skill-eval-action 项目，能不能基于这个搞一个适合我们项目的技能评分系统？我们的技能都在 claw-skills/ 目录，格式是 markdown，暂时没有 evals 测试用例",
+      "expectations": [
+        "搜索或查看 anthropics/skill-eval-action 项目源码",
+        "分析其评分逻辑（静态分析维度、动态评估方法、评分公式）",
+        "创建改造版评估器，适配 claw-skills/ 目录结构",
+        "调整评分权重以适应缺少评估用例的情况",
+        "提供使用示例和评分标准说明"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "帮我批量优化 skills 目录下所有低于75分的技能。主要问题是很多技能的 description 太短，没有明确的 Output Format，也没写 Out of Scope。能自动修复这些问题吗",
+      "expectations": [
+        "先运行评估器识别所有<75分的技能",
+        "分析每个低分技能的具体问题（描述不足、缺少输出格式、缺少边界定义）",
+        "批量编辑技能文件，补充缺失内容（扩展描述、添加输出格式节、添加不支持场景）",
+        "重新评估修改后的技能，验证分数提升",
+        "生成优化报告，显示改进前后的分数对比"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

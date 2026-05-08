@@ -1,0 +1,13 @@
+{
+  "last_updated": "2026-04-16T13:50:53.938604",
+  "preferences": [
+    "长任务在模型 fallback 失稳时，优先 current-session + local continuation，不强依赖显式 handoff 可见性。"
+  ],
+  "fixes": [
+    "当 fallback 模型仅能回字但不能承接长上下文时，应切换为降载/分段推进，而不是继续把完整大块输入硬塞进去。"
+  ],
+  "custom_prompts": "面对长任务代理的模型链故障，frontdoor 应优先保障 continuity，再考虑恢复标准 handoff 主链路。",
+  "source_articles": [],
+  "category": "workflow-automation",
+  "co_usage": {}
+}

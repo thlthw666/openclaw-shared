@@ -1,0 +1,70 @@
+{
+  "covered": [
+    {
+      "name": "git_status",
+      "category": "Git",
+      "mode": "git_status",
+      "savings_pct_hint": 10
+    },
+    {
+      "name": "git_diff",
+      "category": "Git",
+      "mode": "git_diff",
+      "savings_pct_hint": 70
+    },
+    {
+      "name": "find",
+      "category": "Files",
+      "mode": "find",
+      "savings_pct_hint": 70
+    },
+    {
+      "name": "read",
+      "category": "FileIO",
+      "mode": "read",
+      "savings_pct_hint": 60
+    },
+    {
+      "name": "web_fetch",
+      "category": "Web",
+      "mode": "web_fetch",
+      "savings_pct_hint": 75
+    },
+    {
+      "name": "sessions_history",
+      "category": "Session",
+      "mode": "sessions_history",
+      "savings_pct_hint": 65
+    },
+    {
+      "name": "memory_get",
+      "category": "Memory",
+      "mode": "memory_get",
+      "savings_pct_hint": 55
+    },
+    {
+      "name": "feishu_fetch_doc",
+      "category": "Feishu",
+      "mode": "feishu_fetch_doc",
+      "savings_pct_hint": 70
+    }
+  ],
+  "missing": [
+    {
+      "name": "test_output",
+      "category": "Tests",
+      "mode": "test_output",
+      "savings_pct_hint": 80
+    }
+  ],
+  "covered_count": 8,
+  "missing_count": 1,
+  "note": "RTK discover: P2 update now includes read/web_fetch/sessions_history/memory_get/feishu_fetch_doc with benchmark coverage.",
+  "p2_new_modes": [
+    "read",
+    "web_fetch",
+    "sessions_history",
+    "memory_get",
+    "feishu_fetch_doc"
+  ]
+}

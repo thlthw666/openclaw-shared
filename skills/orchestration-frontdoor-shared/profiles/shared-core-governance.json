@@ -1,0 +1,255 @@
+{
+  "contract_version": "shared-core-governance-v1",
+  "source_of_truth": {
+    "core_root": "/root/.openclaw/skills/orchestration-frontdoor-shared",
+    "behavior_owner": "/root/.openclaw/skills/orchestration-frontdoor-shared/scripts",
+    "rule": "Edit behavior in the shared core; workspace adapters keep wrapper entrypoints plus copied profile mirrors only."
+  },
+  "adapter_policy": {
+    "skills": [
+      "orchestration-frontdoor",
+      "long-task-skill"
+    ],
+    "script_mode": "all_shared_wrappers",
+    "wrapper_generation": "thin-runpy-wrapper-v1",
+    "profile_mode": "copy_shared_profiles"
+  },
+  "version_semantics": {
+    "schema": "shared-root-semver-v1",
+    "version_file": "VERSION",
+    "shared_root_version": "0.45.0",
+    "release_id": "orchestration-frontdoor-shared-0.45.0",
+    "release_contract_version": "shared-core-release-v1",
+    "release_manifest_path": "profiles/shared-core-release.json",
+    "previous_release_id": "legacy-live-fingerprint-fb42c12156f488efcdf38a240c5eb73f8140b4b1cf9803676de0b49133ac8f96"
+  },
+  "shared_core_fingerprint": "dd4259cdace329d6e4cd8664f039765e9205aaa5f17143fcce9bc79fc754a279",
+  "shared_scripts": [
+    {
+      "path": "scripts/apply_task_block.py",
+      "sha256": "cddadb8d31dae3bdc13d206ebce57ba52a61b8e400a737c4fff1f435506ee6d8"
+    },
+    {
+      "path": "scripts/frontdoor_write.py",
+      "sha256": "35bac11418020dd7504172002a658c09d534ca966f96cee9fd0312c51f238365"
+    },
+    {
+      "path": "scripts/profile_loader.py",
+      "sha256": "eebd8cb1a4a3b6a95e024a62ecda29b0fe991a58c2965c92a3eaf01d47346596"
+    },
+    {
+      "path": "scripts/queue_execution_bridge.py",
+      "sha256": "7eed55912038e5b01ee036fbe0fd2c918c9f35b13bea3db177d3e6c026e5027a"
+    },
+    {
+      "path": "scripts/render_task_block.py",
+      "sha256": "5a6d5f3968b3c68da462941506ebfd91d665fa7584899d8b07b3938cd2d64bf9"
+    },
+    {
+      "path": "scripts/run_bridge_preflight.py",
+      "sha256": "44bc98e3ed1d7837fd6170723bba14f0685074c0c07cf9f98c6f547ae5bd40d0"
+    },
+    {
+      "path": "scripts/run_long_task_skill_mapping_check.py",
+      "sha256": "e038880a904b62b191dbd851bc8bf4fffb24e02d10d3cf414add2dca04a0ecb8"
+    },
+    {
+      "path": "scripts/run_orphan_supervisor_smoke.py",
+      "sha256": "54ab16a88be512374f79230bba288396d06059de0af891285217398b43c0bd46"
+    },
+    {
+      "path": "scripts/run_profile_preflight.py",
+      "sha256": "922cb2ab2645aed384cf0f5660b10740f4f268d2a342bb5327bd7c219b8ce2b2"
+    },
+    {
+      "path": "scripts/run_regression_cases.py",
+      "sha256": "1457c8b9a537d09c9de26393df930ec4a5485f3b66d40bd9e04d79bd6e6918f8"
+    },
+    {
+      "path": "scripts/run_shared_core_governance_smoke.py",
+      "sha256": "63bfc97947415fda11501092490b2651008e119ecbdc9ab71788ba40afee9f1b"
+    },
+    {
+      "path": "scripts/run_shared_core_release_smoke.py",
+      "sha256": "a34ee8dafdf29a6a9a16596ffad4f6a91898c2f8cef4549d2eb76e8061df253a"
+    },
+    {
+      "path": "scripts/run_skill_catalog_refresh.py",
+      "sha256": "998eb65c6c8df40070d497a32393d07120e4a1c6df78a51397a2bd99c0fe1e2e"
+    },
+    {
+      "path": "scripts/run_skill_catalog_refresh_smoke.py",
+      "sha256": "a222187789add9c86d23aa4b859938a2128ecd0c673b9f3f24a833d7c0e800b0"
+    },
+    {
+      "path": "scripts/run_subagent_closeout_smoke.py",
+      "sha256": "bc7c27a7eda3f627921dcccfff22527dc9d47568c533a9fbf575fbd753703e14"
+    },
+    {
+      "path": "scripts/run_subagent_delivery_plan_smoke.py",
+      "sha256": "4d116c9388e9041bd89c32353d4d14ddba46efd87ae126e52374da0841d62624"
+    },
+    {
+      "path": "scripts/run_subagent_done_authority_smoke.py",
+      "sha256": "ac6f1d57d89da3d3c4ab7131c82a43b0af40d9aa457a61227a645a03f086a46c"
+    },
+    {
+      "path": "scripts/run_subagent_done_visible_smoke.py",
+      "sha256": "3e2c03328e75fff298eb26e9e5242ba59bf97b6b6f9a9f41798ed6c6698511ca"
+    },
+    {
+      "path": "scripts/run_subagent_heartbeat_bridge_smoke.py",
+      "sha256": "13188d377e4ed85c598dfd93e4cfe9dd0afa5d2ad9f50a21946e8d7a986bb4e7"
+    },
+    {
+      "path": "scripts/run_subagent_intra_milestone_progress_smoke.py",
+      "sha256": "5c155cd7d11f158ecb08ede7dde0cd636b8ba139232ee58ce1bb851a2871a5f9"
+    },
+    {
+      "path": "scripts/run_subagent_launcher_smoke.py",
+      "sha256": "5e9dd006956e4d056621e13945ce86abb1032921bec74b821e9ac9a909ef98b8"
+    },
+    {
+      "path": "scripts/run_subagent_mixed_source_reply_smoke.py",
+      "sha256": "7564ef392cd9d4231ebaab3861bac1775505d48d13358fb9fd05b0264df7d5fa"
+    },
+    {
+      "path": "scripts/run_subagent_owner_first_progress_fallback_smoke.py",
+      "sha256": "39597385effec52d4d53085f4a64c843a8df3fef54aaccabc191b7d54350192d"
+    },
+    {
+      "path": "scripts/run_subagent_owner_first_progress_smoke.py",
+      "sha256": "d712d11871a1768a1598771acb43e9ed48d2d9c6e6658167058c145ce39b7f74"
+    },
+    {
+      "path": "scripts/run_subagent_post_task_closeout_smoke.py",
+      "sha256": "880c17ee332b865c1f94f8a6fa9fce570da67a4a7dd03ed9e8de21ea8ebf0703"
+    },
+    {
+      "path": "scripts/run_subagent_progress_smoke.py",
+      "sha256": "a5b1d433e0aecbc186632349dbcaf77360b4afc1d2244711b155aeb8062cfc4f"
+    },
+    {
+      "path": "scripts/run_subagent_runtime_consistency_smoke.py",
+      "sha256": "bede4918eb50b859e94deddd88fb4801406d7be3c4532598da66df7f9262ec9c"
+    },
+    {
+      "path": "scripts/run_subagent_surface_consistency_smoke.py",
+      "sha256": "7bb7b86a25658c67f329081d8582448e49473259bd7cace1ef6a7beb65fc0e96"
+    },
+    {
+      "path": "scripts/run_subagent_task_ledger_smoke.py",
+      "sha256": "4c1cb31331188f9cb391a33ac79c0f8efdca72b6dd8ad76d751031e0441d4e04"
+    },
+    {
+      "path": "scripts/subagent_closeout_runner.py",
+      "sha256": "39cd21573c819591fbe569afca345628246fb5ef5e4d473b50c57e0b191da2d2"
+    },
+    {
+      "path": "scripts/subagent_delivery_plan.py",
+      "sha256": "a0e72ca1b92d43ab3e11b94ddb6408a6a6fbc4463453b9f84d68701bb6717fd6"
+    },
+    {
+      "path": "scripts/subagent_done_authority.py",
+      "sha256": "62c6a678644d3981880968561e6a60b09eb8b6583638af690294dc7d8b401ff6"
+    },
+    {
+      "path": "scripts/subagent_handoff_runner.py",
+      "sha256": "30cec97ae94af600991fe9e624e3d30e7c5f03db3c48937c49d646dc4e4d2780"
+    },
+    {
+      "path": "scripts/subagent_heartbeat_bridge.py",
+      "sha256": "96b0a813d2245b39ec24d0330c77ae2d09d27e3c857a6ade5a638dfc93b29b04"
+    },
+    {
+      "path": "scripts/subagent_last_mile_delivery.py",
+      "sha256": "f90f8d0411d090fe88d76a640d30512e9a355c391ae3d59a06e5fc3c4f4ef046"
+    },
+    {
+      "path": "scripts/subagent_mixed_source_reply.py",
+      "sha256": "9fed159b31f8dcbce85f2e637e4b11b0f4b96259126087e0c0ee539946cfa82a"
+    },
+    {
+      "path": "scripts/subagent_orphan_supervisor.py",
+      "sha256": "f3755115331a3b47b803fd6d5a7de320630cdd4c1a3019d7555747d2fdbb8fc3"
+    },
+    {
+      "path": "scripts/subagent_post_task_closeout.py",
+      "sha256": "bded2cd67522193f10867fa3284588ec3cdf328bc0823228f82c18163f8914e0"
+    },
+    {
+      "path": "scripts/subagent_progress_runner.py",
+      "sha256": "ef56dd06c6e541b2a5438d7eb185208856428c94a4456533b0608c9d5ed1b6e5"
+    },
+    {
+      "path": "scripts/subagent_runtime_consistency.py",
+      "sha256": "3b8476d21ae1c1659e41aec5f93bb8d7f9522cfedcea9d262610a4465a9f2235"
+    },
+    {
+      "path": "scripts/subagent_surface_consistency.py",
+      "sha256": "b21055739a537efb451c75f819bd0bc6e1bf5bc42538238fa24724a7f68abad9"
+    },
+    {
+      "path": "scripts/subagent_task_ledger.py",
+      "sha256": "67d9ff63a51404fa8ed6fae96a542b131d1efba12783342d82daee4e1732a2f6"
+    },
+    {
+      "path": "scripts/subagent_visible_bridge.py",
+      "sha256": "6f22bde1545b6947207083cfb06fd2f9afdadeae633ce6f0c63eea4dbd39d6cd"
+    },
+    {
+      "path": "scripts/sync_contract_examples.py",
+      "sha256": "f4a55e5cf7d63e3ae1062a83b3b0b45c6d5f965ee43c4c4b96dadae4f29ebbb6"
+    },
+    {
+      "path": "scripts/sync_workspace_adapter_contract.py",
+      "sha256": "0cf323551cab0f2a4b7aeb8d644db216794dee289a5b9cd0af42978e7e3d3d66"
+    }
+  ],
+  "shared_profiles": [
+    {
+      "path": "profiles/current-workspace.json",
+      "sha256": "495f7933740d1aa565016768f533f5ce13bfa164d01ce6b90bac14563ab32ee5"
+    },
+    {
+      "path": "profiles/generic-draft.json",
+      "sha256": "f5a90bad059c39bbd47010e9cd4b22f21c89d197be0720af23e13cd01fd9178e"
+    },
+    {
+      "path": "profiles/shared-core-release.json",
+      "generated": true
+    },
+    {
+      "path": "profiles/shared-core-governance.json",
+      "generated": true
+    }
+  ],
+  "shared_references": [
+    {
+      "path": "SKILL.md",
+      "sha256": "d9ab3ee53e9aa348b4050e7739eba8b30fff8a429fb42460ebf13161d9cabab5"
+    },
+    {
+      "path": "references/shared-boundary.md",
+      "sha256": "e9558c6b9e28a3b87bf36fe27a79140c08d6603d1b551340a4cf6f5fa9d42be0"
+    },
+    {
+      "path": "references/shared-governance.md",
+      "sha256": "6ee465073f7a0f51b6b59504ae90d52b41a5912f010288cbfd02de38885f1f1b"
+    },
+    {
+      "path": "references/shared-release.md",
+      "sha256": "d726cb3487a76e31cd4dc0f26081cf489307f9f54ed3dbd870cda96d5b614a7e"
+    }
+  ],
+  "shared_root_metadata": [
+    {
+      "path": "VERSION",
+      "sha256": "fd0ffde4149bd15f8b246e0625bad7ae9dee486ce63e9b87632f1457bae2c781"
+    }
+  ],
+  "sync_commands": {
+    "check": "python3 /root/.openclaw/skills/orchestration-frontdoor-shared/scripts/sync_workspace_adapter_contract.py <workspace>",
+    "write": "python3 /root/.openclaw/skills/orchestration-frontdoor-shared/scripts/sync_workspace_adapter_contract.py <workspace> --write"
+  }
+}

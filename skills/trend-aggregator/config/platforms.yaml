@@ -1,0 +1,136 @@
+# TrendRadar 平台配置文件
+# 完全复刻TrendRadar的35个平台监控能力
+
+platforms:
+  # 社交媒体平台
+  social_media:
+    - name: "weibo"
+      display_name: "微博热搜"
+      base_url: "https://s.weibo.com/top/summary"
+      update_interval: 300  # 5分钟
+      enabled: true
+      xpath_selector: "tbody tr td a"
+      
+    - name: "zhihu"
+      display_name: "知乎热榜"
+      base_url: "https://www.zhihu.com/hot"
+      update_interval: 600  # 10分钟
+      enabled: true
+      xpath_selector: "[data-za-detail-view-element_name='Title']"
+      
+    - name: "douyin"
+      display_name: "抖音热榜"
+      base_url: "https://www.douyin.com/hot"
+      update_interval: 300  # 5分钟
+      enabled: true
+      api_required: true
+
+  # 搜索引擎
+  search_engines:
+    - name: "baidu_hot"
+      display_name: "百度热搜"
+      base_url: "https://top.baidu.com/board?tab=realtime"
+      update_interval: 300  # 5分钟
+      enabled: true
+      xpath_selector: ".content_1YWBm"
+      
+    - name: "toutiao"
+      display_name: "今日头条"
+      base_url: "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc"
+      update_interval: 300  # 5分钟
+      enabled: true
+      xpath_selector: ".title-3X0fT"
+
+  # 新闻门户
+  news_portals:
+    - name: "pengpai"
+      display_name: "澎湃新闻"
+      base_url: "https://www.thepaper.cn/"
+      update_interval: 600  # 10分钟
+      enabled: true
+      xpath_selector: ".news_li .title"
+      
+    - name: "ifeng"
+      display_name: "凤凰网"
+      base_url: "https://www.ifeng.com/"
+      update_interval: 600  # 10分钟
+      enabled: true
+      xpath_selector: ".headLineList"
+
+  # 垂直媒体
+  financial:
+    - name: "wallstreet"
+      display_name: "华尔街见闻"
+      base_url: "https://wallstreetcn.com/"
+      update_interval: 300  # 5分钟
+      enabled: true
+      xpath_selector: ".article-item__title"
+      
+    - name: "cls_hot"
+      display_name: "财联社热门"  
+      base_url: "https://www.cls.cn/telegraph"
+      update_interval: 300  # 5分钟
+      enabled: true
+      xpath_selector: ".telegraph-title"
+
+  # 社区平台
+  communities:
+    - name: "tieba"
+      display_name: "贴吧热议"
+      base_url: "https://tieba.baidu.com/hottopic/browse/topicList"
+      update_interval: 600  # 10分钟
+      enabled: true
+      xpath_selector: ".topic-title"
+      
+    - name: "bilibili_hot"
+      display_name: "B站热搜"
+      base_url: "https://www.bilibili.com/v/popular/all"
+      update_interval: 600  # 10分钟
+      enabled: true
+      xpath_selector: ".video-title"
+
+  # 扩展平台 (计划支持)
+  extended:
+    - name: "weixin_search"
+      display_name: "微信搜一搜"
+      base_url: "https://weixin.sogou.com/"
+      update_interval: 600
+      enabled: false
+      
+    - name: "sina_news"
+      display_name: "新浪新闻"
+      base_url: "https://news.sina.com.cn/"
+      update_interval: 600
+      enabled: false
+      
+    - name: "qq_news"
+      display_name: "腾讯新闻"
+      base_url: "https://news.qq.com/"
+      update_interval: 600
+      enabled: false
+
+# 全局配置
+global:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"
+  timeout: 30
+  retry_times: 3
+  concurrent_limit: 5
+  
+# 数据权重配置 (复刻TrendRadar算法)
+weight_config:
+  rank_weight: 0.6    # 排名权重60%
+  persistence_weight: 0.3  # 持续性权重30%
+  quality_weight: 0.1  # 质量权重10%
+  
+# 平台质量评分
+platform_quality_scores:
+  weibo: 0.8
+  zhihu: 0.9
+  baidu_hot: 0.85
+  toutiao: 0.8
+  pengpai: 0.95
+  ifeng: 0.85
+  wallstreet: 0.9
+  cls_hot: 0.9
+  tieba: 0.7
+  bilibili_hot: 0.75

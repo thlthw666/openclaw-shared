@@ -1,0 +1,10 @@
+{
+  "name": "dinox-llm-wiki",
+  "version": "1.0.0",
+  "description": "Dinox Wiki 知识库系统，基于 Karpathy LLM Wiki 模式",
+  "category": "research",
+  "tags": ["wiki", "knowledge-base", "dinox", "research"],
+  "based_on": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+  "created_at": "2026-05-06",
+  "updated_at": "2026-05-06"
+}

@@ -1,0 +1,290 @@
+# TrendRadar 推送配置文件
+# 完全复刻TrendRadar的多渠道推送能力
+
+# 推送渠道配置
+channels:
+  # 飞书推送
+  feishu:
+    enabled: true
+    webhook_url: "${FEISHU_WEBHOOK_URL}"
+    message_template: "trend_report"
+    formats: ["text", "card"]
+    time_window:
+      enabled: true
+      start_time: "09:00"
+      end_time: "22:00"
+    rate_limit: 50  # 每小时最多50条
+    retry_config:
+      max_retries: 3
+      retry_delay: 60
+
+  # 钉钉推送
+  dingtalk:
+    enabled: false
+    webhook_url: "${DINGTALK_WEBHOOK_URL}"
+    message_template: "trend_report"
+    formats: ["text", "markdown"]
+    time_window:
+      enabled: true
+      start_time: "09:00"
+      end_time: "18:00"
+    rate_limit: 30
+    retry_config:
+      max_retries: 3
+      retry_delay: 60
+
+  # 企业微信推送
+  wework:
+    enabled: false
+    webhook_url: "${WEWORK_WEBHOOK_URL}"
+    message_template: "trend_report"
+    formats: ["text", "markdown"]
+    time_window:
+      enabled: true
+      start_time: "09:00"
+      end_time: "18:00"
+    rate_limit: 30
+    retry_config:
+      max_retries: 3
+      retry_delay: 60
+
+  # Telegram推送
+  telegram:
+    enabled: false
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+    message_template: "trend_report"
+    formats: ["text", "html"]
+    time_window:
+      enabled: false  # 24小时推送
+    rate_limit: 100
+    retry_config:
+      max_retries: 3
+      retry_delay: 30
+
+  # 邮件推送
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    from_email: "${EMAIL_FROM}"
+    password: "${EMAIL_PASSWORD}"
+    to_emails: ["${EMAIL_TO}"]
+    message_template: "trend_email"
+    formats: ["html"]
+    send_time: "08:00"  # 每日8点发送汇总
+    rate_limit: 10
+    retry_config:
+      max_retries: 3
+      retry_delay: 300
+
+# 消息模板配置
+message_templates:
+  # 飞书卡片模板
+  feishu_card:
+    title: "🔥 热点资讯推送"
+    content_template: |
+      **{date} {time} 热点报告**
+      
+      📊 **今日热点榜单**
+      {top_items}
+      
+      📈 **趋势分析**
+      {trend_analysis}
+      
+      🏷️ **关键词云**
+      {keyword_cloud}
+      
+      🔗 **详细报告** {report_link}
+    card_config:
+      color: "blue"
+      header:
+        title: "热点资讯推送"
+        subtitle: "{mode}模式 - {items_count}条更新"
+
+  # 简单文本模板
+  simple_text:
+    template: |
+      🔥 {mode}热点推送 ({date} {time})
+      
+      {top_10_items}
+      
+      查看完整报告: {report_link}
+
+  # 邮件HTML模板
+  email_html:
+    subject: "🔥 TrendRadar每日热点报告 - {date}"
+    template: |
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <style>
+          body { font-family: Arial, sans-serif; margin: 20px; }
+          .header { background: #f0f8ff; padding: 20px; border-radius: 8px; }
+          .item { margin: 10px 0; padding: 10px; border-left: 4px solid #007bff; }
+          .trend { background: #f8f9fa; padding: 15px; margin: 20px 0; }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <h1>🔥 TrendRadar热点报告</h1>
+          <p>生成时间: {date} {time} | 模式: {mode}</p>
+        </div>
+        
+        <h2>📊 今日热点TOP20</h2>
+        {top_items_html}
+        
+        <div class="trend">
+          <h3>📈 趋势分析</h3>
+          {trend_analysis_html}
+        </div>
+        
+        <div class="trend">
+          <h3>🏷️ 关键词云</h3>
+          {keyword_cloud_html}
+        </div>
+        
+        <p>查看完整报告: <a href="{report_link}">{report_link}</a></p>
+      </body>
+      </html>
+
+# 推送模式配置
+push_modes:
+  # 当前榜单模式 - 高频推送
+  current:
+    schedule: "*/30 * * * *"  # 每30分钟
+    items_per_push: 10        # 每次推送10条
+    channels: ["feishu"]
+    templates: ["feishu_card", "simple_text"]
+    conditions:
+      min_score: 1.5
+      exclude_duplicates: true
+    
+  # 当日汇总模式 - 定时推送
+  daily:
+    schedule: "0 */4 * * *"   # 每4小时
+    items_per_push: 30        # 每次推送30条
+    channels: ["feishu", "email"]
+    templates: ["feishu_card", "email_html"]
+    conditions:
+      min_score: 1.0
+      include_trends: true
+      
+  # 增量监控模式 - 按需推送
+  incremental:
+    check_interval: 300       # 5分钟检查一次
+    min_new_items: 3          # 最少3条新内容才推送
+    max_interval: 3600        # 最长1小时强制推送一次
+    channels: ["feishu", "telegram"]
+    templates: ["simple_text"]
+    conditions:
+      new_only: true
+      min_score: 2.0
+
+# 内容格式化配置
+formatting:
+  # 项目格式化
+  item_format:
+    text: "*{rank}. {title}* ({platform}) - {score}"
+    html: '<div class="item"><strong>{rank}. {title}</strong> ({platform}) - <span style="color: {color}">{score}</span></div>'
+    markdown: "**{rank}. {title}** ({platform}) - `{score}`"
+    
+  # 分数颜色映射
+  score_colors:
+    high: "#ff4757"      # 高分红色
+    medium: "#ffa502"    # 中分橙色
+    low: "#2ed573"       # 低分绿色
+    
+  # 平台图标映射
+  platform_icons:
+    weibo: "📱"
+    zhihu: "💡"
+    baidu_hot: "🔍"
+    toutiao: "📰"
+    pengpai: "🗞️"
+    ifeng: "📺"
+    wallstreet: "💰"
+    cls_hot: "📈"
+    tieba: "💬"
+    bilibili_hot: "🎬"
+
+# 本地存储配置
+storage:
+  # 数据库配置
+  database:
+    type: "sqlite"        # sqlite/mysql/postgresql
+    path: "data/trend_data.db"
+    retention_days: 30    # 数据保留30天
+    
+  # 文件存储
+  files:
+    export_path: "reports"
+    formats: ["json", "html", "csv", "txt"]
+    compression: true      # 压缩存储
+    
+  # 缓存配置
+  cache:
+    type: "redis"         # redis/memory/file
+    ttl: 3600            # 缓存1小时
+    max_size: 1000       # 最大缓存1000条
+
+# 报告生成配置
+reports:
+  # 自动报告
+  auto_generate:
+    enabled: true
+    schedule: "0 8 * * *"  # 每天8点生成
+    formats: ["html", "json"]
+    channels: ["email"]
+    
+  # 报告内容
+  content_sections:
+    - "top_50_items"      # TOP50热点
+    - "trend_analysis"    # 趋势分析
+    - "keyword_analysis"  # 关键词分析
+    - "platform_stats"    # 平台统计
+    - "time_distribution" # 时间分布
+    - "recommendations"   # 推荐内容
+    
+  # 图表配置
+  charts:
+    trend_chart:
+      type: "line"
+      data_points: 24     # 24小时趋势
+      width: 800
+      height: 400
+      
+    platform_distribution:
+      type: "pie"
+      width: 400
+      height: 400
+      
+    keyword_cloud:
+      type: "wordcloud"
+      max_words: 50
+      width: 600
+      height: 300
+
+# 通知策略
+notification_strategy:
+  # 智能推送
+  smart_push:
+    enabled: true
+    factors:
+      - "user_activity"    # 用户活跃度
+      - "content_importance"  # 内容重要性
+      - "time_context"     # 时间上下文
+      - "user_preferences" # 用户偏好
+    
+  # 推送去重
+  deduplication:
+    enabled: true
+    time_window: 3600      # 1小时内去重
+    similarity: 0.85       # 相似度阈值
+    
+  # 紧急推送
+  emergency:
+    enabled: true
+    keywords: ["突发", "紧急", "重大"]
+    channels: ["feishu", "telegram", "email"]
+    bypass_time_window: true  # 突破时间窗口限制

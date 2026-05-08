@@ -1,0 +1,35 @@
+{
+  "watchdog": {
+    "description": "看门狗配置模板 - 六代理通用",
+    "version": "1.0.0",
+    "created": "2026-04-30"
+  },
+  "check_interval_minutes": 15,
+  "enabled": true,
+  "tasks": [],
+  "error_patterns_file": "/root/.openclaw/shared-memory/error-patterns.md",
+  "pending_tasks_file": "/root/.openclaw/shared-memory/task-pending.md",
+  "fallback_tiers": [
+    {
+      "tier": 1,
+      "action": "auto_retry",
+      "max_retries": 3,
+      "retry_delay_seconds": 60
+    },
+    {
+      "tier": 2,
+      "action": "fallback_to_alternative_agent",
+      "alternative_agents": ["general-agent"]
+    },
+    {
+      "tier": 3,
+      "action": "write_to_pending_and_notify",
+      "notify_users": ["石头哥"]
+    }
+  ],
+  "timeout_defaults": {
+    "short_task_minutes": 5,
+    "medium_task_minutes": 30,
+    "long_task_hours": 2
+  }
+}

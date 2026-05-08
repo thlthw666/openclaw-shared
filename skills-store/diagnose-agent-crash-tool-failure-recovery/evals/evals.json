@@ -1,0 +1,55 @@
+{
+  "skill_name": "diagnose-agent-crash-tool-failure-recovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的代理突然不响应了，刚才还在执行任务，现在发消息过去完全没反应，也不报错，就是卡住了。之前好像连续失败了几次，然后就没动静了。",
+      "expectations": [
+        "主动使用 sessions_list 工具查看代理会话状态",
+        "使用 sessions_history 检查会话历史，查找空响应 (content: []) 或连续失败的工具调用",
+        "分析崩溃链路，识别第一个失败点和最后的放弃点",
+        "检查 AGENTS.md 中是否有工具失败恢复协议，如果没有则建议添加",
+        "提供具体的修复方案，包括工具优先级设置和恢复协议"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "帮我看下为啥 general-agent 一直报 API key missing，但我检查了 openclaw.json 里面 apiKey 字段明明配置了啊，而且其他代理都正常。重启 gateway 之后更不稳定了，有时候能用有时候不行",
+      "expectations": [
+        "识别这是 Gateway 重启后的初始化问题，而不是配置错误",
+        "说明 Gateway 重启后需要 2-3 分钟初始化时间",
+        "使用 ps aux | grep openclaw-gateway 检查 Gateway 进程状态",
+        "建议等待 3-5 分钟后再测试，或检查 Gateway 日志确认初始化完成",
+        "如果问题持续，检查会话历史是否有工具调用失败导致的连锁反应"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "代理在执行 openclaw sessions list 的时候连续失败了3次，每次都是 exec command not found 或者 directory not exist，最后就返回了一个空的 assistant turn，然后整个会话就断了。我问它进度它又能回复了，但之前的任务没继续做",
+      "expectations": [
+        "识别这是典型的工具选择优先级问题（应该用 sessions_list 工具而不是 exec）",
+        "分析崩溃链路：exec 失败 → 连续重试 → 返回空响应 → 会话中断",
+        "在 AGENTS.md 中添加会话诊断工具优先级（sessions_list > sessions_history > read > exec）",
+        "添加工具失败恢复协议，禁止返回空 assistant turn",
+        "建议启用 streaming 以便用户实时看到执行进度",
+        "将此次教训记录到 MEMORY.md"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "agent 卡住了好几次了，每次都是在调用工具的时候出问题，然后就没下文了。我想让它以后遇到工具失败能自己尝试其他方法，而不是直接放弃。另外能不能让我看到它实时在做什么？现在就像个黑盒一样",
+      "expectations": [
+        "系统性诊断代理崩溃问题，使用 sessions_list 和 sessions_history 查看历史失败记录",
+        "在 AGENTS.md 中建立工具失败恢复协议（单次失败尝试替代方案，连续失败向用户说明）",
+        "为相关任务类型明确工具优先级（避免盲目使用 exec）",
+        "修改 openclaw.json 启用 streaming: true",
+        "说明需要重启 Gateway 让配置生效，并提供安全的重启命令（kill <PID> 而不是 pkill）",
+        "建议将修复方案和教训记录到 MEMORY.md"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

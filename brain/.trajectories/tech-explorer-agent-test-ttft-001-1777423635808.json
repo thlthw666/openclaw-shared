@@ -1,0 +1,28 @@
+{
+  "agent": "tech-explorer-agent",
+  "task_id": "test-ttft-001",
+  "started_at": "2026-04-29T08:47:15.797951",
+  "finished_at": "2026-04-29T08:47:15.808624",
+  "ttft_ms": 152000.0,
+  "tool_calls": [
+    {
+      "tool": "read",
+      "args": {
+        "path": "/test"
+      },
+      "result_summary": "success",
+      "result_size": 7,
+      "duration_ms": 100,
+      "timestamp": "2026-04-29T08:47:15.808617"
+    }
+  ],
+  "intermediate_results": [],
+  "decision_path": [],
+  "raw_traces": [],
+  "success": true,
+  "error": null,
+  "duration_ms": 10.677000000000001,
+  "context_hint": {
+    "type": "test"
+  }
+}

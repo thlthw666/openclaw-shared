@@ -1,0 +1,53 @@
+{
+  "skill_name": "diagnose-oom-memory-exhaustion-gateway",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我今天已经重启了三次 openclaw 了,每次用一会儿就报 Something went wrong,特别是在读完那个 50 页的 PDF 之后。现在又挂了,能帮我彻底解决吗?不想再每小时重启一次了",
+      "expectations": [
+        "检查 Gateway 进程的内存占用(使用 ps aux | grep openclaw-gateway)",
+        "查看系统 OOM Killer 日志(使用 dmesg | grep -i 'killed process')",
+        "分析大文件(PDF)加载导致的内存累积",
+        "提供长期解决方案,如定时重启、上下文压缩或内存监控脚本",
+        "不仅仅是重启服务,而是诊断根本原因"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "gateway 越用越慢,刚开始还好,聊了半小时后就开始卡顿,最后直接无响应了。看了下进程好像自动重启了?这是什么情况",
+      "expectations": [
+        "识别这是内存累积导致的性能下降和 OOM 崩溃",
+        "检查进程内存使用趋势",
+        "查看 dmesg 日志确认是否被 OOM Killer 杀死",
+        "分析长对话中的上下文膨胀和记忆系统注入",
+        "建议监控脚本或熔断机制"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "auto-recall 插件一直在注入记忆,我看日志里每分钟都有 auto-recall 的记录。现在系统特别不稳定,经常突然断掉。熔断器脚本跑了下显示成功和失败都是 0,这正常吗?",
+      "expectations": [
+        "识别记忆系统持续注入导致的内存问题",
+        "检查熔断器状态(运行 memos_circuit_breaker.py check)",
+        "解释熔断器成功/失败都是 0 说明从未被触发,记忆系统可能绕过了保护机制",
+        "提供手动触发熔断的方法(clear-inbox 或 trip)",
+        "建议检查 AGENTS.md 中的 Hermes 规则是否生效"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "处理一个大项目的时候,读了几个 html 文件和一堆代码,然后系统就开始报错了。错误信息就是 'Something went wrong',没有更多细节。重启后又能用一会儿,但很快又挂。有没有办法让它稳定点?",
+      "expectations": [
+        "识别大文件(HTML)和代码加载导致的上下文膨胀",
+        "检查 Gateway 内存占用和 OOM 日志",
+        "分析多文件读取叠加记忆注入的累积效应",
+        "提供内存监控脚本,在超过阈值时自动重启",
+        "建议定时重启或上下文压缩策略"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "skill_name": "tongdaxin-indicator-conversion-and-skill-evolution",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把这个暗盘资金副图指标改成选股公式,要求涨幅小于0.2%,而且暗盘资金要大于0。指标代码:\n\n尊嘟1:=(O-REF(C,1))/REF(C,1);\n尊嘟2:=(H-O)/O;\n...\nSTICKLINE(尊嘟27>0,0,尊嘟27,2.2,0),COLORRED;\nDRAWTEXT(尊嘟27<0,尊嘟27,'卖'),COLORGREEN;",
+      "expectations": [
+        "识别出这是副图指标转选股公式的任务",
+        "将所有'尊嘟X'变量名缩短为'ZDX'(如ZD1, ZD2等),避免超长",
+        "删除所有STICKLINE和DRAWTEXT绘图函数",
+        "保留中间变量使用':='赋值",
+        "生成单一输出变量'XG:',包含涨幅<0.002和暗盘资金>0的条件",
+        "提醒用户检查是否开通LEVEL-2权限(如果指标使用L2_AMO函数)",
+        "提供完整可用的选股公式代码"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "我找到一篇讲CYC成本均线和筹码单峰的文章 https://mp.weixin.qq.com/s/abc123xyz ,想让你学习一下,以后写通达信指标能用上这些知识。文章里有5个指标案例",
+      "expectations": [
+        "使用web_fetch工具获取文章内容",
+        "将文章保存到/tmp/目录下的临时文件",
+        "执行'python evolve.py tongdaxin-indicator-writing --feed /tmp/文件名.md --auto'命令",
+        "说明会手动编译前3个指标案例建立模式",
+        "提到会spawn子代理处理剩余2个案例",
+        "解释新知识会自动缝合到SKILL.md的wiki/目录",
+        "使用正确的工具参数格式(exec用位置参数,message用命名参数)"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "这个L2大单选股公式跑出来全是空的,一只股票都没选出来,帮我看看哪里有问题:\n\nZD9:=L2_AMO(0,0);\nZD10:=L2_AMO(1,0);\n超大单买入:ZD9>0;\nXG:ZD9+ZD10>100000000;",
+      "expectations": [
+        "识别出这是LEVEL-2数据依赖问题",
+        "指出可能是用户未开通LEVEL-2权限,导致L2_AMO函数返回0",
+        "发现'超大单买入:ZD9>0;'是多余的输出变量,应该删除或改为':='赋值",
+        "建议用户检查数据源或提供降级方案(用普通成交额替代)",
+        "给出修正后的代码,确保只有一个XG:输出变量"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "把这个改成选股的,要求今天涨幅在-1%到+2%之间,而且主力资金净流入:\n\n主力资金流入金额:=L2_AMO(0,0)+L2_AMO(1,0);\n主力资金流出金额:=L2_AMO(0,1)+L2_AMO(1,1);\n主力净流入:(主力资金流入金额-主力资金流出金额)/10000,NODRAW;\nSTICKLINE(主力净流入>0,0,主力净流入,3,0),COLORRED;",
+      "expectations": [
+        "识别出变量名'主力资金流入金额'和'主力资金流出金额'过长,需要缩短",
+        "删除STICKLINE绘图函数",
+        "将'主力净流入:'改为中间变量':='赋值",
+        "添加涨幅计算逻辑(C/REF(C,1)-1)",
+        "生成包含涨幅范围(-0.01到0.02)和主力净流入>0的XG:条件",
+        "提醒LEVEL-2数据依赖",
+        "给出完整的选股公式代码"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

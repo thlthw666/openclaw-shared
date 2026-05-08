@@ -1,0 +1,1454 @@
+[
+  {
+    "skill": "agent-autonomy-kit",
+    "level": "healthy",
+    "lines": 29,
+    "bytes": 750,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "agent-browser-clawdbot",
+    "level": "warning",
+    "lines": 26,
+    "bytes": 1570,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 9,
+    "refsWithYaml": 9,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [
+  "9 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "agent-evolution-ledger",
+    "level": "healthy",
+    "lines": 26,
+    "bytes": 1917,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 11,
+    "refsWithYaml": 11,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "agent-reach",
+    "level": "healthy",
+    "lines": 168,
+    "bytes": 5511,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "apple",
+    "level": "healthy",
+    "lines": 90,
+    "bytes": 2187,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "article-card-to-bitable",
+    "level": "healthy",
+    "lines": 191,
+    "bytes": 6030,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 2,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "autonomous-ai-agents",
+    "level": "warning",
+    "lines": 218,
+    "bytes": 7356,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 218 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "awesome-openclaw-skills",
+    "level": "healthy",
+    "lines": 173,
+    "bytes": 4259,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "baoyu-image-gen",
+    "level": "healthy",
+    "lines": 35,
+    "bytes": 2503,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 14,
+    "refsWithYaml": 14,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "bdpan-storage",
+    "level": "healthy",
+    "lines": 192,
+    "bytes": 5692,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "bdpan-video-summary",
+    "level": "warning",
+    "lines": 117,
+    "bytes": 7079,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": true,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "bilibili-cli",
+    "level": "healthy",
+    "lines": 156,
+    "bytes": 4735,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "brain-maintenance",
+    "level": "healthy",
+    "lines": 126,
+    "bytes": 3573,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "catalog-hot-swap",
+    "level": "healthy",
+    "lines": 61,
+    "bytes": 2442,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "clawops",
+    "level": "healthy",
+    "lines": 45,
+    "bytes": 1958,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "cognitive-model-analyzer",
+    "level": "warning",
+    "lines": 366,
+    "bytes": 11618,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 366 超过警告阈值 200",
+  "SKILL.md 体积 11618B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "crawler-search",
+    "level": "healthy",
+    "lines": 44,
+    "bytes": 1861,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 3,
+    "refsWithYaml": 3,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "creative",
+    "level": "warning",
+    "lines": 289,
+    "bytes": 10344,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 289 超过警告阈值 200",
+  "SKILL.md 体积 10344B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "daily-stock-analysis-adapter",
+    "level": "healthy",
+    "lines": 32,
+    "bytes": 1192,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "data-science",
+    "level": "healthy",
+    "lines": 171,
+    "bytes": 5571,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "deep-research",
+    "level": "warning",
+    "lines": 188,
+    "bytes": 8339,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 10,
+    "refsWithYaml": 10,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 体积 8339B 超过警告阈值 8192B"
+],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "devops",
+    "level": "warning",
+    "lines": 203,
+    "bytes": 6972,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 203 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "dinox-adapter",
+    "level": "healthy",
+    "lines": 65,
+    "bytes": 2321,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 3,
+    "refsWithYaml": 3,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "dinox-cli",
+    "level": "healthy",
+    "lines": 134,
+    "bytes": 4362,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "dogfood",
+    "level": "warning",
+    "lines": 161,
+    "bytes": 6294,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": true,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "email",
+    "level": "warning",
+    "lines": 278,
+    "bytes": 6003,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 278 超过警告阈值 200",
+  "2 个碎片文件缺少 YAML frontmatter",
+  "2 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "financial-report-reading",
+    "level": "critical",
+    "lines": 834,
+    "bytes": 24839,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 834 超过阈值 400",
+  "SKILL.md 体积 24839B 超过阈值 16384B",
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "需要碎片化拆分：将详细内容移到 references/ 目录",
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "gaming",
+    "level": "warning",
+    "lines": 215,
+    "bytes": 8818,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 215 超过警告阈值 200",
+  "SKILL.md 体积 8818B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "github",
+    "level": "warning",
+    "lines": 366,
+    "bytes": 10085,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 366 超过警告阈值 200",
+  "SKILL.md 体积 10085B 超过警告阈值 8192B",
+  "2 个碎片文件缺少 YAML frontmatter",
+  "2 个碎片的 description 质量不达标（占位符或机械截取）",
+  "有 references/ 但 SKILL.md 中没有索引表"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结",
+  "在 SKILL.md 中添加参考文档索引表"
+]
+  }
+,
+  {
+    "skill": "github-to-skills",
+    "level": "healthy",
+    "lines": 56,
+    "bytes": 2808,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "grok-search",
+    "level": "healthy",
+    "lines": 56,
+    "bytes": 2462,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "humanizer-zh",
+    "level": "warning",
+    "lines": 42,
+    "bytes": 2338,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 14,
+    "refsWithYaml": 14,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [
+  "14 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "ima-skill",
+    "level": "healthy",
+    "lines": 20,
+    "bytes": 903,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 6,
+    "refsWithYaml": 6,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "knowbster",
+    "level": "healthy",
+    "lines": 22,
+    "bytes": 1336,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 7,
+    "refsWithYaml": 7,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-card",
+    "level": "healthy",
+    "lines": 104,
+    "bytes": 3501,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 7,
+    "refsWithYaml": 7,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-invest",
+    "level": "healthy",
+    "lines": 125,
+    "bytes": 6007,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-learn",
+    "level": "healthy",
+    "lines": 78,
+    "bytes": 3086,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-paper",
+    "level": "healthy",
+    "lines": 24,
+    "bytes": 1205,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 6,
+    "refsWithYaml": 6,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-paper-flow",
+    "level": "healthy",
+    "lines": 62,
+    "bytes": 2312,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-paper-river",
+    "level": "healthy",
+    "lines": 155,
+    "bytes": 6867,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-plain",
+    "level": "healthy",
+    "lines": 105,
+    "bytes": 4654,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-rank",
+    "level": "healthy",
+    "lines": 49,
+    "bytes": 2336,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-relationship",
+    "level": "healthy",
+    "lines": 23,
+    "bytes": 964,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 4,
+    "refsWithYaml": 4,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-roundtable",
+    "level": "healthy",
+    "lines": 126,
+    "bytes": 4953,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-skill-map",
+    "level": "healthy",
+    "lines": 67,
+    "bytes": 3496,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-travel",
+    "level": "healthy",
+    "lines": 198,
+    "bytes": 7905,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-word",
+    "level": "healthy",
+    "lines": 62,
+    "bytes": 2461,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-word-flow",
+    "level": "healthy",
+    "lines": 63,
+    "bytes": 1873,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-writes",
+    "level": "healthy",
+    "lines": 27,
+    "bytes": 1047,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 9,
+    "refsWithYaml": 9,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "ljg-x-download",
+    "level": "healthy",
+    "lines": 81,
+    "bytes": 2521,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "llm-wiki",
+    "level": "warning",
+    "lines": 149,
+    "bytes": 4926,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": true,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "llm-wiki-full",
+    "level": "warning",
+    "lines": 277,
+    "bytes": 6911,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 277 超过警告阈值 200",
+  "2 个碎片文件缺少 YAML frontmatter",
+  "2 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "market-regime-review",
+    "level": "healthy",
+    "lines": 24,
+    "bytes": 432,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "mcp",
+    "level": "warning",
+    "lines": 356,
+    "bytes": 12542,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 356 超过警告阈值 200",
+  "SKILL.md 体积 12542B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "mcporter",
+    "level": "healthy",
+    "lines": 38,
+    "bytes": 1480,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "media",
+    "level": "warning",
+    "lines": 72,
+    "bytes": 3152,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": false,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "memory-optimizer",
+    "level": "healthy",
+    "lines": 21,
+    "bytes": 1130,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 8,
+    "refsWithYaml": 8,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "memos-memory-guide",
+    "level": "warning",
+    "lines": 234,
+    "bytes": 14085,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 234 超过警告阈值 200",
+  "SKILL.md 体积 14085B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "miniqmt-skill",
+    "level": "warning",
+    "lines": 69,
+    "bytes": 3383,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 18,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 18,
+    "hasIndexTable": true,
+    "issues": [
+  "18 个碎片文件缺少 YAML frontmatter",
+  "18 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "mlops",
+    "level": "healthy",
+    "lines": 80,
+    "bytes": 3750,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "moonkite-maliang",
+    "level": "healthy",
+    "lines": 22,
+    "bytes": 1862,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 8,
+    "refsWithYaml": 8,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "neat-freak",
+    "level": "warning",
+    "lines": 160,
+    "bytes": 10268,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 2,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 体积 10268B 超过警告阈值 8192B",
+  "2 个碎片文件缺少 YAML frontmatter",
+  "2 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "note-taking",
+    "level": "healthy",
+    "lines": 66,
+    "bytes": 1264,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "nuwa-skill",
+    "level": "healthy",
+    "lines": 28,
+    "bytes": 2011,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 13,
+    "refsWithYaml": 13,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "official-document-skill-evolution",
+    "level": "warning",
+    "lines": 332,
+    "bytes": 9035,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [
+  "SKILL.md 行数 332 超过警告阈值 200",
+  "SKILL.md 体积 9035B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "official-document-writing",
+    "level": "warning",
+    "lines": 33,
+    "bytes": 2374,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 53,
+    "refsWithYaml": 13,
+    "refsWithoutYaml": 40,
+    "hasIndexTable": true,
+    "issues": [
+  "40 个碎片文件缺少 YAML frontmatter",
+  "50 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "openclaw-admin",
+    "level": "healthy",
+    "lines": 48,
+    "bytes": 3620,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 8,
+    "refsWithYaml": 8,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "openclaw-mem",
+    "level": "healthy",
+    "lines": 25,
+    "bytes": 1771,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 11,
+    "refsWithYaml": 11,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "orchestration-frontdoor",
+    "level": "healthy",
+    "lines": 65,
+    "bytes": 4141,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "orchestration-frontdoor-shared",
+    "level": "healthy",
+    "lines": 108,
+    "bytes": 5767,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 17,
+    "refsWithYaml": 17,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "planning-with-files",
+    "level": "warning",
+    "lines": 248,
+    "bytes": 7853,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 248 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "proactive-agent",
+    "level": "healthy",
+    "lines": 58,
+    "bytes": 4676,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 36,
+    "refsWithYaml": 36,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": true,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "productivity",
+    "level": "warning",
+    "lines": 171,
+    "bytes": 5300,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 1,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 1,
+    "hasIndexTable": false,
+    "issues": [
+  "1 个碎片文件缺少 YAML frontmatter",
+  "1 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "qveris",
+    "level": "healthy",
+    "lines": 87,
+    "bytes": 2825,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "red-teaming",
+    "level": "warning",
+    "lines": 39,
+    "bytes": 3232,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 16,
+    "refsWithYaml": 14,
+    "refsWithoutYaml": 2,
+    "hasIndexTable": true,
+    "issues": [
+  "2 个碎片文件缺少 YAML frontmatter",
+  "16 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }
+,
+  {
+    "skill": "report-and-push",
+    "level": "healthy",
+    "lines": 11,
+    "bytes": 269,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "research",
+    "level": "warning",
+    "lines": 281,
+    "bytes": 10212,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 281 超过警告阈值 200",
+  "SKILL.md 体积 10212B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "signal-backtester",
+    "level": "healthy",
+    "lines": 26,
+    "bytes": 443,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-evolution-manager",
+    "level": "healthy",
+    "lines": 103,
+    "bytes": 4809,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "skill-governor",
+    "level": "warning",
+    "lines": 75,
+    "bytes": 7075,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": true,
+    "refCount": 15,
+    "refsWithYaml": 10,
+    "refsWithoutYaml": 5,
+    "hasIndexTable": true,
+    "issues": [
+  "5 个碎片文件缺少 YAML frontmatter",
+  "15 个碎片的 description 质量不达标（占位符或机械截取）"
+],
+    "suggestions": [
+  "为碎片文件添加 YAML description，提升 agent 路由精度",
+  "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+]
+  }

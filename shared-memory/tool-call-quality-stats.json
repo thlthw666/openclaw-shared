@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "last_update": "2026-05-05T08:21:00+08:00",
+  "summary": {
+    "total_calls": 0,
+    "successful_calls": 0,
+    "failed_calls": 0,
+    "auto_repaired_calls": 0,
+    "success_rate": 1.0,
+    "auto_repair_rate": 0.0
+  },
+  "by_agent": {
+    "general-agent": {
+      "total": 0,
+      "success": 0,
+      "failed": 0,
+      "repaired": 0
+    },
+    "trend-agent": {
+      "total": 0,
+      "success": 0,
+      "failed": 0,
+      "repaired": 0
+    },
+    "stock-analyst-agent": {
+      "total": 0,
+      "success": 0,
+      "failed": 0,
+      "repaired": 0
+    },
+    "writer-agent": {
+      "total": 0,
+      "success": 0,
+      "failed": 0,
+      "repaired": 0
+    },
+    "cognitive-agent": {
+      "total": 0,
+      "success": 0,
+      "failed": 0,
+      "repaired": 0
+    },
+    "tech-explorer-agent": {
+      "total": 0,
+      "success": 0,
+      "failed": 0,
+      "repaired": 0
+    }
+  },
+  "by_error_type": {
+    "optional_null": 0,
+    "array_string": 0,
+    "array_empty_object": 0,
+    "array_bare_string": 0,
+    "other": 0
+  },
+  "by_tool": {},
+  "repair_rules": {
+    "total_rules": 4,
+    "rules": [
+      {
+        "id": "optional_null",
+        "name": "Optional 字段传 null",
+        "applied_count": 0,
+        "success_rate": 0.0
+      },
+      {
+        "id": "array_string",
+        "name": "数组类型收到字符串",
+        "applied_count": 0,
+        "success_rate": 0.0
+      },
+      {
+        "id": "array_empty_object",
+        "name": "数组类型收到空对象",
+        "applied_count": 0,
+        "success_rate": 0.0
+      },
+      {
+        "id": "array_bare_string",
+        "name": "数组类型收到裸字符串",
+        "applied_count": 0,
+        "success_rate": 0.0
+      }
+    ]
+  },
+  "learning_pipeline": {
+    "new_errors_pending": 0,
+    "new_rules_learned": 0,
+    "last_learning_run": null
+  }
+}

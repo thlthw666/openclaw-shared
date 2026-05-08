@@ -1,0 +1,59 @@
+{
+  "profile_name": "generic-draft",
+  "target_files": {
+    "queue": "<project>/QUEUE.md",
+    "runtime": "<project>/RUNTIME_TASKS.md"
+  },
+  "sections": {
+    "queue": [
+      "Ready",
+      "In Progress",
+      "Blocked",
+      "Done"
+    ],
+    "runtime": [
+      "Active Rules",
+      "Inactive Rules",
+      "Archived Patterns"
+    ]
+  },
+  "section_names": {
+    "queue": {
+      "ready": "Ready",
+      "in_progress": "In Progress",
+      "blocked": "Blocked",
+      "done": "Done"
+    },
+    "runtime": {
+      "active": "Active Rules",
+      "inactive": "Inactive Rules",
+      "archived": "Archived Patterns"
+    }
+  },
+  "status_to_section": {
+    "queue": {
+      "in_progress": ["in_progress", "working", "active"],
+      "blocked": ["blocked"],
+      "done": ["done", "completed"],
+      "default": "Ready"
+    },
+    "runtime": {
+      "inactive": ["inactive", "legacy"],
+      "archived": ["archived", "archive"],
+      "default": "Active Rules"
+    }
+  },
+  "mapping_rules": {
+    "runtime_equals_cron": "runtime",
+    "inspection_or_reminder_with_subagent": "runtime",
+    "default_target": "queue"
+  },
+  "normalization": {
+    "workspace_placeholder": "<workspace>",
+    "normalize_workspace_targets": true
+  },
+  "notes": [
+    "This is a draft shareable profile, not a wired generic implementation.",
+    "Its purpose is to make generic fixture design possible without rewriting the current workspace runtime system."
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "sample_count": 8,
+  "average_savings_rate_est": 0.6494,
+  "results": [
+    {
+      "command": "git status --short",
+      "mode": "git_status",
+      "rule": {
+        "name": "git_status",
+        "match_prefixes": [
+          "git status"
+        ],
+        "category": "Git",
+        "savings_pct_hint": 10,
+        "mode": "git_status"
+      },
+      "raw_chars": 558,
+      "compressed_chars": 557,
+      "raw_tokens_est": 139,
+      "compressed_tokens_est": 139,
+      "savings_rate_est": 0.0,
+      "compression_meta": {
+        "mode": "git_status",
+        "original_lines": 13,
+        "kept_lines": 13,
+        "text": " M memory/.abstract\n M memory/.dreams/events.jsonl\n M memory/.dreams/short-term-recall.json\n M memory/2026-04-16.md\n M memory/dream-log.md\n M skills/skill-governor/data/rtk-proxy-benchmark.json\n M skills/skill-governor/scripts/rtk_exec_proxy.py\n M skills/skill-governor/tests/test_rtk_proxy.py\n?? reports/governor/2026-04-16-rtk-governor-deepread-upgrade.md\n?? skills/skill-governor/data/rtk-discover.json\n?? skills/skill-governor/data/rtk_rules.json\n?? skills/skill-governor/scripts/governor_exec_adapter.py\n?? skills/skill-governor/scripts/rtk_discover.py"
+      }
+    },
+    {
+      "command": "find skills -maxdepth 3 -type f | sort",
+      "mode": "find",
+      "rule": {
+        "name": "find",
+        "match_prefixes": [
+          "find "
+        ],
+        "category": "Files",
+        "savings_pct_hint": 70,
+        "mode": "find"
+      },
+      "raw_chars": 6198,
+      "compressed_chars": 2806,
+      "raw_tokens_est": 1549,
+      "compressed_tokens_est": 701,
+      "savings_rate_est": 0.5474,
+      "compression_meta": {
+        "mode": "find",
+        "original_lines": 109,
+        "kept_lines": 41,
+        "text": "Summary:\nskills: 109\n\nPreview:\nskills/orchestration-frontdoor/profiles/current-workspace.json\nskills/orchestration-frontdoor/profiles/generic-draft.json\nskills/orchestration-frontdoor/scripts/apply_task_block.py\nskills/orchestration-frontdoor/scripts/frontdoor_write.py\nskills/orchestration-frontdoor/scripts/local_queue_fallback.py\nskills/orchestration-frontdoor/scripts/profile_loader.py\nskills/orchestration-frontdoor/scripts/queue_execution_bridge.py\nskills/orchestration-frontdoor/scripts/render_task_block.py\nskills/orchestration-frontdoor/scripts/run_bridge_preflight.py\nskills/orchestration-frontdoor/scripts/run_long_task_skill_mapping_check.py\nskills/orchestration-frontdoor/scripts/run_orphan_supervisor_smoke.py\nskills/orchestration-frontdoor/scripts/run_profile_preflight.py\nskills/orchestration-frontdoor/scripts/run_regression_cases.py\nskills/orchestration-frontdoor/scripts/run_skill_catalog_refresh.py\nskills/orchestration-frontdoor/scripts/run_skill_catalog_refresh_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_closeout_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_delivery_plan_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_done_authority_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_done_visible_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_heartbeat_bridge_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_intra_milestone_progress_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_launcher_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_mixed_source_reply_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_post_task_closeout_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_progress_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_runtime_consistency_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_surface_consistency_smoke.py\nskills/orchestration-frontdoor/scripts/run_subagent_task_ledger_smoke.py\nskills/orchestration-frontdoor/scripts/subagent_closeout_runner.py\nskills/orchestration-frontdoor/scripts/subagent_delivery_plan.py\nskills/orchestration-frontdoor/scripts/subagent_done_authority.py\nskills/orchestration-frontdoor/scripts/subagent_handoff_runner.py\nskills/orchestration-frontdoor/scripts/subagent_heartbeat_bridge.py\nskills/orchestration-frontdoor/scripts/subagent_last_mile_delivery.py\nskills/orchestration-frontdoor/scripts/subagent_mixed_source_reply.py\nskills/orchestration-frontdoor/scripts/subagent_orphan_supervisor.py\nskills/orchestration-frontdoor/scripts/subagent_post_task_closeout.py\nskills/orchestration-frontdoor/scripts/subagent_progress_runner.py\nskills/orchestration-frontdoor/scripts/subagent_runtime_consistency.py\nskills/orchestration-frontdoor/scripts/subagent_surface_consistency.py"
+      }
+    },
+    {
+      "command": "git diff --stat",
+      "mode": "git_diff",
+      "rule": {
+        "name": "git_diff",
+        "match_prefixes": [
+          "git diff"
+        ],
+        "category": "Git",
+        "savings_pct_hint": 70,
+        "mode": "git_diff"
+      },
+      "raw_chars": 563,
+      "compressed_chars": 0,
+      "raw_tokens_est": 140,
+      "compressed_tokens_est": 0,
+      "savings_rate_est": 1.0,
+      "compression_meta": {
+        "mode": "git_diff",
+        "original_lines": 9,
+        "kept_lines": 0,
+        "text": ""
+      }
+    },
+    {
+      "command": "read /some/large/config.file (synthetic 150-line)",
+      "mode": "read",
+      "rule": {
+        "name": "read",
+        "match_prefixes": [
+          "read",
+          "cat",
+          "head",
+          "tail"
+        ],
+        "category": "FileIO",
+        "savings_pct_hint": 60,
+        "mode": "read"
+      },
+      "raw_chars": 10989,
+      "compressed_chars": 759,
+      "raw_tokens_est": 2747,
+      "compressed_tokens_est": 189,
+      "savings_rate_est": 0.9312,
+      "compression_meta": {
+        "mode": "read",
+        "kept_lines": 12,
+        "text": "line 0: some configuration content with details here and there and more\nline 1: some configuration content with details here and there and more\nline 2: some configuration content with details here and there and more\nline 3: some configuration content with details here and there and more\nline 4: some configuration content with details here and there and more\n\n... [140 lines omitted] ...\n\nline 145: some configuration content with details here and there and more\nline 146: some configuration content with details here and there and more\nline 147: some configuration content with details here and there and more\nline 148: some configuration content with details here and there and more\nline 149: some configuration content with details here and there and more",
+        "strategy": "head_tail",
+        "total_lines": 150,
+        "omitted": 140
+      }
+    },
+    {
+      "command": "web_fetch https://example.com (synthetic HTML)",
+      "mode": "web_fetch",
+      "rule": {
+        "name": "web_fetch",
+        "match_prefixes": [
+          "web_fetch",
+          "curl",
+          "wget"
+        ],
+        "category": "Web",
+        "savings_pct_hint": 75,
+        "mode": "web_fetch"
+      },
+      "raw_chars": 228,
+      "compressed_chars": 131,
+      "raw_tokens_est": 57,
+      "compressed_tokens_est": 32,
+      "savings_rate_est": 0.4386,
+      "compression_meta": {
+        "mode": "web_fetch",
+        "kept_lines": 1,
+        "text": "Welcome This is a very long paragraph with useful content that exceeds one hundred characters and demonstrates compression working.",
+        "strategy": "strip_html"
+      }
+    },
+    {
+      "command": "feishu_fetch_doc (synthetic long-body)",
+      "mode": "feishu_fetch_doc",
+      "rule": {
+        "name": "feishu_fetch_doc",
+        "match_prefixes": [
+          "feishu_fetch_doc"
+        ],
+        "category": "Feishu",
+        "savings_pct_hint": 70,
+        "mode": "feishu_fetch_doc"
+      },
+      "raw_chars": 1873,
+      "compressed_chars": 445,
+      "raw_tokens_est": 468,
+      "compressed_tokens_est": 111,
+      "savings_rate_est": 0.7628,
+      "compression_meta": {
+        "mode": "feishu_fetch_doc",
+        "kept_lines": 4,
+        "text": "# Title\nThis is a very long paragraph that contains substantial content exceeding one hundred characters eas\n## Section 1\nThis is a very long paragraph that contains substantial content exceeding one hundred characters eas\n## Section 2\nThis is a very long paragraph that contains substantial content exceeding one hundred characters eas\n### Sub\nThis is a very long paragraph that contains substantial content exceeding one hundred characters eas",
+        "strategy": "headings_only"
+      }
+    },
+    {
+      "command": "sessions_history (duplicate-heavy)",
+      "mode": "sessions_history",
+      "rule": {
+        "name": "sessions_history",
+        "match_prefixes": [
+          "sessions_history"
+        ],
+        "category": "Session",
+        "savings_pct_hint": 65,
+        "mode": "sessions_history"
+      },
+      "raw_chars": 2469,
+      "compressed_chars": 788,
+      "raw_tokens_est": 617,
+      "compressed_tokens_est": 197,
+      "savings_rate_est": 0.6807,
+      "compression_meta": {
+        "mode": "sessions_history",
+        "kept_lines": 22,
+        "text": "user: What is the project status?\nassistant: Status update number 0.\nassistant: Status update number 1.\nassistant: Status update number 2.\nassistant: Status update number 3.\nassistant: Status update number 4.\nassistant: Status update number 5.\nassistant: Status update number 6.\nassistant: Status update number 7.\nassistant: Status update number 8.\nassistant: Status update number 9.\nassistant: Status update number 10.\nassistant: Status update number 11.\nassistant: Status update number 12.\nassistant: Status update number 13.\nassistant: Status update number 14.\nassistant: Status update number 15.\nassistant: Status update number 16.\nassistant: Status update number 17.\nassistant: Status update number 18.\nassistant: Status update number 19.\ntool: tool_call get_events (tool:get_events)",
+        "strategy": "role_excerpt_dedup"
+      }
+    },
+    {
+      "command": "memory_get /brain/ (synthetic)",
+      "mode": "memory_get",
+      "rule": {
+        "name": "memory_get",
+        "match_prefixes": [
+          "memory_get",
+          "memory_search"
+        ],
+        "category": "Memory",
+        "savings_pct_hint": 55,
+        "mode": "memory_get"
+      },
+      "raw_chars": 3023,
+      "compressed_chars": 503,
+      "raw_tokens_est": 755,
+      "compressed_tokens_est": 125,
+      "savings_rate_est": 0.8344,
+      "compression_meta": {
+        "mode": "memory_get",
+        "kept_lines": 9,
+        "text": "/root/.openclaw/brain/file1.md: Compiled Truth: data entry 1\n/root/.openclaw/brain/file1.md: Timeline: 2026-04-17\n/root/.openclaw/brain/file1.md: Note: extra info line\n/root/.openclaw/brain/file2.md: Compiled Truth: data entry 1\n/root/.openclaw/brain/file2.md: Timeline: 2026-04-17\n/root/.openclaw/brain/file2.md: Note: extra info line\n/root/.openclaw/brain/file3.md: Compiled Truth: data entry 1\n/root/.openclaw/brain/file3.md: Timeline: 2026-04-17\n/root/.openclaw/brain/file3.md: Note: extra info line",
+        "strategy": "key_segments_max3"
+      }
+    }
+  ],
+  "note": "P2 update: original 3 real + 5 new synthetic samples. New avg: 0.7295"
+}

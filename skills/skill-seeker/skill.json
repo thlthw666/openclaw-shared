@@ -1,0 +1,55 @@
+{
+  "name": "skill-seeker",
+  "version": "1.0.0",
+  "description": "自动生成 AI 技能包的工具 - 从文档、GitHub 代码库、PDF 生成结构化知识库",
+  "author": "OpenClaw Community",
+  "source": "https://github.com/yusufkaraaslan/Skill_Seekers",
+  "tags": [
+    "documentation",
+    "code-analysis",
+    "ai-skills",
+    "knowledge-extraction",
+    "github-integration",
+    "pdf-processing",
+    "conflict-detection",
+    "multi-llm"
+  ],
+  "requires": {
+    "python": ">=3.10",
+    "packages": [
+      "skill-seekers"
+    ]
+  },
+  "installation": {
+    "command": "pip3 install skill-seekers",
+    "optional": {
+      "gemini": "pip3 install skill-seekers[gemini]",
+      "openai": "pip3 install skill-seekers[openai]",
+      "all": "pip3 install skill-seekers[all-llms]"
+    }
+  },
+  "usage": {
+    "quick_start": "skill-seekers scrape --config configs/react.json",
+    "interactive": "skill-seekers scrape --interactive",
+    "unified": "skill-seekers unified --config configs/react_unified.json"
+  },
+  "features": [
+    "文档网站抓取（支持 llms.txt）",
+    "GitHub 仓库深度代码分析（AST）",
+    "PDF 文件处理（包括 OCR）",
+    "文档与代码冲突检测",
+    "多源统一（文档+代码+PDF）",
+    "多 LLM 平台支持（Claude/Gemini/ChatGPT）",
+    "AI 增强功能",
+    "智能缓存与并行处理"
+  ],
+  "presets": [
+    "Godot",
+    "React",
+    "Vue",
+    "Django",
+    "FastAPI",
+    "Unity",
+    "Unreal Engine"
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "skill": "batch-llm-calls",
+    "level": "critical",
+    "lines": 481,
+    "bytes": 11847,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 481 超过阈值 400",
+  "SKILL.md 体积 11847B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "需要碎片化拆分：将详细内容移到 references/ 目录",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+]

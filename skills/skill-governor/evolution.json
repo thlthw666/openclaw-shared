@@ -1,0 +1,32 @@
+{
+  "last_updated": "2026-04-17T10:32:10+08:00",
+  "preferences": [
+    "遇到连续 401 Unauthorized / Invalid token 时，优先判定为模型链故障，不误判为代理断线。",
+    "复杂任务没有 goal/success_criteria/failure_conditions/recommended_path 时，不进入执行。"
+  ],
+  "fixes": [
+    "长上下文或长任务在 fallback 切到弱模型时，先降载、分段，再决定是否继续执行。",
+    "复杂任务必须切 checkpoint，完成前必须验证 planned/verified/delivered 三层状态。",
+    "P2: infer_mode ^锚点匹配bug + compress_web_fetch顺序bug已修复",
+    "P3收尾：shadow_metrics/record_execution/shadow_mode 支持 data-dir；新增 RTK×Governor 联合压力实测；install summary 已交付。",
+    "P3后续推进：sessions_history 改为角色分桶+模式归一+计数摘要；负收益样本已转正到 85.59%；新增 governor_preexec_bridge 原型。",
+    "P3继续推进：新增 governor_execution_chain，bridge 决策可写入 ledger，状态进入 execution chain 半接入。",
+    "P3最终推进：downstream_packet 已真实消费 compressed/raw context，状态更新为 execution chain 可运行接入原型。",
+    "P3外层推进：已探测本机 OpenClaw runtime 接点(reply-Dc-Y3T7i.js)，并生成可挂接 governor_runtime_shim packet。",
+    "P3稳健路线推进：已形成 runtime pilot 方案、patch/shim 回退方案与指标验证脚本 validate_runtime_pilot_metrics.py。",
+    "P3 pilot落地准备：已新增 runtime_pilot_patch_helper 与 runtime-pilot-apply-guide，当前 runtime ready_for_pilot_patch=true。",
+    "P3 pilot dry-run 完成：runtime_pilot_patch_dry_run/test 已通过，patch preview 已生成，无 apply blockers。",
+    "接点重评估：reply bundle 更适合作为 pilot gate；正式 RTK/Governor 逻辑更应挂到 pi-agent-core 的 transformContext/beforeToolCall/afterToolCall。",
+    "正式承载层原型：已新增 governor_pi_hook_adapter，对齐 transformContext/beforeToolCall/afterToolCall，且本地验证通过。",
+    "Pilot链路原型：已新增 governor_pi_pilot_adapter，验证外层 feature flag + 内层 pi hooks 承载可跑。",
+    "Pilot patch layer：已新增 governor_pi_runtime_bindings，可将 pilot gate + hooks 组装为 AgentLoopConfig patchFields。",
+    "接线层探明：agent-runner.runtime (line 748/760) 作为外层 gate 注入层，pi-embedded-runner (line 1350/1409/1410/1422) 作为内层 hook 接线层。",
+    "Hook层探明：compact-CMxQKbp-.js 已真实包装 transformContext；pi-tools.before-tool-call-CTG1JUPE.js 已真实包装 beforeToolCall。",
+    "Hook-layer pilot 准备：hook_layer_patch_dry_run/test 通过，compact 与 before-tool-call 两层均 ready_for_hook_layer_pilot_patch=true。",
+    "Workspace plugin 路线落地：rtk-governor-pilot 自检 ready，已补启用说明；第一版真实 pilot 优先推荐启用 workspace plugin 而非直接 patch runtime bundle。"
+  ],
+  "custom_prompts": "借鉴 Superpowers 的工程纪律：先计划、再执行、先验证、再交付。Governor 的价值不是增加更多技能，而是减少复杂任务中的自由发挥与乱来。\n[P2-20260417] RTK P2扩展至read/web_fetch/sessions_history/memory_get/feishu_fetch_doc，benchmark 64.94%。\n[P3-20260417] 联合压力实测：5 case，proxy_applied=3，avg_savings_when_applied=68.43%，overall=40.72%，shadow_alignment=0.8。\n[P3-next-20260417] sessions_history=-1.69%→85.59%；pre-exec bridge 已能对 find/git status 给出 compressed/raw 决策。\n[P3-chain-20260417] execution_chain: find→compressed_context(savings=0.5777), git status→raw_context(savings=0.0).\n[P3-downstream-20260417] downstream_packet: find→compressed_context(tokens=701), git status→raw_context(tokens=128).\n[P3-runtime-20260417] runtime hookpoints found in reply-Dc-Y3T7i.js; shim packet ready for future outer-runtime integration.\n[P3-pilot-20260417] pilot metrics validator ok: bridge_decision=compressed_context, context_tokens_est=701, bridge_savings_rate_est=0.5893.\n[P3-patch-ready-20260417] runtime_pilot_patch_helper: ready_for_pilot_patch=true; anchors hit on reply-Dc-Y3T7i.js.\n[P3-dryrun-20260417] runtime pilot dry-run ok; preview generated; apply_blockers=[].\n[P3-layer-20260417] integration-layer reassessment: prefer pi-agent-core hooks over reply bundle for formal RTK/Governor hosting.\n[P3-pi-hook-20260417] pi hook adapter ok: transformContext=0.8559, afterToolCall=0.9292.\n[P3-pilot-chain-20260417] pi pilot adapter ok: allowlisted read applied, non-allowlisted sessions_history skipped with observability.\n[P3-runtime-bindings-20260417] runtime bindings ok: pilot on -> patchFields(transformContext,beforeToolCall,afterToolCall).\n[P3-attachpoints-20260417] attachpoints found: agent-runner.runtime lines 748/760; pi-embedded-runner lines 1350/1409/1410/1422.\n[P3-hook-layer-20260417] hook-layer attachpoints found: compact lines 5566/5572/12416; before-tool-call lines 11/17/72.\n[P3-hook-dryrun-20260417] compact + before-tool-call hook-layer dry-run ok; preview generated.\n[P3-workspace-plugin-20260417] workspace plugin ready: pluginId=rtk-governor-pilot, enabledByDefault=false, status=ready.\n[P3-gateway-ops-20260417] Gateway 排障必须先分清 managed/unmanaged、监听 PID 与父子进程；SIGUSR1 热重载后用 build 水印验证插件代码是否真进运行态。\n[P3-stats-20260417] token 节省统计改按 applied/bypassed/skipped 三桶分开；find 低收益样本改走 bypass，不再污染 applied 统计。",
+  "source_articles": [],
+  "category": "other",
+  "co_usage": {}
+}

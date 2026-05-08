@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.4.26",
+    "lastTouchedAt": "2026-05-04T05:41:14.873Z"
+  },
+  "env": {
+    "TAVILY_API_KEY": "[REDACTED - restore from credentials]",
+    "BOCHA_API_KEY": "[REDACTED - restore from credentials]"
+  },
+  "wizard": {
+    "lastRunAt": "2026-05-04T05:41:14.768Z",
+    "lastRunVersion": "2026.4.26",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "update": {
+    "checkOnStart": false
+  },
+  "browser": {
+    "enabled": true,
+    "executablePath": "/usr/bin/google-chrome",
+    "headless": true,
+    "noSandbox": true,
+    "defaultProfile": "openclaw"
+  },
+  "auth": {
+    "profiles": {
+      "qiniu:default": {
+        "provider": "qiniu",
+        "mode": "api_key"
+      },
+      "zhizengzeng:default": {
+        "provider": "zhizengzeng",
+        "mode": "api_key"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "minimax": {
+        "baseUrl": "https://api.ttxxvv.cn/v1",
+        "apiKey": "[REDACTED - restore from credentials]",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "MiniMax-M2.7-highspeed",
+            "name": "MiniMax M2.7 Highspeed",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 204800,
+            "maxTokens": 131072
+          }
+        ]
+      },
+      "ccvibe": {
+        "baseUrl": "http://154.92.5.72:8080",
+        "apiKey": "[REDACTED - restore from credentials]",
+        "auth": "api-key",
+        "api": "anthropic-messages",
+        "timeoutSeconds": 300,
+        "authHeader": true,
+        "models": [
+          {
+            "id": "claude-opus-4-6",
+            "name": "claude-opus-4-6",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "claude-sonnet-4-5-20250929",
+            "name": "claude-sonnet-4-5-20250929",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "claude-sonnet-4-6",
+            "name": "claude-sonnet-4-6",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          }
+        ],
+        "headers": {
+          "anthropic-beta": "prompt-caching-2024-07-31"
+        }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ccvibe/claude-sonnet-4-6",
+        "fallbacks": [
+          "minimax/MiniMax-M2.7-highspeed",
+          "codexapis/grok-4.20-0309-non-reasoning"
+        ]
+      },
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "1h"
+      },
+      "models": {
+        "ccvibe/claude-opus-4-6": {
+          "params": {
+            "cacheRetention": "long"
+          }
+        },
+        "ccvibe/claude-sonnet-4-5-20250929": {
+          "params": {
+            "cacheRetention": "long"
+          }
+        },
+        "ccvibe/claude-sonnet-4-6": {
+          "params": {
+            "cacheRetention": "long"
+          }
+        },
+        "minimax/MiniMax-M2.7-highspeed": {
+          "alias": "MiniMax-M2.7-highspeed"
+        }
+      },
+      "workspace": "/root/.openclaw/workspace",
+      "memorySearch": {
+        "provider": "openai",
+        "model": "BAAI/bge-m3",
+        "enabled": true,
+        "remote": {
+          "baseUrl": "https://api.siliconflow.cn/v1",
+          "apiKey": "[REDACTED - restore from credentials]"
+        }
+      },
+      "compaction": {
+        "mode": "default",
+        "maxActiveTranscriptBytes": "1mb",
+        "truncateAfterCompaction": true,
+        "keepRecentTokens": 8000
+      },
+      "thinkingDefault": "high",
+      "elevatedDefault": "full",
+      "blockStreamingDefault": "on",
+      "blockStreamingBreak": "text_end",
+      "blockStreamingChunk": {
+        "minChars": 300,
+        "maxChars": 2500,
+        "breakPreference": "paragraph"
+      },
+      "blockStreamingCoalesce": {
+        "minChars": 800,
+        "maxChars": 2400,
+        "idleMs": 1200
+      },
+      "humanDelay": {
+        "mode": "natural"
+      },
+      "timeoutSeconds": 5400,
+      "typingMode": "instant",
+      "maxConcurrent": 6,
+      "subagents": {
+        "maxConcurrent": 12
+      },
+      "heartbeat": {
+        "every": "55m"
+      }
+    },
+    "list": [
+      {
+        "id": "general-agent",
+        "workspace": "/root/.openclaw/workspace-general-agent",
+        "heartbeat": {
+          "every": "30m"
+        },
+        "model": {
+          "primary": "ccvibe/claude-sonnet-4-6",
+          "fallbacks": [
+            "minimax/MiniMax-M2.7-highspeed"
+          ]
+        }
+      },
+      {
+        "id": "trend-agent",
+        "workspace": "/root/.openclaw/workspace-trend-agent",
+        "heartbeat": {
+          "every": "30m"
+        },
+        "model": {
+          "primary": "minimax/MiniMax-M2.7-highspeed",
+          "fallbacks": []
+        }
+      },
+      {
+        "id": "stock-analyst-agent",
+        "workspace": "/root/.openclaw/workspace-stock-analyst-agent",
+        "heartbeat": {
+          "every": "30m"
+        },
+        "model": "ccvibe/claude-opus-4-6"
+      },
+      {
+        "id": "cognitive-agent",
+        "workspace": "/root/.openclaw/workspace-cognitive-agent",
+        "heartbeat": {
+          "every": "30m"
+        },
+        "model": {
+          "primary": "ccvibe/claude-sonnet-4-6",
+          "fallbacks": [
+            "minimax/MiniMax-M2.7-highspeed"
+          ]
+        }
+      },
+      {
+        "id": "tech-explorer-agent",
+        "workspace": "/root/.openclaw/workspace-tech-explorer-agent",
+        "heartbeat": {
+          "every": "30m"
+        },
+        "model": {
+          "primary": "ccvibe/claude-sonnet-4-6",
+          "fallbacks": [
+            "minimax/MiniMax-M2.7-highspeed"
+          ]
+        }
+      },
+      {
+        "id": "writer-agent",
+        "workspace": "/root/.openclaw/workspace-writer-agent",
+        "heartbeat": {
+          "every": "30m"
+        },
+        "model": {
+          "primary": "ccvibe/claude-sonnet-4-6",
+          "fallbacks": []
+        }
+      }
+    ]
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": true
+      },
+      "fetch": {
+        "enabled": true
+      }
+    },
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true
+    },
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "feishu": [
+          "*"
+        ]
+      }
+    },
+    "exec": {
+      "host": "gateway",
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "general-agent",
+      "match": {
+        "channel": "feishu",
+        "accountId": "main"
+      }
+    },
+    {
+      "agentId": "stock-analyst-agent",
+      "match": {
+        "channel": "feishu",
+        "accountId": "stock-analyst"
+      }
+    },
+    {
+      "agentId": "trend-agent",
+      "match": {
+        "channel": "feishu",
+        "accountId": "trend-agent"
+      }
+    },
+    {
+      "agentId": "tech-explorer-agent",
+      "match": {
+        "channel": "feishu",
+        "accountId": "tech-explorer-agent"
+      }
+    },
+    {
+      "agentId": "writer-agent",
+      "match": {
+        "channel": "feishu",
+        "accountId": "writer-agent"
+      }
+    },
+    {
+      "agentId": "writer-agent",
+      "match": {
+        "channel": "openclaw-weixin",
+        "accountId": "662ccb2d58b9-im-bot"
+      }
+    },
+    {
+      "agentId": "general-agent",
+      "match": {
+        "channel": "hi-light"
+      }
+    },
+    {
+      "agentId": "cognitive-agent",
+      "match": {
+        "channel": "feishu",
+        "accountId": "cognitive-agent"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions",
+    "tts": {
+      "providers": {
+        "microsoft": {
+          "voice": "zh-CN-XiaoxiaoNeural"
+        }
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "resetTriggers": [
+      "/reset",
+      "/new",
+      "/newsession"
+    ],
+    "maintenance": {
+      "mode": "enforce",
+      "pruneAfter": "14d",
+      "maxEntries": 100,
+      "rotateBytes": "5mb"
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true,
+          "llmSlug": false
+        },
+        "self-improvement": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "domain": "feishu",
+      "connectionMode": "websocket",
+      "reactionNotifications": "own",
+      "typingIndicator": true,
+      "resolveSenderNames": true,
+      "defaultAccount": "main",
+      "requireMention": false,
+      "accounts": {
+        "main": {
+          "appId": "cli_a90f0d73447bdcb3",
+          "appSecret": "[REDACTED - restore from credentials]",
+          "name": "主账号",
+          "streaming": true
+        },
+        "tech-explorer-agent": {
+          "appId": "cli_a9078892ccb95bd2",
+          "appSecret": "[REDACTED - restore from credentials]",
+          "name": "AI"
+        },
+        "stock-analyst": {
+          "appId": "cli_a9078c1466b8dbd7",
+          "appSecret": "[REDACTED - restore from credentials]",
+          "name": "投资",
+          "streaming": true
+        },
+        "cognitive-agent": {
+          "appId": "cli_a9078e3f54f9dbcb",
+          "appSecret": "[REDACTED - restore from credentials]",
+          "name": "认知"
+        },
+        "trend-agent": {
+          "appId": "cli_a9078f6dd0f9dbc9",
+          "appSecret": "[REDACTED - restore from credentials]",
+          "name": "热点"
+        },
+        "writer-agent": {
+          "appId": "cli_a907897860379bc2",
+          "appSecret": "[REDACTED - restore from credentials]",
+          "name": "写作"
+        },
+        "default": {
+          "webhookPath": "/feishu/events",
+          "dmPolicy": "open",
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "open"
+        }
+      },
+      "heartbeat": {
+        "intervalMs": 14400000
+      },
+      "streaming": true,
+      "textChunkLimit": 3000,
+      "renderMode": "card"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ],
+      "allowInsecureAuth": false,
+      "dangerouslyDisableDeviceAuth": false
+    },
+    "auth": {
+      "mode": "token",
+      "token": "***"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "remote": {
+      "transport": "ssh",
+      "token": "***"
+    }
+  },
+  "plugins": {
+    "allow": [
+      "browser",
+      "hi-light",
+      "memory-core",
+      "memos-local-openclaw-plugin",
+      "minimax",
+      "openclaw-lark",
+      "openrouter"
+    ],
+    "entries": {
+      "feishu": {
+        "enabled": false
+      },
+      "hi-light": {
+        "enabled": true
+      },
+      "browser": {
+        "enabled": true
+      },
+      "bonjour": {
+        "enabled": false
+      },
+      "active-memory": {
+        "enabled": false
+      },
+      "openrouter": {
+        "enabled": true
+      },
+      "minimax": {
+        "enabled": true
+      },
+      "openclaw-lark": {
+        "enabled": true
+      },
+      "memos-local-openclaw-plugin": {
+        "enabled": true,
+        "config": {
+          "embedding": {
+            "provider": "openai",
+            "endpoint": "https://api.siliconflow.cn/v1",
+            "apiKey": "[REDACTED - restore from credentials]",
+            "model": "BAAI/bge-m3"
+          },
+          "summarizer": {
+            "provider": "anthropic",
+            "endpoint": "http://154.92.5.72:8080/v1/messages",
+            "apiKey": "[REDACTED - restore from credentials]",
+            "model": "claude-sonnet-4-6",
+            "headers": {
+              "anthropic-beta": "prompt-caching-2024-07-31"
+            }
+          }
+        },
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      },
+      "memory-lancedb": {
+        "enabled": false
+      }
+    },
+    "slots": {
+      "memory": "memos-local-openclaw-plugin"
+    }
+  },
+  "diagnostics": {
+    "cacheTrace": {
+      "enabled": true,
+      "filePath": "~/.openclaw/logs/cache-trace.jsonl",
+      "includeMessages": false,
+      "includePrompt": false,
+      "includeSystem": false
+    }
+  }
+}

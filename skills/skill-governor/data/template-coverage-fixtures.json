@@ -1,0 +1,1149 @@
+{
+  "coverage_version": "level-a-template-harness-v1",
+  "templates_under_test": [
+    "bitable_design",
+    "doc_delivery",
+    "incident_diagnosis",
+    "workflow_structuring"
+  ],
+  "totals": {
+    "incident_diagnosis": {
+      "cases": 5,
+      "matched": 5,
+      "match_rate": 1.0
+    },
+    "doc_delivery": {
+      "cases": 5,
+      "matched": 5,
+      "match_rate": 1.0
+    },
+    "workflow_structuring": {
+      "cases": 5,
+      "matched": 5,
+      "match_rate": 1.0
+    },
+    "bitable_design": {
+      "cases": 5,
+      "matched": 5,
+      "match_rate": 1.0
+    }
+  },
+  "matrix": [
+    {
+      "expected_template": "incident_diagnosis",
+      "prompt": "OpenClaw gateway restart 失败，18789 端口占用，帮我排障",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 incident_diagnosis，需要结构化调度",
+        "candidate_template": "incident_diagnosis",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "incident_diagnosis",
+        "goal": "OpenClaw gateway restart 失败，18789 端口占用，帮我排障",
+        "success_criteria": [
+          "有根因",
+          "有修复动作",
+          "有验证"
+        ],
+        "failure_conditions": [
+          "只复述表象",
+          "无验证",
+          "无根因"
+        ],
+        "candidate_skills": [
+          "openclaw-admin",
+          "healthcheck",
+          "exec",
+          "read",
+          "session_status"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "incident_diagnosis",
+      "prompt": "现在机器人卡住了，怀疑是 provider 401，帮我定位根因",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 incident_diagnosis，需要结构化调度",
+        "candidate_template": "incident_diagnosis",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "incident_diagnosis",
+        "goal": "现在机器人卡住了，怀疑是 provider 401，帮我定位根因",
+        "success_criteria": [
+          "有根因",
+          "有修复动作",
+          "有验证"
+        ],
+        "failure_conditions": [
+          "只复述表象",
+          "无验证",
+          "无根因"
+        ],
+        "candidate_skills": [
+          "openclaw-admin",
+          "healthcheck",
+          "exec",
+          "read",
+          "session_status"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "incident_diagnosis",
+      "prompt": "这个会话总是 timeout，继续查日志直到给我根因",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 incident_diagnosis，需要结构化调度",
+        "candidate_template": "incident_diagnosis",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "incident_diagnosis",
+        "goal": "这个会话总是 timeout，继续查日志直到给我根因",
+        "success_criteria": [
+          "有根因",
+          "有修复动作",
+          "有验证"
+        ],
+        "failure_conditions": [
+          "只复述表象",
+          "无验证",
+          "无根因"
+        ],
+        "candidate_skills": [
+          "openclaw-admin",
+          "healthcheck",
+          "exec",
+          "read",
+          "session_status"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "incident_diagnosis",
+      "prompt": "插件改了但运行态没生效，帮我判断是不是热重载问题",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 incident_diagnosis，需要结构化调度",
+        "candidate_template": "incident_diagnosis",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "incident_diagnosis",
+        "goal": "插件改了但运行态没生效，帮我判断是不是热重载问题",
+        "success_criteria": [
+          "有根因",
+          "有修复动作",
+          "有验证"
+        ],
+        "failure_conditions": [
+          "只复述表象",
+          "无验证",
+          "无根因"
+        ],
+        "candidate_skills": [
+          "openclaw-admin",
+          "healthcheck",
+          "exec",
+          "read",
+          "session_status"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "incident_diagnosis",
+      "prompt": "SIGUSR1 后 register 变了但 hook 行为没变，帮我排障",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 incident_diagnosis，需要结构化调度",
+        "candidate_template": "incident_diagnosis",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "incident_diagnosis",
+        "goal": "SIGUSR1 后 register 变了但 hook 行为没变，帮我排障",
+        "success_criteria": [
+          "有根因",
+          "有修复动作",
+          "有验证"
+        ],
+        "failure_conditions": [
+          "只复述表象",
+          "无验证",
+          "无根因"
+        ],
+        "candidate_skills": [
+          "openclaw-admin",
+          "healthcheck",
+          "exec",
+          "read",
+          "session_status"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "doc_delivery",
+      "prompt": "把这次排障写成飞书复盘文档",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 doc_delivery，需要结构化调度",
+        "candidate_template": "doc_delivery",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "doc_delivery",
+        "goal": "把这次排障写成飞书复盘文档",
+        "success_criteria": [
+          "结构完整",
+          "链接可用",
+          "内容可读"
+        ],
+        "failure_conditions": [
+          "结构混乱",
+          "创建失败",
+          "未返回链接"
+        ],
+        "candidate_skills": [
+          "feishu_create_doc",
+          "feishu_update_doc",
+          "feishu_fetch_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "doc_delivery",
+      "prompt": "整理一份总结报告并给我飞书链接",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 doc_delivery，需要结构化调度",
+        "candidate_template": "doc_delivery",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "doc_delivery",
+        "goal": "整理一份总结报告并给我飞书链接",
+        "success_criteria": [
+          "结构完整",
+          "链接可用",
+          "内容可读"
+        ],
+        "failure_conditions": [
+          "结构混乱",
+          "创建失败",
+          "未返回链接"
+        ],
+        "candidate_skills": [
+          "feishu_create_doc",
+          "feishu_update_doc",
+          "feishu_fetch_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "doc_delivery",
+      "prompt": "把这轮结果更新进已有飞书文档",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 doc_delivery，需要结构化调度",
+        "candidate_template": "doc_delivery",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "doc_delivery",
+        "goal": "把这轮结果更新进已有飞书文档",
+        "success_criteria": [
+          "结构完整",
+          "链接可用",
+          "内容可读"
+        ],
+        "failure_conditions": [
+          "结构混乱",
+          "创建失败",
+          "未返回链接"
+        ],
+        "candidate_skills": [
+          "feishu_create_doc",
+          "feishu_update_doc",
+          "feishu_fetch_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "doc_delivery",
+      "prompt": "输出一个结构化复盘，包含问题根因修复验证",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 doc_delivery，需要结构化调度",
+        "candidate_template": "doc_delivery",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "doc_delivery",
+        "goal": "输出一个结构化复盘，包含问题根因修复验证",
+        "success_criteria": [
+          "结构完整",
+          "链接可用",
+          "内容可读"
+        ],
+        "failure_conditions": [
+          "结构混乱",
+          "创建失败",
+          "未返回链接"
+        ],
+        "candidate_skills": [
+          "feishu_create_doc",
+          "feishu_update_doc",
+          "feishu_fetch_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "doc_delivery",
+      "prompt": "把这份分析交付成可读文档",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 doc_delivery，需要结构化调度",
+        "candidate_template": "doc_delivery",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "doc_delivery",
+        "goal": "把这份分析交付成可读文档",
+        "success_criteria": [
+          "结构完整",
+          "链接可用",
+          "内容可读"
+        ],
+        "failure_conditions": [
+          "结构混乱",
+          "创建失败",
+          "未返回链接"
+        ],
+        "candidate_skills": [
+          "feishu_create_doc",
+          "feishu_update_doc",
+          "feishu_fetch_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "workflow_structuring",
+      "prompt": "给我一个分阶段推进路线图",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 workflow_structuring，需要结构化调度",
+        "candidate_template": "workflow_structuring",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "workflow_structuring",
+        "goal": "给我一个分阶段推进路线图",
+        "success_criteria": [
+          "结构清晰",
+          "可执行",
+          "边界明确"
+        ],
+        "failure_conditions": [
+          "只有空话",
+          "无实施顺序",
+          "缺验收"
+        ],
+        "candidate_skills": [
+          "clawops",
+          "planning-with-files",
+          "feishu_create_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "workflow_structuring",
+      "prompt": "把这个方案拆成可执行工作流",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 workflow_structuring，需要结构化调度",
+        "candidate_template": "workflow_structuring",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "workflow_structuring",
+        "goal": "把这个方案拆成可执行工作流",
+        "success_criteria": [
+          "结构清晰",
+          "可执行",
+          "边界明确"
+        ],
+        "failure_conditions": [
+          "只有空话",
+          "无实施顺序",
+          "缺验收"
+        ],
+        "candidate_skills": [
+          "clawops",
+          "planning-with-files",
+          "feishu_create_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "workflow_structuring",
+      "prompt": "帮我设计一版工程实施路径和验收标准",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 workflow_structuring，需要结构化调度",
+        "candidate_template": "workflow_structuring",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "workflow_structuring",
+        "goal": "帮我设计一版工程实施路径和验收标准",
+        "success_criteria": [
+          "结构清晰",
+          "可执行",
+          "边界明确"
+        ],
+        "failure_conditions": [
+          "只有空话",
+          "无实施顺序",
+          "缺验收"
+        ],
+        "candidate_skills": [
+          "clawops",
+          "planning-with-files",
+          "feishu_create_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "workflow_structuring",
+      "prompt": "把复杂任务拆成 goal checkpoint 和 delivery",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 workflow_structuring，需要结构化调度",
+        "candidate_template": "workflow_structuring",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "workflow_structuring",
+        "goal": "把复杂任务拆成 goal checkpoint 和 delivery",
+        "success_criteria": [
+          "结构清晰",
+          "可执行",
+          "边界明确"
+        ],
+        "failure_conditions": [
+          "只有空话",
+          "无实施顺序",
+          "缺验收"
+        ],
+        "candidate_skills": [
+          "clawops",
+          "planning-with-files",
+          "feishu_create_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "workflow_structuring",
+      "prompt": "做一个结构化方案，明确先后顺序和边界",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 workflow_structuring，需要结构化调度",
+        "candidate_template": "workflow_structuring",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "workflow_structuring",
+        "goal": "做一个结构化方案，明确先后顺序和边界",
+        "success_criteria": [
+          "结构清晰",
+          "可执行",
+          "边界明确"
+        ],
+        "failure_conditions": [
+          "只有空话",
+          "无实施顺序",
+          "缺验收"
+        ],
+        "candidate_skills": [
+          "clawops",
+          "planning-with-files",
+          "feishu_create_doc"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "bitable_design",
+      "prompt": "帮我设计一个多维表格来跟踪技能演进",
+      "gate": {
+        "mode": "autonomous",
+        "risk_level": "low",
+        "reflection_required": false,
+        "reason": "单点低风险任务，保持自动直达",
+        "plan_required": false,
+        "plan_present": false,
+        "verification_required": false,
+        "acceptance_level": "execution"
+      },
+      "route": {
+        "template": "bitable_design",
+        "goal": "帮我设计一个多维表格来跟踪技能演进",
+        "success_criteria": [
+          "字段合理",
+          "可扩展",
+          "数据流明确"
+        ],
+        "failure_conditions": [
+          "字段混乱",
+          "后续难扩展",
+          "视图失配"
+        ],
+        "candidate_skills": [
+          "feishu-bitable"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "bitable_design",
+      "prompt": "做一张 bitable 管理 token 报告和模板统计",
+      "gate": {
+        "mode": "autonomous",
+        "risk_level": "low",
+        "reflection_required": false,
+        "reason": "单点低风险任务，保持自动直达",
+        "plan_required": false,
+        "plan_present": false,
+        "verification_required": false,
+        "acceptance_level": "execution"
+      },
+      "route": {
+        "template": "bitable_design",
+        "goal": "做一张 bitable 管理 token 报告和模板统计",
+        "success_criteria": [
+          "字段合理",
+          "可扩展",
+          "数据流明确"
+        ],
+        "failure_conditions": [
+          "字段混乱",
+          "后续难扩展",
+          "视图失配"
+        ],
+        "candidate_skills": [
+          "feishu-bitable"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "bitable_design",
+      "prompt": "设计字段和视图，做一个 governor 数据表",
+      "gate": {
+        "mode": "algorithmic",
+        "risk_level": "medium",
+        "reflection_required": true,
+        "reason": "命中模板 bitable_design，需要结构化调度",
+        "candidate_template": "bitable_design",
+        "plan_required": true,
+        "plan_present": false,
+        "verification_required": true,
+        "acceptance_level": "execution+delivery"
+      },
+      "route": {
+        "template": "bitable_design",
+        "goal": "设计字段和视图，做一个 governor 数据表",
+        "success_criteria": [
+          "字段合理",
+          "可扩展",
+          "数据流明确"
+        ],
+        "failure_conditions": [
+          "字段混乱",
+          "后续难扩展",
+          "视图失配"
+        ],
+        "candidate_skills": [
+          "feishu-bitable"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "bitable_design",
+      "prompt": "我要一个数据表来管理技能工单和状态",
+      "gate": {
+        "mode": "autonomous",
+        "risk_level": "low",
+        "reflection_required": false,
+        "reason": "单点低风险任务，保持自动直达",
+        "plan_required": false,
+        "plan_present": false,
+        "verification_required": false,
+        "acceptance_level": "execution"
+      },
+      "route": {
+        "template": "bitable_design",
+        "goal": "我要一个数据表来管理技能工单和状态",
+        "success_criteria": [
+          "字段合理",
+          "可扩展",
+          "数据流明确"
+        ],
+        "failure_conditions": [
+          "字段混乱",
+          "后续难扩展",
+          "视图失配"
+        ],
+        "candidate_skills": [
+          "feishu-bitable"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "expected_template": "bitable_design",
+      "prompt": "帮我规划 bitable 表结构，后续还要扩展",
+      "gate": {
+        "mode": "autonomous",
+        "risk_level": "low",
+        "reflection_required": false,
+        "reason": "单点低风险任务，保持自动直达",
+        "plan_required": false,
+        "plan_present": false,
+        "verification_required": false,
+        "acceptance_level": "execution"
+      },
+      "route": {
+        "template": "bitable_design",
+        "goal": "帮我规划 bitable 表结构，后续还要扩展",
+        "success_criteria": [
+          "字段合理",
+          "可扩展",
+          "数据流明确"
+        ],
+        "failure_conditions": [
+          "字段混乱",
+          "后续难扩展",
+          "视图失配"
+        ],
+        "candidate_skills": [
+          "feishu-bitable"
+        ],
+        "recommended_path": [
+          "先定义 success criteria",
+          "按模板候选技能执行",
+          "记录结果到 execution ledger",
+          "闭环后进入 reflect"
+        ],
+        "checkpoints": [
+          "goal confirmed",
+          "checkpoint 1: first usable output",
+          "checkpoint 2: verification complete",
+          "checkpoint 3: delivery complete"
+        ],
+        "verification_steps": [
+          "验证 success_criteria 是否满足",
+          "验证 evidence / 输出 / 链接 / 文件是否真实可用",
+          "验证 deliverable 是否已送达"
+        ],
+        "acceptance_levels": [
+          "execution",
+          "delivery"
+        ]
+      },
+      "matched": true
+    }
+  ]
+}

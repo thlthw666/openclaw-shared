@@ -1,0 +1,54 @@
+{
+  "skill_name": "skill-evolution-system-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我刚写了一篇关于 React Hooks 最佳实践的文章，想把它加入到 skill-react-patterns 的知识库里，文章在 ~/Documents/react-hooks-guide.md",
+      "expectations": [
+        "识别这是技能知识库进化请求",
+        "读取指定的 markdown 文件内容",
+        "调用 evolve.py 脚本的 --feed 参数投喂知识",
+        "将文章保存到 skill-react-patterns/wiki/raw/ 目录",
+        "提示用户接下来可以运行编译步骤"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "进化一下 tdx-main-formula-generator 技能，我最近踩了个坑：用 WINNER 函数导致回测数据不准，这个应该记录下来",
+      "expectations": [
+        "识别这是技能进化请求（虽然没说'投喂'或'加入知识库'）",
+        "将用户描述的反模式案例投喂到 tdx-main-formula-generator 技能",
+        "使用 --feed --text 参数传递文本内容",
+        "自动触发编译流程或提示用户编译",
+        "识别这是一个反模式（anti-pattern）案例"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "skill-api-design 的文档有点乱了，能帮我整理下吗？好像有些内容重复了",
+      "expectations": [
+        "识别这是技能知识库维护请求",
+        "运行 --health-check 检查知识库健康度",
+        "识别矛盾和重复内容",
+        "可能建议重新编译或清理过时内容",
+        "给出具体的维护建议"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "把这个链接的内容投喂给 skill-postgres-optimization：https://wiki.postgresql.org/wiki/Performance_Optimization 我想让这个技能学习下 PG 官方的优化建议",
+      "expectations": [
+        "识别这是技能知识投喂请求",
+        "使用 --feed --url 参数抓取网页内容",
+        "将内容保存到 skill-postgres-optimization/wiki/raw/",
+        "自动生成带时间戳的文件名",
+        "提示用户可以继续编译和缝合步骤",
+        "记录来源 URL 到元数据"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

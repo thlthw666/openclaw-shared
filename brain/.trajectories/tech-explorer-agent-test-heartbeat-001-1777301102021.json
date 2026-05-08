@@ -1,0 +1,16 @@
+{
+  "agent": "tech-explorer-agent",
+  "task_id": "test-heartbeat-001",
+  "started_at": "2026-04-27T22:45:02.021899",
+  "finished_at": "2026-04-27T22:45:02.021915",
+  "tool_calls": [],
+  "intermediate_results": [],
+  "decision_path": [],
+  "raw_traces": [],
+  "success": true,
+  "error": null,
+  "duration_ms": 0.020999999999999998,
+  "context_hint": {
+    "type": "heartbeat"
+  }
+}

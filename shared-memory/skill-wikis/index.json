@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-05-03T23:15:00+08:00",
+  "skills": {
+    "tdx-main-formula-generator": {
+      "aliases": ["tdx", "通达信", "通达信指标"],
+      "wiki_path": "/root/.openclaw/skills/tdx-main-formula-generator/wiki",
+      "shared_link": "/root/.openclaw/shared-memory/skill-wikis/tdx-main-formula-generator",
+      "stats": {
+        "concepts": 1,
+        "patterns": 1,
+        "anti_patterns": 1,
+        "best_practices": 1,
+        "raw_notes": 1
+      }
+    }
+  }
+}

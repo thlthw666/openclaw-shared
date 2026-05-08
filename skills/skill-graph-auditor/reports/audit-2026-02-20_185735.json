@@ -1,0 +1,265 @@
+[
+  {
+    "skill": "brainstorming",
+    "level": "healthy",
+    "lines": 96,
+    "bytes": 4690,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "dispatching-parallel-agents",
+    "level": "healthy",
+    "lines": 180,
+    "bytes": 6104,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "executing-plans",
+    "level": "healthy",
+    "lines": 84,
+    "bytes": 2550,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "finishing-a-development-branch",
+    "level": "healthy",
+    "lines": 200,
+    "bytes": 4250,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "receiving-code-review",
+    "level": "warning",
+    "lines": 213,
+    "bytes": 6314,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 213 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "requesting-code-review",
+    "level": "healthy",
+    "lines": 105,
+    "bytes": 2700,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "subagent-driven-development",
+    "level": "warning",
+    "lines": 242,
+    "bytes": 9976,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 242 超过警告阈值 200",
+  "SKILL.md 体积 9976B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "systematic-debugging",
+    "level": "warning",
+    "lines": 296,
+    "bytes": 9884,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 296 超过警告阈值 200",
+  "SKILL.md 体积 9884B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "test-driven-development",
+    "level": "warning",
+    "lines": 371,
+    "bytes": 9867,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 371 超过警告阈值 200",
+  "SKILL.md 体积 9867B 超过警告阈值 8192B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "using-git-worktrees",
+    "level": "warning",
+    "lines": 218,
+    "bytes": 5635,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 218 超过警告阈值 200",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "建议碎片化：将示例和详细说明移到 references/",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+,
+  {
+    "skill": "using-superpowers",
+    "level": "healthy",
+    "lines": 95,
+    "bytes": 4207,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "verification-before-completion",
+    "level": "healthy",
+    "lines": 139,
+    "bytes": 4201,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "writing-plans",
+    "level": "healthy",
+    "lines": 116,
+    "bytes": 3266,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [],
+    "suggestions": []
+  }
+,
+  {
+    "skill": "writing-skills",
+    "level": "critical",
+    "lines": 655,
+    "bytes": 22465,
+    "hasYaml": true,
+    "hasDescription": true,
+    "hasRefs": false,
+    "refCount": 0,
+    "refsWithYaml": 0,
+    "refsWithoutYaml": 0,
+    "hasIndexTable": false,
+    "issues": [
+  "SKILL.md 行数 655 超过阈值 400",
+  "SKILL.md 体积 22465B 超过阈值 16384B",
+  "大文件但没有 references/ 目录"
+],
+    "suggestions": [
+  "需要碎片化拆分：将详细内容移到 references/ 目录",
+  "创建 references/ 目录并拆分内容"
+]
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "skill_name": "skill-evolution-from-articles",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我学习这篇文章 https://mp.weixin.qq.com/s/abc123 里面讲了MACD背离指标的写法，用skill-wiki-evolver进化一下通达信技能",
+      "expectations": [
+        "使用get_web_content获取微信文章内容",
+        "将原始素材保存到wiki/raw/目录，文件名格式为YYYY-MM-DD-文章标题.md",
+        "判断素材是否包含通达信公式代码或指标设计思路",
+        "如果适用，提炼设计模式、最佳实践或函数库知识",
+        "更新MEMORY.md记录进化次数、来源、新增内容和达尔文评分",
+        "给出达尔文评分（0-100分）并说明评分理由",
+        "采用简洁版回复格式：素材、新增、评分、核心价值"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "这个链接 https://mp.weixin.qq.com/s/xyz789 是讲Python获取通达信数据的教程，能不能加到技能库里？",
+      "expectations": [
+        "使用get_web_content获取文章内容",
+        "判断素材适用性：识别出这是Python编程教程而非通达信公式",
+        "明确告知用户该素材不适用，因为是Python语言而非通达信公式语言",
+        "建议用户跳过该素材，寻找包含通达信指标代码的文章",
+        "不执行知识提炼和MEMORY.md更新操作"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "我又找到一篇好文章 https://mp.weixin.qq.com/s/def456 讲布林带喇叭花开的，之前好像提交过了？帮我看看",
+      "expectations": [
+        "检查wiki/raw/目录中是否已存在相同URL或标题的素材文件",
+        "如果检测到重复，明确告知用户该素材已完成进化",
+        "提供当前技能库状态摘要（函数数、模式数、实践数、总词条数）",
+        "不执行重复的get_web_content、知识提炼和MEMORY.md更新",
+        "可选：显示该素材之前的进化记录和达尔文评分"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 4,
+      "prompt": "帮我把这几篇微信文章都学习下：\n1. https://mp.weixin.qq.com/s/aaa111 KDJ金叉选股\n2. https://mp.weixin.qq.com/s/bbb222 成交量突破形态\n3. https://mp.weixin.qq.com/s/ccc333 接口文档\n\n用evolver进化技能，回复简洁点就行",
+      "expectations": [
+        "依次处理三篇文章，对每篇执行完整的进化流程",
+        "对第三篇识别出是接口文档（不适用素材），告知用户并跳过",
+        "对前两篇适用素材分别保存到wiki/raw/、提炼知识、更新MEMORY.md",
+        "每篇文章给出独立的达尔文评分和核心价值总结",
+        "采用简洁版回复格式，避免冗长的统计表和对比分析",
+        "最后汇总：成功进化X次，跳过X次，当前技能库状态"
+      ],
+      "trigger_confidence": "medium"
+    }
+  ]
+}

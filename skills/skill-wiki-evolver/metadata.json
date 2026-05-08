@@ -1,0 +1,32 @@
+{
+  "name": "skill-wiki-evolver",
+  "version": "1.0.0",
+  "description": "技能进化引擎。把每个 Skill 当成 Wiki，通过投喂知识（文章/案例/教训）让技能文档自动进化、积累经验、实现复利效应。支持"入某技能知识库"自然语言调用。",
+  "author": "tech-explorer-agent",
+  "created": "2026-05-04",
+  "tags": ["skill-evolution", "knowledge-management", "wiki", "shared"],
+  "shared": true,
+  "scope": "global",
+  "agents": [
+    "general-agent",
+    "trend-agent",
+    "stock-analyst-agent",
+    "writer-agent",
+    "cognitive-agent",
+    "tech-explorer-agent"
+  ],
+  "triggers": [
+    "把这篇文章加入",
+    "投喂",
+    "入.*知识库",
+    "让.*技能学习"
+  ],
+  "dependencies": [],
+  "capabilities": [
+    "feed-knowledge",
+    "compile-wiki",
+    "stitch-skill",
+    "health-check",
+    "cross-agent-sharing"
+  ]
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "name": "git_status",
+    "match_prefixes": [
+      "git status"
+    ],
+    "category": "Git",
+    "savings_pct_hint": 10,
+    "mode": "git_status"
+  },
+  {
+    "name": "git_diff",
+    "match_prefixes": [
+      "git diff"
+    ],
+    "category": "Git",
+    "savings_pct_hint": 70,
+    "mode": "git_diff"
+  },
+  {
+    "name": "find",
+    "match_prefixes": [
+      "find "
+    ],
+    "category": "Files",
+    "savings_pct_hint": 70,
+    "mode": "find"
+  },
+  {
+    "name": "test_output",
+    "match_prefixes": [
+      "pytest",
+      "npm test",
+      "cargo test"
+    ],
+    "category": "Tests",
+    "savings_pct_hint": 80,
+    "mode": "test_output"
+  },
+  {
+    "name": "read",
+    "match_prefixes": [
+      "read",
+      "cat",
+      "head",
+      "tail"
+    ],
+    "category": "FileIO",
+    "savings_pct_hint": 60,
+    "mode": "read"
+  },
+  {
+    "name": "web_fetch",
+    "match_prefixes": [
+      "web_fetch",
+      "curl",
+      "wget"
+    ],
+    "category": "Web",
+    "savings_pct_hint": 75,
+    "mode": "web_fetch"
+  },
+  {
+    "name": "sessions_history",
+    "match_prefixes": [
+      "sessions_history"
+    ],
+    "category": "Session",
+    "savings_pct_hint": 65,
+    "mode": "sessions_history"
+  },
+  {
+    "name": "memory_get",
+    "match_prefixes": [
+      "memory_get",
+      "memory_search"
+    ],
+    "category": "Memory",
+    "savings_pct_hint": 55,
+    "mode": "memory_get"
+  },
+  {
+    "name": "feishu_fetch_doc",
+    "match_prefixes": [
+      "feishu_fetch_doc"
+    ],
+    "category": "Feishu",
+    "savings_pct_hint": 70,
+    "mode": "feishu_fetch_doc"
+  }
+]

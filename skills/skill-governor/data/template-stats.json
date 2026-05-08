@@ -1,0 +1,503 @@
+{
+  "research_delivery": {
+    "runs": 4,
+    "success": 4,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 0.25,
+    "verify_rate": 0.25,
+    "delivery_rate": 0.25,
+    "success_classes": {
+      "unspecified": 3,
+      "live": 1
+    },
+    "result_class_success": {
+      "unspecified": 3,
+      "live": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {
+      "web_fetch": 4,
+      "read": 4,
+      "feishu_create_doc": 4,
+      "web_search": 1,
+      "feishu_update_doc": 1
+    },
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "ops_change": {
+    "runs": 2,
+    "success": 2,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "unspecified": 2
+    },
+    "result_class_success": {
+      "unspecified": 2
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {},
+    "top_skills": {
+      "skill-governor": 2,
+      "read": 2,
+      "exec": 2,
+      "feishu_create_doc": 1,
+      "gateway-management": 1,
+      "openclaw-admin": 1,
+      "write": 1
+    },
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "workflow_structuring": {
+    "runs": 72,
+    "success": 72,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "live": 66,
+      "unspecified": 6
+    },
+    "result_class_success": {
+      "live": 66,
+      "unspecified": 6
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 66
+    },
+    "top_skills": {
+      "skill-governor": 72,
+      "read": 65,
+      "write": 54,
+      "exec": 29,
+      "planning-with-files": 6,
+      "gateway-management": 5,
+      "feishu_create_doc": 3,
+      "session_status": 3,
+      "mcporter": 2,
+      "feishu_ask_user_question": 2,
+      "sessions_send": 1,
+      "sessions_spawn": 1
+    },
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "incident_diagnosis": {
+    "runs": 5,
+    "success": 5,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "unspecified": 5
+    },
+    "result_class_success": {
+      "unspecified": 5
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {},
+    "top_skills": {
+      "skill-governor": 5,
+      "openclaw-admin": 3,
+      "exec": 3,
+      "read": 2,
+      "gateway-management": 2,
+      "session_status": 1
+    },
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "doc_delivery": {
+    "runs": 19,
+    "success": 19,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "unspecified": 13,
+      "live": 6
+    },
+    "result_class_success": {
+      "unspecified": 13,
+      "live": 6
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 6
+    },
+    "top_skills": {
+      "feishu_create_doc": 18,
+      "skill-governor": 11,
+      "feishu_update_doc": 9,
+      "feishu_fetch_doc": 8,
+      "write": 6
+    },
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "bitable_design": {
+    "runs": 5,
+    "success": 5,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "unspecified": 5
+    },
+    "result_class_success": {
+      "unspecified": 5
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {},
+    "top_skills": {
+      "skill-governor": 5,
+      "feishu-bitable": 5
+    },
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "autonomous_task": {
+    "runs": 5,
+    "success": 5,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 0.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 0.0,
+    "success_classes": {
+      "unspecified": 5
+    },
+    "result_class_success": {
+      "unspecified": 5
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {},
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "unknown": {
+    "runs": 10,
+    "success": 0,
+    "failure": 10,
+    "success_rate": 0.0,
+    "plan_rate": 1.0,
+    "verify_rate": 0.6,
+    "delivery_rate": 0.6,
+    "success_classes": {
+      "unspecified": 10
+    },
+    "result_class_success": {},
+    "result_class_failure": {
+      "unspecified": 10
+    },
+    "stale_session_runs": 0,
+    "config_epochs": {},
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {
+      "unknown_fault": 10
+    }
+  },
+  "experiment_workorder_template": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "experiment_archive_structure": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "additive_first_discipline": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "model_governance_benchmark": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "gateway_reload_benchmark": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "delivery_lastmile_benchmark": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "propose_module": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "evaluate_module": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "archive_module": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "compare_module": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "shared_baseline": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  },
+  "final_review": {
+    "runs": 1,
+    "success": 1,
+    "failure": 0,
+    "success_rate": 1.0,
+    "plan_rate": 1.0,
+    "verify_rate": 1.0,
+    "delivery_rate": 1.0,
+    "success_classes": {
+      "success": 1
+    },
+    "result_class_success": {
+      "success": 1
+    },
+    "result_class_failure": {},
+    "stale_session_runs": 0,
+    "config_epochs": {
+      "epoch-unknown": 1
+    },
+    "top_skills": {},
+    "failure_modes": {},
+    "fault_types": {}
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "skill_name": "create-llm-wiki-skill-for-tool",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我想参照 youdaonote-wiki 那个技能，给 dinox 也做一个知识库管理的技能文档，你帮我生成一下",
+      "expectations": [
+        "下载并解压 youdaonote-llm-wiki-skill-latest.zip 参考模板",
+        "读取 ~/.openclaw/skills/dinox-cli/SKILL.md 理解 DinoX 的 box 和 tags 机制",
+        "创建 ~/.openclaw/skills/dinox-llm-wiki/ 目录",
+        "生成包含初始化、摄入、查询、归档等完整生命周期的 SKILL.md",
+        "将 youdaonote 的文件夹路径机制转换为 DinoX 的 --box 和 --tags 参数",
+        "生成 metadata.json 文件",
+        "说明 DinoX 的云端同步机制（dinox sync push/pull）"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 2,
+      "prompt": "dinox 现在没有自己管理知识库的能力，能不能让它像有道云笔记那样建个 llm wiki？我看到有个 youdaonote-wiki 的技能，照着那个改一下",
+      "expectations": [
+        "识别用户想要为 DinoX 创建类似 youdaonote-wiki 的知识管理能力",
+        "下载 youdaonote-wiki 技能模板作为参考",
+        "分析 DinoX CLI 的核心概念（box、tags、本地+云端存储）",
+        "适配命令差异：youdaonote 的 --dir 转换为 dinox 的 --box，文件夹层级转换为 --tags",
+        "生成完整的 dinox-llm-wiki 技能文档",
+        "包含知识摄入、查询、一致性检查、对话归档等功能"
+      ],
+      "trigger_confidence": "high"
+    },
+    {
+      "id": 3,
+      "prompt": "帮我搞个 dinox 知识库技能，要能做笔记、打标签、搜索那种，参考下别的 wiki 技能怎么写的",
+      "expectations": [
+        "下载现有 Wiki 技能模板（youdaonote-wiki）进行参考",
+        "读取 dinox-cli 技能文档理解其命令结构",
+        "生成包含以下功能的技能文档：创建 box、创建笔记（dinox note create）、添加标签（--tags）、搜索（dinox note search）",
+        "说明 DinoX 的标签系统比文件夹更灵活的优势",
+        "创建 SKILL.md 和 metadata.json 文件"
+      ],
+      "trigger_confidence": "medium"
+    },
+    {
+      "id": 4,
+      "prompt": "我想让 dinox 自己维护一个 llm wiki，存在本地但也能同步到云端，你看看 youdaonote-llm-wiki-skill 那个压缩包里怎么写的，给 dinox 也整一个",
+      "expectations": [
+        "下载并解压 youdaonote-llm-wiki-skill-latest.zip",
+        "分析参考模板的结构（SKILL.md + metadata.json）",
+        "读取 DinoX CLI 文档理解其本地+云端双重存储机制",
+        "生成适配 DinoX 的技能文档，特别强调云端同步命令（dinox sync push/pull）",
+        "说明 DinoX 的 box 机制与 youdaonote 文件夹的区别",
+        "包含完整的知识库生命周期管理（初始化、摄入、查询、维护、归档）",
+        "创建技能目录和核心文件"
+      ],
+      "trigger_confidence": "high"
+    }
+  ]
+}

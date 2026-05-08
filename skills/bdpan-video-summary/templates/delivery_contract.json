@@ -1,0 +1,69 @@
+{
+  "version": "bdpan-delivery-contract-v1",
+  "templates": {
+    "bdpan_single_video_v1": {
+      "scope": "single_video",
+      "doc_title_pattern": "百度网盘视频总结：{source_title}",
+      "callout": "已通过 bdpan-video-summary 主入口生成本次视频交付内容。",
+      "sections": [
+        "交付摘要",
+        "视频信息",
+        "核心内容摘要",
+        "结构化大纲",
+        "关键观点",
+        "行动建议",
+        "转写整理",
+        "审校附录",
+        "原始 ASR 转写"
+      ],
+      "clean_audit_boundary": {
+        "clean": {
+          "include_change_notes": false,
+          "include_raw_transcript_by_default": false,
+          "notes": "默认用户交付视图。保留结构化总结与整理后的转写，不展示纠错轨迹。"
+        },
+        "audit": {
+          "include_change_notes": true,
+          "include_raw_transcript_by_default": false,
+          "notes": "审校/回归视图。展示主要纠错点；原始 ASR 仍保持显式 opt-in。"
+        }
+      }
+    },
+    "bdpan_course_bundle_v1": {
+      "scope": "course_bundle",
+      "doc_title_pattern": "百度网盘《{bundle_title}》综合报告（最终版）",
+      "callout": "已按百度网盘长任务最终交付模板生成本次课程合辑文档。",
+      "sections": [
+        "交付摘要",
+        "处理范围",
+        "课程导航",
+        "综合结论",
+        "分课整理",
+        "风险与待补充",
+        "附录：交付契约"
+      ],
+      "lesson_sections": [
+        "视频信息",
+        "核心内容摘要",
+        "结构化大纲",
+        "关键观点",
+        "行动建议",
+        "转写整理",
+        "审校附录",
+        "原始 ASR 转写"
+      ],
+      "clean_audit_boundary": {
+        "clean": {
+          "include_change_notes": false,
+          "include_raw_transcript_by_default": false,
+          "notes": "默认对外交付视图。每课保留结构化总结和整理后的正文，不外露审校轨迹。"
+        },
+        "audit": {
+          "include_change_notes": true,
+          "include_raw_transcript_by_default": false,
+          "notes": "审校/复盘视图。每课保留主要纠错点；原始 ASR 仅在显式开启时附上。"
+        }
+      }
+    }
+  }
+}

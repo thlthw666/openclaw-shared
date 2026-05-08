@@ -1,0 +1,17 @@
+{
+  "shadow_runs": 1,
+  "ledger_runs": 2,
+  "gate_modes": {
+    "autonomous": 1
+  },
+  "shadow_templates": {},
+  "joined_comparisons": 0,
+  "alignment": {
+    "aligned": 0,
+    "mismatched": 0,
+    "missing_join": 2,
+    "alignment_rate": null
+  },
+  "comparisons": [],
+  "note": "Phase3 shadow metrics compares shadow recommendations against ledger rows when input_hash is available."
+}

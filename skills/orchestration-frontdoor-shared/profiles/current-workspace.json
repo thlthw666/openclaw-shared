@@ -1,0 +1,63 @@
+{
+  "profile_name": "current-workspace",
+  "target_files": {
+    "queue": "tasks/QUEUE.md",
+    "runtime": "tasks/RUNTIME_TASKS.md"
+  },
+  "sections": {
+    "queue": [
+      "Ready",
+      "In Progress",
+      "Blocked",
+      "Done"
+    ],
+    "runtime": [
+      "Active Cron Rules",
+      "Inactive / Legacy Cron Rules",
+      "Archived Delivery Patterns"
+    ]
+  },
+  "section_names": {
+    "queue": {
+      "ready": "Ready",
+      "in_progress": "In Progress",
+      "blocked": "Blocked",
+      "done": "Done"
+    },
+    "runtime": {
+      "active": "Active Cron Rules",
+      "inactive": "Inactive / Legacy Cron Rules",
+      "archived": "Archived Delivery Patterns"
+    }
+  },
+  "status_to_section": {
+    "queue": {
+      "in_progress": ["in_progress", "in-progress", "working", "active"],
+      "blocked": ["blocked"],
+      "done": ["done", "complete", "completed"],
+      "default": "Ready"
+    },
+    "runtime": {
+      "inactive": ["inactive", "legacy"],
+      "archived": ["archived", "archived-example", "archive"],
+      "default": "Active Cron Rules"
+    }
+  },
+  "mapping_rules": {
+    "runtime_equals_cron": "runtime",
+    "inspection_or_reminder_with_subagent": "runtime",
+    "default_target": "queue"
+  },
+  "normalization": {
+    "workspace_placeholder": "<workspace>",
+    "normalize_workspace_targets": true,
+    "known_workspace_targets": [
+      "tasks/QUEUE.md",
+      "tasks/RUNTIME_TASKS.md"
+    ]
+  },
+  "notes": [
+    "This profile mirrors current code behavior; it is not yet the only source-of-truth.",
+    "Use as the baseline profile before attempting generic extraction."
+  ]
+}
